@@ -8,7 +8,7 @@ version: "2.4"
 services:
 
   jaeger:
-    image: ${DOCKER_REGISTRY}/jaegertracing/all-in-one:latest
+    image: jaegertracing/all-in-one
     hostname: jaegertracing
     ports:
       - "5775:5775"
@@ -21,70 +21,6 @@ services:
     networks:
       - area-voter-portal
       - area-control-components
-      - area-sdm
-
-  gatling:
-    build:
-      context: ${EVOTING_HOME}/end-to-end/
-      args:
-        DOCKER_REGISTRY: ${DOCKER_REGISTRY}
-    image: ev/gatling:${EVOTING_VERSION}
-    container_name: gatling
-    hostname: gatling
-    security_opt:
-      - no-new-privileges
-    networks:
-      - area-voter-portal
-      - area-admin-portal
-      - area-sdm
-    volumes:
-      - ./testdata/sdm/config:/home/evote/testdata/configuration/sdm/config
-      - ./testdata/smart-cards:/home/evote/testdata/configuration/smart-cards
-
-  admin-portal:
-    depends_on:
-      database:
-        condition: service_healthy
-    build:
-      context: ${EVOTING_HOME}/admin-portal/
-      args:
-        DOCKER_REGISTRY: ${DOCKER_REGISTRY}
-        TC_HTTP_PORT: 8005
-        TC_HTTPS_PORT: 9005
-    image: ev/admin-portal:${EVOTING_VERSION}
-    container_name: admin-portal
-    hostname: admin-portal
-    security_opt:
-      - no-new-privileges
-    environment:
-      JAVA_TOOL_OPTIONS: |-
-        "-agentlib:jdwp=transport=dt_socket,address=*:7055,server=y,suspend=n"
-      TZ: Europe/Zurich
-      keystore_location: ${KEYSTORE_MOUNT_LOCATION}
-      DB_ORACLE_USERNAME: admin_portal
-      DB_ORACLE_PASSWORD: admin_portal
-      DB_MODE: oracle
-      IMPORT_STRATEGY: DEFAULT
-      LOCKED_IGNORE_STRATEGY: "false"
-      VOTER_MATERIAL_CONTEXT_URL: http://api-gateway:8011/ag-ws-rest
-      VOTER_MATERIAL_CREDENTIALS_PATH: /vm/informations
-      VOTING_WORKFLOW_CONTEXT_URL: http://api-gateway:8011/ag-ws-rest
-      VOTING_WORKFLOW_INFORMATIONS_PATH: /api/ov/monitoring/v1
-      EXTENDED_AUTHENTICATION_CONTEXT_URL: http://api-gateway:8011/ag-ws-rest/extendedauthentication
-      OR_CONTEXT_URL: http://api-gateway:8011/ag-ws-rest
-      CHOICE_CODES_PROCESS_PATH: /or/choicecodes
-      TENANT_ID: 100
-    networks:
-      - area-admin-portal
-      - area-sdm
-      - area-database
-    # There is a Windows process running on port 8005.
-    ports:
-      - "8015:8005"
-      - "7055:7055"
-    volumes:
-      - ./testdata/admin-portal/application-level-security/signed-http-headers/keystore:${KEYSTORE_MOUNT_LOCATION}
-    oom_kill_disable: true
 
   api-gateway:
     depends_on:
@@ -507,78 +443,17 @@ services:
     networks:
       - area-frontend
       - area-voter-portal
-      - area-sdm
     ports:
       - "7000:7000"
     volumes:
-      - ./testdata/voter-portal/portalConfig.json:/data/appl/midw/httpd/work/htdocs/vote/assets/configuration/portalConfig.json
+      - ./testdata/voter-portal/platformRootCA.js:/data/appl/midw/httpd/work/htdocs/vote/platformRootCA.js
       - ./testdata/voter-portal/httpd.conf:/etc/httpd/conf/httpd.conf
-    oom_kill_disable: true
-
-  sdm-backend:
-    build:
-      context: ${EVOTING_HOME}/secure-data-manager/
-      args:
-        DOCKER_REGISTRY: ${DOCKER_REGISTRY}
-        VERSION: ${EVOTING_VERSION}
-    image: ev/sdm-backend:${EVOTING_VERSION}
-    container_name: sdm-backend
-    hostname: sdm-backend
-    security_opt:
-      - no-new-privileges
-    environment:
-      JAVA_TOOL_OPTIONS: |-
-        "-agentlib:jdwp=transport=dt_socket,address=*:6090,server=y,suspend=n"
-        '-Dserver.port=8090'
-        '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=sdm-backend' '-Dotel.traces.exporter=jaeger'
-        '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250'
-        '-Dmemory.chunk.size=1024000'
-        '-Dstorage.diskCache.bufferSize=7800'
-      TZ: Europe/Zurich
-      SMARTCARDS_PROFILE: e2e-automatic
-      keystore_location: /home/evote/sdm/config/keystore
-      database.password.location: /home/evote/sdm/config/database_password.properties
-      ADMIN_PORTAL_HOST: http://admin-portal:8005
-      VOTING_PORTAL_HOST: http://voter-portal:7000
-      DIRECT_TRUST_KEYSTORE_LOCATION_CONFIG: /home/evote/keystore/config/signing_keystore_sdm_config.p12
-      DIRECT_TRUST_KEYSTORE_PASSWORD_LOCATION_CONFIG: /home/evote/keystore/config/signing_pw_sdm_config.txt
-      DIRECT_TRUST_KEYSTORE_LOCATION_TALLY: /home/evote/keystore/tally/signing_keystore_sdm_tally.p12
-      DIRECT_TRUST_KEYSTORE_PASSWORD_LOCATION_TALLY: /home/evote/keystore/tally/signing_pw_sdm_tally.txt
-      ENCRYPTION_PARAMETERS_PAYLOAD_LOCATION: /home/evote/sdm/config/encryption-parameters
-      ROLE_ISTALLY: "true"
-      ROLE_ISCONFIG: "true"
-      IMPORT_EXPORT_ZIP_PASSWORD: sdmpassword
-      CHOICECODEGENERATIONCHUNKSIZE: 10
-      ARGON2_PARALLELISM: 1
-      ARGON2_MEMORY: 16384
-    networks:
-      - area-sdm
-    ports:
-      - "8090:8090"
-      - "6090:6090"
-    volumes:
-      - ./testdata/sdm/config:/home/evote/sdm/config
-      - ./testdata/sdm/application-level-security/signed-http-headers/keystore:/home/evote/sdm/config/keystore
-      - ./testdata/sdm/application-level-security/signed-http-headers/keystore/keystore.properties:/home/evote/sdm/sdmConfig/keystore.properties
-      - ./testdata/sdm/electionEvents:/home/evote/sdm/integration/electionEvents
-      - ./testdata/tools/file-converter/Post_E2E_DEV/output:/home/evote/sdm/integration/electionEvents/Post_E2E_DEV/output
-      - ./testdata/tools/file-converter/Post_E2E_DEV_1000/output:/home/evote/sdm/integration/electionEvents/Post_E2E_DEV_1000/output
-      - ./testdata/tools/file-converter/Post_E2E_DEV_10000/output:/home/evote/sdm/integration/electionEvents/Post_E2E_DEV_10000/output
-      - ./testdata/tools/DIS/Post_E2E_DEV/output/batch:/home/evote/sdm/integration/electionEvents/Post_E2E_DEV/input
-      - ./testdata/tools/DIS/Post_E2E_DEV_1000/output/batch:/home/evote/sdm/integration/electionEvents/Post_E2E_DEV_1000/input
-      - ./testdata/tools/DIS/Post_E2E_DEV_10000/output/batch:/home/evote/sdm/integration/electionEvents/Post_E2E_DEV_10000/input
-      - ./testdata/tools/encryption-parameters:/home/evote/sdm/config/encryption-parameters
-      - ./testdata/sdm/systemKeys:/home/evote/sdm/systemKeys
-      - ./testdata/sdm/direct-trust/:/home/evote/keystore/
-      # Writing storage
-      - ./testdata/smart-cards:/home/evote/sdm/smart-cards
-      - ./testdata/sdmDB:/home/evote/sdm/sdmDB
     oom_kill_disable: true
 
   message-broker-1:
     build:
-      context: ./message-broker
-      dockerfile: message-broker.dockerfile
+      context: ../message-broker
+      dockerfile: ../message-broker/message-broker.dockerfile
       args:
         DOCKER_REGISTRY: ${DOCKER_REGISTRY}
     image: ev/message-broker:${EVOTING_VERSION}
@@ -601,8 +476,8 @@ services:
 
   message-broker-2:
     build:
-      context: ./message-broker
-      dockerfile: message-broker.dockerfile
+      context: ../message-broker
+      dockerfile: ../message-broker/message-broker.dockerfile
       args:
         DOCKER_REGISTRY: ${DOCKER_REGISTRY}
     image: ev/message-broker:${EVOTING_VERSION}
@@ -628,8 +503,8 @@ services:
 
   message-broker-3:
     build:
-      context: ./message-broker
-      dockerfile: message-broker.dockerfile
+      context: ../message-broker
+      dockerfile: ../message-broker/message-broker.dockerfile
       args:
         DOCKER_REGISTRY: ${DOCKER_REGISTRY}
     image: ev/message-broker:${EVOTING_VERSION}
@@ -654,9 +529,9 @@ services:
     oom_kill_disable: true
 
   haproxy:
-    image: ${DOCKER_REGISTRY}/haproxy:1.7
+    image: haproxy:1.7
     volumes:
-      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+      - ./testdata/haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
     container_name: haproxy
     hostname: message-broker
     depends_on:
@@ -837,12 +712,6 @@ services:
     oom_kill_disable: true
 
 networks:
-  area-sdm:
-    driver: bridge
-    internal: false
-  area-admin-portal:
-    driver: bridge
-    internal: false
   area-database:
     driver: bridge
     internal: false

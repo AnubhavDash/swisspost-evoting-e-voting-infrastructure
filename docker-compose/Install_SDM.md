@@ -41,4 +41,4 @@ voting.portal.enabled=false
 
 ## Running
 
-Once you installed the Secure Data Manager, continue the instructions in [Run_Election_Event.md](./Run_Election_Event.md).
+Once you installed the Secure Data Manager, continue the instructions in [Run_Election_Event.md](Run_Election_Event.md).

@@ -23,17 +23,17 @@ To facilitate testing, this guide describes how to run a test when all three ins
 
 - Online SDM: Instance of the SDM which connects to the voter-portal
 
-![Online SDM](.gitlab/media/online-sdm.png)
+![Online SDM](../.gitlab/media/online-sdm.png)
 
 ### Two instances of the SDM are deployed on airgapped machines:
 
 - **Config SDM**: Instance of the SDM which generates the Election Event configuration
 
-![Config SDM](.gitlab/media/config-sdm.png)
+![Config SDM](../.gitlab/media/config-sdm.png)
 
 - **Tally SDM**: Instance of the SDM which performs the offline mixing and decryption after an Election Event
 
-![Tally SDM](.gitlab/media/tally-sdm.png)
+![Tally SDM](../.gitlab/media/tally-sdm.png)
 
 ---
 
@@ -41,12 +41,12 @@ To facilitate testing, this guide describes how to run a test when all three ins
 
 ### Online SDM - Import test data:
 
-![Online SDM](.gitlab/media/online-sdm.png)
+![Online SDM](../.gitlab/media/online-sdm.png)
 
 **Workflow:**
 1. Launch the Online SDM in ```C:/tmp/secure-data-manager-<version>/OnlineSDM/win64/SecureDataManager.exe```
 2. Click **IMPORT**
-3. Navigate and select the Testdata previously downloaded at: [TESTDATA](./testdata-external/sdm/import-me.sdm)
+3. Navigate and select the Testdata previously downloaded at: [TESTDATA](../testdata/testdata-external/sdm/import-me.sdm)
 4. Click **Open**
 
 ---
@@ -80,7 +80,7 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 
 ### Config SDM - Import Election Event
 
-![Config SDM](.gitlab/media/config-sdm.png)
+![Config SDM](../.gitlab/media/config-sdm.png)
 
 **Workflow:**
 1. Launch the Config SDM in ```C:/tmp/secure-data-manager-<version>/ConfigSDM/win64/SecureDataManager.exe```
@@ -102,8 +102,8 @@ In order to simplify testing a single member of the Administration Board can act
 2. Select **Admin Board**
 3. Click **CONSTITUTE**
 4. Click **CHOOSE FILE**
-5. Select the [tenant key file](./testdata-external/sdm/tenant/tenant_100.sks)
-6. Enter the password of the tenant key (see [tenant_PW.txt](./testdata-external/sdm/tenant/tenant_PW.txt))
+5. Select the [tenant key file](../testdata/testdata-external/sdm/tenant/tenant_100.sks)
+6. Enter the password of the tenant key (see [tenant_PW.txt](../testdata/testdata-external/sdm/tenant/tenant_PW.txt))
 7. Click **Open**
 8. Navigate to ```C:/tmp/secure-data-manager-<version>/ConfigSDM/win64/sdm/smart-cards```
 9. For each member of the Administration Board (e.g. 2 members):
@@ -175,7 +175,7 @@ For real Election Events the export and transfer would be performed with USB Sti
 
 ### Online SDM - Import Election Event
 
-![Online SDM](.gitlab/media/online-sdm.png)
+![Online SDM](../.gitlab/media/online-sdm.png)
 
 **Workflow:**
 1. Launch the Online SDM in ```C:/tmp/secure-data-manager-<version>/OnlineSDM/win64/SecureDataManager.exe```
@@ -219,7 +219,7 @@ For real Election Events the export and transfer would be performed with USB Sti
 
 ### Config SDM - Import Election Event
 
-![Config SDM](.gitlab/media/config-sdm.png)
+![Config SDM](../.gitlab/media/config-sdm.png)
 
 **Workflow:**
 1. Launch the Config SDM in ```C:/tmp/secure-data-manager-<version>/ConfigSDM/win64/SecureDataManager.exe```
@@ -322,7 +322,7 @@ For real Election Events the export and transfer would be performed with USB Sti
 
 ### Online SDM - Import Election Event in the Online SDM
 
-![Online SDM](.gitlab/media/online-sdm.png)
+![Online SDM](../.gitlab/media/online-sdm.png)
 
 **Workflow:**
 1. Launch the Online SDM in ```C:/tmp/secure-data-manager-<version>/OnlineSDM/win64/SecureDataManager.exe```
@@ -373,10 +373,10 @@ The voter needs 4 values:
 4. Date of birth: 2nd factor (e.g. 01011970)
 
 The first 3 values can be found in ```C:/tmp/secure-data-manager-<version>/ConfigSDM/win64/sdm/config/<EEID>/ONLINE/printing/<votingCardSetID>/printingData.csv:```\
-![img.png](.gitlab/media/printData.png)
+![img.png](../.gitlab/media/printData.png)
 
 The 4th value can be found in ```C:/tmp/secure-data-manager-<version>/ConfigSDM/win64/sdm/config/<EEID>/ONLINE/printing/<votingCardSetID>/aliases.csv:```\
-![img.png](.gitlab/media/aliases.png)
+![img.png](../.gitlab/media/aliases.png)
 
 ---
 
@@ -396,7 +396,7 @@ The 4th value can be found in ```C:/tmp/secure-data-manager-<version>/ConfigSDM/
 
 ## Day 3 - Closing of the election event
 
-![Online SDM](.gitlab/media/online-sdm.png)
+![Online SDM](../.gitlab/media/online-sdm.png)
 
 ### Online SDM - Import Election Event in the Online SDM
 
@@ -451,7 +451,7 @@ The 4th value can be found in ```C:/tmp/secure-data-manager-<version>/ConfigSDM/
 
 ### Tally SDM - Import Election Event
 
-![Tally SDM](.gitlab/media/tally-sdm.png)
+![Tally SDM](../.gitlab/media/tally-sdm.png)
 
 **Workflow:**
 1. Launch the Tally SDM in ```C:/tmp/secure-data-manager-<version>/TallySDM/win64/SecureDataManager.exe```
