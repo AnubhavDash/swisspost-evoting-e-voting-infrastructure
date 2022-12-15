@@ -107,5 +107,7 @@ docker-compose ${composeFileOptions} up -d --force-recreate
 echo "Extracting and configuring the three secure-data-manager instances (OnlineSDM, SetupSDM, TallySDM)."
 prepare_multiple_sdm
 
+echo "End-to-end environment of e-voting ready!"
+
 echo "Starting to listen on docker container logs..."
 docker-compose ${composeFileOptions} logs --follow | grep --colour "SEVERE\|ERROR\|WARN"
