@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <configuration xmlns="http://www.evoting.ch/xmlns/config/4">
 	<header>
-		<fileDate>2022-08-04T10:37:33.369+02:00</fileDate>
+		<fileDate>2022-11-09T09:06:33.861+01:00</fileDate>
 		<voterTotal>40</voterTotal>
 	</header>
 	<contest>
@@ -64,9 +64,9 @@
 						<electionDescription>Election (rm)</electionDescription>
 					</electionDescriptionInfo>
 				</electionDescription>
-				<numberOfMandates>1</numberOfMandates>
-				<writeInsAllowed>false</writeInsAllowed>
-				<candidateAccumulation>1</candidateAccumulation>
+				<numberOfMandates>2</numberOfMandates>
+				<writeInsAllowed>true</writeInsAllowed>
+				<candidateAccumulation>2</candidateAccumulation>
 				<minimalCandidateSelectionInList>1</minimalCandidateSelectionInList>
 				<uiProperties>
 					<property>
@@ -596,6 +596,29 @@
 						</candidateTextInfo>
 					</candidateTextOnPosition>
 				</candidatePosition>
+				<candidatePosition>
+					<candidateListIdentification>a95fed74-bf0b-339a-9037-ae6a49aa9ee1</candidateListIdentification>
+					<positionOnList>2</positionOnList>
+					<candidateReferenceOnPosition>99.02</candidateReferenceOnPosition>
+					<candidateTextOnPosition>
+						<candidateTextInfo>
+							<language>de</language>
+							<candidateText>Kein Name ausgewählt</candidateText>
+						</candidateTextInfo>
+						<candidateTextInfo>
+							<language>fr</language>
+							<candidateText>Aucun nom sélectionné</candidateText>
+						</candidateTextInfo>
+						<candidateTextInfo>
+							<language>it</language>
+							<candidateText>Nessun nominativo selezionato</candidateText>
+						</candidateTextInfo>
+						<candidateTextInfo>
+							<language>rm</language>
+							<candidateText>Nagin num selecziunà</candidateText>
+						</candidateTextInfo>
+					</candidateTextOnPosition>
+				</candidatePosition>
 			</list>
 		</electionInformation>
 		<voteInformation>
@@ -820,18 +843,18 @@
 			</authorizationObject>
 		</authorization>
 		<authorization>
-			<authorizationIdentification>a19095e2-de2e-3c7c-82be-7a42b6724be8</authorizationIdentification>
+			<authorizationIdentification>16bca336-cba4-3b07-afaa-9d4d717e1d47</authorizationIdentification>
 			<authorizationName>TestBallotBox2_ACH</authorizationName>
-			<authorizationAlias>BE-CH-1|BE-MU-10004</authorizationAlias>
+			<authorizationAlias>BE-CT-1|BE-MU-10004</authorizationAlias>
 			<authorizationTest>true</authorizationTest>
 			<authorizationFromDate>2022-08-01T15:00:00+02:00</authorizationFromDate>
 			<authorizationToDate>2023-03-31T17:00:00+01:00</authorizationToDate>
 			<authorizationGracePeriod>900</authorizationGracePeriod>
 			<authorizationObject>
 				<domainOfInfluence>
-					<id>doid-ch1-mu</id>
+					<id>doid-ct1-mu</id>
 					<cantonCode>BE</cantonCode>
-					<type>CH</type>
+					<type>CT</type>
 					<localId>1</localId>
 				</domainOfInfluence>
 				<countingCircle>
@@ -1204,7 +1227,7 @@
 		</voter>
 		<voter>
 			<voterIdentification>10000031</voterIdentification>
-			<authorization>a19095e2-de2e-3c7c-82be-7a42b6724be8</authorization>
+			<authorization>16bca336-cba4-3b07-afaa-9d4d717e1d47</authorization>
 			<extendedAuthenticationKeys>
 				<extendedAuthenticationKey>
 					<name>birthDate</name>
@@ -1212,11 +1235,11 @@
 				</extendedAuthenticationKey>
 			</extendedAuthenticationKeys>
 			<sex>MALE</sex>
-			<voterType>SWISSABROAD</voterType>
+			<voterType>SWISSRESIDENT</voterType>
 		</voter>
 		<voter>
 			<voterIdentification>10000032</voterIdentification>
-			<authorization>a19095e2-de2e-3c7c-82be-7a42b6724be8</authorization>
+			<authorization>16bca336-cba4-3b07-afaa-9d4d717e1d47</authorization>
 			<extendedAuthenticationKeys>
 				<extendedAuthenticationKey>
 					<name>birthDate</name>
@@ -1224,11 +1247,11 @@
 				</extendedAuthenticationKey>
 			</extendedAuthenticationKeys>
 			<sex>FEMALE</sex>
-			<voterType>SWISSABROAD</voterType>
+			<voterType>SWISSRESIDENT</voterType>
 		</voter>
 		<voter>
 			<voterIdentification>10000033</voterIdentification>
-			<authorization>a19095e2-de2e-3c7c-82be-7a42b6724be8</authorization>
+			<authorization>16bca336-cba4-3b07-afaa-9d4d717e1d47</authorization>
 			<extendedAuthenticationKeys>
 				<extendedAuthenticationKey>
 					<name>birthDate</name>
@@ -1236,11 +1259,11 @@
 				</extendedAuthenticationKey>
 			</extendedAuthenticationKeys>
 			<sex>MALE</sex>
-			<voterType>SWISSABROAD</voterType>
+			<voterType>SWISSRESIDENT</voterType>
 		</voter>
 		<voter>
 			<voterIdentification>10000034</voterIdentification>
-			<authorization>a19095e2-de2e-3c7c-82be-7a42b6724be8</authorization>
+			<authorization>16bca336-cba4-3b07-afaa-9d4d717e1d47</authorization>
 			<extendedAuthenticationKeys>
 				<extendedAuthenticationKey>
 					<name>birthDate</name>
@@ -1248,11 +1271,11 @@
 				</extendedAuthenticationKey>
 			</extendedAuthenticationKeys>
 			<sex>FEMALE</sex>
-			<voterType>SWISSABROAD</voterType>
+			<voterType>SWISSRESIDENT</voterType>
 		</voter>
 		<voter>
 			<voterIdentification>10000035</voterIdentification>
-			<authorization>a19095e2-de2e-3c7c-82be-7a42b6724be8</authorization>
+			<authorization>16bca336-cba4-3b07-afaa-9d4d717e1d47</authorization>
 			<extendedAuthenticationKeys>
 				<extendedAuthenticationKey>
 					<name>birthDate</name>
@@ -1260,11 +1283,11 @@
 				</extendedAuthenticationKey>
 			</extendedAuthenticationKeys>
 			<sex>MALE</sex>
-			<voterType>SWISSABROAD</voterType>
+			<voterType>SWISSRESIDENT</voterType>
 		</voter>
 		<voter>
 			<voterIdentification>10000036</voterIdentification>
-			<authorization>a19095e2-de2e-3c7c-82be-7a42b6724be8</authorization>
+			<authorization>16bca336-cba4-3b07-afaa-9d4d717e1d47</authorization>
 			<extendedAuthenticationKeys>
 				<extendedAuthenticationKey>
 					<name>birthDate</name>
@@ -1272,11 +1295,11 @@
 				</extendedAuthenticationKey>
 			</extendedAuthenticationKeys>
 			<sex>FEMALE</sex>
-			<voterType>SWISSABROAD</voterType>
+			<voterType>SWISSRESIDENT</voterType>
 		</voter>
 		<voter>
 			<voterIdentification>10000037</voterIdentification>
-			<authorization>a19095e2-de2e-3c7c-82be-7a42b6724be8</authorization>
+			<authorization>16bca336-cba4-3b07-afaa-9d4d717e1d47</authorization>
 			<extendedAuthenticationKeys>
 				<extendedAuthenticationKey>
 					<name>birthDate</name>
@@ -1284,11 +1307,11 @@
 				</extendedAuthenticationKey>
 			</extendedAuthenticationKeys>
 			<sex>MALE</sex>
-			<voterType>SWISSABROAD</voterType>
+			<voterType>SWISSRESIDENT</voterType>
 		</voter>
 		<voter>
 			<voterIdentification>10000038</voterIdentification>
-			<authorization>a19095e2-de2e-3c7c-82be-7a42b6724be8</authorization>
+			<authorization>16bca336-cba4-3b07-afaa-9d4d717e1d47</authorization>
 			<extendedAuthenticationKeys>
 				<extendedAuthenticationKey>
 					<name>birthDate</name>
@@ -1296,11 +1319,11 @@
 				</extendedAuthenticationKey>
 			</extendedAuthenticationKeys>
 			<sex>FEMALE</sex>
-			<voterType>SWISSABROAD</voterType>
+			<voterType>SWISSRESIDENT</voterType>
 		</voter>
 		<voter>
 			<voterIdentification>10000039</voterIdentification>
-			<authorization>a19095e2-de2e-3c7c-82be-7a42b6724be8</authorization>
+			<authorization>16bca336-cba4-3b07-afaa-9d4d717e1d47</authorization>
 			<extendedAuthenticationKeys>
 				<extendedAuthenticationKey>
 					<name>birthDate</name>
@@ -1308,11 +1331,11 @@
 				</extendedAuthenticationKey>
 			</extendedAuthenticationKeys>
 			<sex>MALE</sex>
-			<voterType>SWISSABROAD</voterType>
+			<voterType>SWISSRESIDENT</voterType>
 		</voter>
 		<voter>
 			<voterIdentification>10000040</voterIdentification>
-			<authorization>a19095e2-de2e-3c7c-82be-7a42b6724be8</authorization>
+			<authorization>16bca336-cba4-3b07-afaa-9d4d717e1d47</authorization>
 			<extendedAuthenticationKeys>
 				<extendedAuthenticationKey>
 					<name>birthDate</name>
@@ -1320,7 +1343,10 @@
 				</extendedAuthenticationKey>
 			</extendedAuthenticationKeys>
 			<sex>FEMALE</sex>
-			<voterType>SWISSABROAD</voterType>
+			<voterType>SWISSRESIDENT</voterType>
 		</voter>
 	</register>
+	<signature>
+		ncLBfP8irtkkvES85+eWdaq+aTqiq54x7fu7Dol4VzVs9jakzYyCbGNrFeuN5auA5dPTmVjXMWQNiXOFsDc7pInjbtWPLKFDXEyER8elbXz6UiZXFY8/j3dmCgrx87+pR6fsKcZtbaSEGkDMf/t0DrlR5eFJHBRif4pQGCONnFSkm5DbtB3mRpnKNPV2XHFfGdT5jzczuiKzhbRxdYhIUiJvwWBAoE6Y62dTzCav0Gmtyu/3up4ygNq94sDQS0zQOvXYmPbDlYsdtiLqtcSCjgM0TMZdASrXbGV2t4/c5xCgaH0+MVJL5HtpjkDScq7id3Q44i6+3vEnB+/jgj3q6J/WdcFQsAlXdfm1wtlGctUzN5GoiV7QYiWqanYbwuDLglUMli+BKjMOZnoqtGFmv7I5N+0HZGc0AbjFFTL2ztZGDhvLk8ps0ACPN5xVfS/Nq9hZBhoTDapFaZdDeQqerDNt+nBREvyXKbmD80umo57rPXiUphpjDC0TMk0VX707
+	</signature>
 </configuration>
