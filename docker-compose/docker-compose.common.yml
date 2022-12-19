@@ -45,7 +45,6 @@ services:
         -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=api-gateway -Dotel.traces.exporter=jaeger
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
-      keystore_location: ${KEYSTORE_MOUNT_LOCATION}
       AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
@@ -61,8 +60,6 @@ services:
     ports:
       - "6006:6006"
       - "8011:8011"
-    volumes:
-      - ./testdata/shared/application-level-security/signed-http-headers/keystore:${KEYSTORE_MOUNT_LOCATION}
     oom_kill_disable: true
 
   authentication:
@@ -90,7 +87,6 @@ services:
         -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=authentication -Dotel.traces.exporter=jaeger
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
-      keystore_location: ${KEYSTORE_MOUNT_LOCATION}
       AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
@@ -108,7 +104,6 @@ services:
       - "6000:6000"
       - "8000:8000"
     volumes:
-      - ./testdata/shared/application-level-security/signed-http-headers/keystore:${KEYSTORE_MOUNT_LOCATION}
       - ./testdata/authentication/keystore:/data/appl/tomee/conf/password/tenant/
       - ./testdata/authentication/keystore:/data/appl/tomee/conf/password/keys_tmp/
     oom_kill_disable: true
@@ -136,7 +131,6 @@ services:
         -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=certificate-registry -Dotel.traces.exporter=jaeger
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
-      keystore_location: ${KEYSTORE_MOUNT_LOCATION}
       AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
@@ -153,8 +147,6 @@ services:
     ports:
       - "6008:6008"
       - "8008:8008"
-    volumes:
-      - ./testdata/shared/application-level-security/signed-http-headers/keystore:${KEYSTORE_MOUNT_LOCATION}
     oom_kill_disable: true
 
   extended-authentication:
@@ -180,7 +172,6 @@ services:
         -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=extended-authentication -Dotel.traces.exporter=jaeger
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
-      keystore_location: ${KEYSTORE_MOUNT_LOCATION}
       AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
@@ -197,8 +188,6 @@ services:
     ports:
       - "6009:6009"
       - "8009:8009"
-    volumes:
-      - ./testdata/shared/application-level-security/signed-http-headers/keystore:${KEYSTORE_MOUNT_LOCATION}
     oom_kill_disable: true
 
   election-information:
@@ -224,7 +213,6 @@ services:
         -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=election-information -Dotel.traces.exporter=jaeger
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
-      keystore_location: ${KEYSTORE_MOUNT_LOCATION}
       AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
@@ -241,8 +229,6 @@ services:
     ports:
       - "6001:6001"
       - "8001:8001"
-    volumes:
-      - ./testdata/shared/application-level-security/signed-http-headers/keystore:${KEYSTORE_MOUNT_LOCATION}
     oom_kill_disable: true
 
   voter-material:
@@ -268,7 +254,6 @@ services:
         -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=vote-material -Dotel.traces.exporter=jaeger
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
-      keystore_location: ${KEYSTORE_MOUNT_LOCATION}
       AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
@@ -285,8 +270,6 @@ services:
     ports:
       - "6002:6002"
       - "8002:8002"
-    volumes:
-      - ./testdata/shared/application-level-security/signed-http-headers/keystore:${KEYSTORE_MOUNT_LOCATION}
     oom_kill_disable: true
 
   vote-verification:
@@ -314,7 +297,6 @@ services:
         -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=vote-verification -Dotel.traces.exporter=jaeger
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
-      keystore_location: ${KEYSTORE_MOUNT_LOCATION}
       AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
@@ -334,8 +316,6 @@ services:
     ports:
       - "6003:6003"
       - "8003:8003"
-    volumes:
-      - ./testdata/shared/application-level-security/signed-http-headers/keystore:${KEYSTORE_MOUNT_LOCATION}
       - ./testdata/vote-verification/direct-trust/:/home/evote/keystore/
     oom_kill_disable: true
 
@@ -362,7 +342,6 @@ services:
         -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=voting-workflow -Dotel.traces.exporter=jaeger
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
-      keystore_location: ${KEYSTORE_MOUNT_LOCATION}
       AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
@@ -380,7 +359,6 @@ services:
       - "6004:6004"
       - "8014:8004"
     volumes:
-      - ./testdata/shared/application-level-security/signed-http-headers/keystore:${KEYSTORE_MOUNT_LOCATION}
     oom_kill_disable: true
 
   message-broker-orchestrator:

@@ -59,7 +59,6 @@ prepare_multiple_sdm() {
   mkdir -p $SDM_LOCAL_PATH/sdmConfig
 
   cp -R evoting-e2e-dev/docker-compose/testdata/sdm/config/. $SDM_LOCAL_PATH/config
-  cp -R evoting-e2e-dev/docker-compose/testdata/sdm/application-level-security/signed-http-headers/keystore/. $SDM_LOCAL_PATH/config/keystore
   cp -R evoting-e2e-dev/docker-compose/testdata/sdm/systemKeys/. $SDM_LOCAL_PATH/systemKeys
   cp -R evoting-e2e-dev/docker-compose/testdata/sdm/direct-trust/. $SDM_LOCAL_PATH/direct-trust
   cp evoting-e2e-dev/docker-compose/testdata/sdm/config/database_password.properties $SDM_LOCAL_PATH/sdmConfig/database_password.properties
