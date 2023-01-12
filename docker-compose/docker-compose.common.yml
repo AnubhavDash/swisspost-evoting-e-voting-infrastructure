@@ -48,7 +48,6 @@ services:
       AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
-      EXTENDED_AUTHENTICATION_CONTEXT_URL: http://extended-authentication:8009/ea-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
       VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
       VOTER_MATERIAL_CONTEXT_URL: http://voter-material:8002/vm-ws-rest
@@ -90,7 +89,6 @@ services:
       AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
-      EXTENDED_AUTHENTICATION_CONTEXT_URL: http://extended-authentication:8009/ea-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
       VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
       VOTER_MATERIAL_CONTEXT_URL: http://voter-material:8002/vm-ws-rest
@@ -134,7 +132,6 @@ services:
       AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
-      EXTENDED_AUTHENTICATION_CONTEXT_URL: http://extended-authentication:8009/ea-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
       VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
       VOTER_MATERIAL_CONTEXT_URL: http://voter-material:8002/vm-ws-rest
@@ -147,47 +144,6 @@ services:
     ports:
       - "6008:6008"
       - "8008:8008"
-    oom_kill_disable: true
-
-  extended-authentication:
-    depends_on:
-      database:
-        condition: service_healthy
-    build:
-      context: ${EVOTING_HOME}/voting-server/extended-authentication/
-      args:
-        DOCKER_REGISTRY: ${DOCKER_REGISTRY}
-    image: ev/extended-authentication:${EVOTING_VERSION}
-    container_name: extended-authentication
-    hostname: extended-authentication
-    security_opt:
-      - no-new-privileges
-    environment:
-      CATALINA_OPTS: >-
-        -Dtc.http.port=8009 -Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -XX:+UseParallelGC -Dch.post.it.environment=dev
-        -Dch.post.it.container=tomcat -Dch.post.it.config.dir=/data/appl/tomee/etc -Dch.post.it.logging.dir=/data/appl/tomee/logs
-        -Dch.post.it.logging.defaultSeverity=WARN -XX:+HeapDumpOnOutOfMemoryError
-        -Dtenantpasswordsdirectory=/data/appl/tomee/conf/password/tenant
-        -Donetimefiledirectory=/data/appl/tomee/conf/password -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:6009
-        -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=extended-authentication -Dotel.traces.exporter=jaeger
-        -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
-      TZ: Europe/Zurich
-      AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
-      CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
-      ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
-      EXTENDED_AUTHENTICATION_CONTEXT_URL: http://extended-authentication:8009/ea-ws-rest
-      VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
-      VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
-      VOTER_MATERIAL_CONTEXT_URL: http://voter-material:8002/vm-ws-rest
-      VOTING_WORKFLOW_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest
-      DATABASE_USER: extended_authentication
-      DATABASE_PASSWORD: extended_authentication
-    networks:
-      - area-voter-portal
-      - area-database
-    ports:
-      - "6009:6009"
-      - "8009:8009"
     oom_kill_disable: true
 
   election-information:
@@ -216,7 +172,6 @@ services:
       AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
-      EXTENDED_AUTHENTICATION_CONTEXT_URL: http://extended-authentication:8009/ea-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
       VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
       VOTER_MATERIAL_CONTEXT_URL: http://voter-material:8002/vm-ws-rest
@@ -257,7 +212,6 @@ services:
       AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
-      EXTENDED_AUTHENTICATION_CONTEXT_URL: http://extended-authentication:8009/ea-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
       VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
       VOTER_MATERIAL_CONTEXT_URL: http://voter-material:8002/vm-ws-rest
@@ -300,7 +254,6 @@ services:
       AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
-      EXTENDED_AUTHENTICATION_CONTEXT_URL: http://extended-authentication:8009/ea-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
       VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
       VOTER_MATERIAL_CONTEXT_URL: http://voter-material:8002/vm-ws-rest
@@ -316,6 +269,7 @@ services:
     ports:
       - "6003:6003"
       - "8003:8003"
+    volumes:
       - ./testdata/vote-verification/direct-trust/:/home/evote/keystore/
     oom_kill_disable: true
 
@@ -345,7 +299,6 @@ services:
       AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
-      EXTENDED_AUTHENTICATION_CONTEXT_URL: http://extended-authentication:8009/ea-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
       VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
       VOTER_MATERIAL_CONTEXT_URL: http://voter-material:8002/vm-ws-rest
@@ -358,7 +311,6 @@ services:
     ports:
       - "6004:6004"
       - "8014:8004"
-    volumes:
     oom_kill_disable: true
 
   message-broker-orchestrator:
