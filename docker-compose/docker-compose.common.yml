@@ -45,7 +45,6 @@ services:
         -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=api-gateway -Dotel.traces.exporter=jaeger
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
-      AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
@@ -59,51 +58,6 @@ services:
     ports:
       - "6006:6006"
       - "8011:8011"
-    oom_kill_disable: true
-
-  authentication:
-    depends_on:
-      database:
-        condition: service_healthy
-    build:
-      context: ${EVOTING_HOME}/voting-server/authentication/
-      args:
-        DOCKER_REGISTRY: ${DOCKER_REGISTRY}
-        TC_HTTP_PORT: 8000
-        TC_HTTPS_PORT: 9000
-    image: ev/authentication:${EVOTING_VERSION}
-    container_name: authentication
-    hostname: authentication
-    security_opt:
-      - no-new-privileges
-    environment:
-      CATALINA_OPTS: >-
-        -Dtc.http.port=8000 -Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -XX:+UseParallelGC -Dch.post.it.environment=dev
-        -Dch.post.it.container=tomcat -Dch.post.it.config.dir=/data/appl/tomee/etc -Dch.post.it.logging.dir=/data/appl/tomee/logs
-        -Dch.post.it.logging.defaultSeverity=WARN -XX:+HeapDumpOnOutOfMemoryError
-        -Dtenantpasswordsdirectory=/data/appl/tomee/conf/password/tenant
-        -Donetimefiledirectory=/data/appl/tomee/conf/password -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:6000
-        -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=authentication -Dotel.traces.exporter=jaeger
-        -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
-      TZ: Europe/Zurich
-      AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
-      CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
-      ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
-      VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
-      VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
-      VOTER_MATERIAL_CONTEXT_URL: http://voter-material:8002/vm-ws-rest
-      VOTING_WORKFLOW_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest
-      DATABASE_USER: authentication
-      DATABASE_PASSWORD: authentication
-    networks:
-      - area-voter-portal
-      - area-database
-    ports:
-      - "6000:6000"
-      - "8000:8000"
-    volumes:
-      - ./testdata/authentication/keystore:/data/appl/tomee/conf/password/tenant/
-      - ./testdata/authentication/keystore:/data/appl/tomee/conf/password/keys_tmp/
     oom_kill_disable: true
 
   certificate-registry:
@@ -129,7 +83,6 @@ services:
         -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=certificate-registry -Dotel.traces.exporter=jaeger
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
-      AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
@@ -169,7 +122,6 @@ services:
         -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=election-information -Dotel.traces.exporter=jaeger
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
-      AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
@@ -209,7 +161,6 @@ services:
         -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=vote-material -Dotel.traces.exporter=jaeger
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
-      AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
@@ -251,7 +202,6 @@ services:
         -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=vote-verification -Dotel.traces.exporter=jaeger
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
-      AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
@@ -296,7 +246,6 @@ services:
         -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=voting-workflow -Dotel.traces.exporter=jaeger
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
-      AUTHENTICATION_CONTEXT_URL: http://authentication:8000/au-ws-rest
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
