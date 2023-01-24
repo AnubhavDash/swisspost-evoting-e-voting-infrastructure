@@ -33,11 +33,6 @@ services:
       DATABASE_URL: jdbc:h2:tcp://h2:9093/~/h2db1;MODE=Oracle;DATABASE_TO_UPPER=true;SCHEMA=VOTE_VERIFICATION
       DATABASE_DRIVER: org.h2.Driver
 
-  voter-material:
-    environment:
-      DATABASE_URL: jdbc:h2:tcp://h2:9093/~/h2db1;MODE=Oracle;DATABASE_TO_UPPER=true;SCHEMA=VOTER_MATERIAL
-      DATABASE_DRIVER: org.h2.Driver
-
   voting-workflow:
     environment:
       DATABASE_URL: jdbc:h2:tcp://h2:9093/~/h2db1;MODE=Oracle;DATABASE_TO_UPPER=true;SCHEMA=VOTING_WORKFLOW
