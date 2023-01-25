@@ -46,7 +46,6 @@ services:
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
-      ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
       VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
       VOTING_WORKFLOW_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest
@@ -83,7 +82,6 @@ services:
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
-      ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
       VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
       VOTING_WORKFLOW_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest
@@ -95,44 +93,6 @@ services:
     ports:
       - "6008:6008"
       - "8008:8008"
-    oom_kill_disable: true
-
-  election-information:
-    depends_on:
-      database:
-        condition: service_healthy
-    build:
-      context: ${EVOTING_HOME}/voting-server/election-information/
-      args:
-        DOCKER_REGISTRY: ${DOCKER_REGISTRY}
-    image: ev/election-information:${EVOTING_VERSION}
-    container_name: election-information
-    hostname: election-information
-    security_opt:
-      - no-new-privileges
-    environment:
-      CATALINA_OPTS: >-
-        -Dtc.http.port=8001 -Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -XX:+UseParallelGC -Dch.post.it.environment=dev
-        -Dch.post.it.container=tomcat -Dch.post.it.config.dir=/data/appl/tomee/etc -Dch.post.it.logging.dir=/data/appl/tomee/logs
-        -Dch.post.it.logging.defaultSeverity=WARN -XX:+HeapDumpOnOutOfMemoryError
-        -Dtenantpasswordsdirectory=/data/appl/tomee/conf/password/tenant
-        -Donetimefiledirectory=/data/appl/tomee/conf/password -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:6001
-        -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=election-information -Dotel.traces.exporter=jaeger
-        -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
-      TZ: Europe/Zurich
-      CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
-      ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
-      VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
-      VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
-      VOTING_WORKFLOW_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest
-      DATABASE_USER: election_information
-      DATABASE_PASSWORD: election_information
-    networks:
-      - area-voter-portal
-      - area-database
-    ports:
-      - "6001:6001"
-      - "8001:8001"
     oom_kill_disable: true
 
   vote-verification:
@@ -161,7 +121,6 @@ services:
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
-      ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
       VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
       VOTING_WORKFLOW_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest
@@ -204,7 +163,6 @@ services:
         -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
       TZ: Europe/Zurich
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
-      ELECTION_INFORMATION_CONTEXT_URL: http://election-information:8001/ei-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
       VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
       VOTING_WORKFLOW_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest
