@@ -47,8 +47,6 @@ services:
       TZ: Europe/Zurich
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
-      VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
-      VOTING_WORKFLOW_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest
       MESSAGE_BROKER_ORCHESTRATOR_CONTEXT_URL: http://message-broker-orchestrator:8016/mo-ws-rest
     networks:
       - area-voter-portal
@@ -83,8 +81,6 @@ services:
       TZ: Europe/Zurich
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
-      VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
-      VOTING_WORKFLOW_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest
       DATABASE_USER: certificate_registry
       DATABASE_PASSWORD: certificate_registry
     networks:
@@ -122,8 +118,6 @@ services:
       TZ: Europe/Zurich
       CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
       VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
-      VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
-      VOTING_WORKFLOW_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest
       MESSAGE_BROKER_ORCHESTRATOR_CONTEXT_URL: http://message-broker-orchestrator:8016/mo-ws-rest
       DATABASE_USER: vote_verification
       DATABASE_PASSWORD: vote_verification
@@ -137,43 +131,6 @@ services:
       - "8003:8003"
     volumes:
       - ./testdata/vote-verification/direct-trust/:/home/evote/keystore/
-    oom_kill_disable: true
-
-  voting-workflow:
-    depends_on:
-      database:
-        condition: service_healthy
-    build:
-      context: ${EVOTING_HOME}/voting-server/voting-workflow/
-      args:
-        DOCKER_REGISTRY: ${DOCKER_REGISTRY}
-    image: ev/voting-workflow:${EVOTING_VERSION}
-    container_name: voting-workflow
-    hostname: voting-workflow
-    security_opt:
-      - no-new-privileges
-    environment:
-      CATALINA_OPTS: >-
-        -Dtc.http.port=8004 -Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -XX:+UseParallelGC -Dch.post.it.environment=dev
-        -Dch.post.it.container=tomcat -Dch.post.it.config.dir=/data/appl/tomee/etc -Dch.post.it.logging.dir=/data/appl/tomee/logs
-        -Dch.post.it.logging.defaultSeverity=WARN -XX:+HeapDumpOnOutOfMemoryError
-        -Dtenantpasswordsdirectory=/data/appl/tomee/conf/password/tenant
-        -Donetimefiledirectory=/data/appl/tomee/conf/password -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:6004
-        -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=voting-workflow -Dotel.traces.exporter=jaeger
-        -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
-      TZ: Europe/Zurich
-      CERTIFICATES_CONTEXT_URL: http://certificate-registry:8008/cr-ws-rest
-      VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
-      VERIFICATION_CODE_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest/votes
-      VOTING_WORKFLOW_CONTEXT_URL: http://voting-workflow:8004/vw-ws-rest
-      DATABASE_USER: voting_workflow
-      DATABASE_PASSWORD: voting_workflow
-    networks:
-      - area-voter-portal
-      - area-database
-    ports:
-      - "6004:6004"
-      - "8014:8004"
     oom_kill_disable: true
 
   message-broker-orchestrator:
