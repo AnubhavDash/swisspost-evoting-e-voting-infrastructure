@@ -18,11 +18,6 @@ services:
       - "8082:8082"
       - "9093:9093"
 
-  certificate-registry:
-    environment:
-      DATABASE_URL: jdbc:h2:tcp://h2:9093/~/h2db1;MODE=Oracle;DATABASE_TO_UPPER=true;SCHEMA=CERTIFICATE_REGISTRY
-      DATABASE_DRIVER: org.h2.Driver
-
   vote-verification:
     environment:
       DATABASE_URL: jdbc:h2:tcp://h2:9093/~/h2db1;MODE=Oracle;DATABASE_TO_UPPER=true;SCHEMA=VOTE_VERIFICATION
