@@ -62,13 +62,9 @@ prepare_multiple_sdm() {
   cp -R evoting-e2e-dev/docker-compose/testdata/sdm/systemKeys/. $SDM_LOCAL_PATH/systemKeys
   cp -R evoting-e2e-dev/docker-compose/testdata/sdm/direct-trust/. $SDM_LOCAL_PATH/direct-trust
   cp evoting-e2e-dev/docker-compose/testdata/sdm/config/database_password.properties $SDM_LOCAL_PATH/sdmConfig/database_password.properties
-  cp -R evoting-e2e-dev/docker-compose/testdata/sdm/tenant/. $SDM_LOCAL_PATH/tenant
-
-  mkdir -p $SDM_LOCAL_PATH/smart-cards
 
   echo "Configuring global secure-data-manager instances properties. Please wait..."
   printf "\nadmin.portal.enabled=false" >>$SDM_LOCAL_PATH/../application.properties
-  printf "\nsmartcards.profile=e2e-manual" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nrole.isConfig=false" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nrole.isTally=false" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nimport.export.zip.password=sdmpassword" >>$SDM_LOCAL_PATH/../application.properties
