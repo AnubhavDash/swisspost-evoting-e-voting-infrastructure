@@ -152,8 +152,7 @@ services:
 
   message-broker-1:
     build:
-      context: ../message-broker
-      dockerfile: ../message-broker/message-broker.dockerfile
+      context: ${EVOTING_HOME}/message-broker
       args:
         DOCKER_REGISTRY: ${DOCKER_REGISTRY}
     image: ev/message-broker:${EVOTING_VERSION}
@@ -172,12 +171,17 @@ services:
     networks:
       - area-control-component
       - area-message-broker
+    volumes:
+      - ./testdata/message-broker/ca_certificate.pem:/etc/rabbitmq/ca_certificate.pem
+      - ./testdata/message-broker/rabbit.definitions.json:/data/rabbit.definitions.json
+      - ./testdata/message-broker/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf
+      - ./testdata/message-broker/server_certificate.pem:/etc/rabbitmq/server_certificate.pem
+      - ./testdata/message-broker/server_key.pem:/etc/rabbitmq/server_key.pem
     oom_kill_disable: true
 
   message-broker-2:
     build:
-      context: ../message-broker
-      dockerfile: ../message-broker/message-broker.dockerfile
+      context: ${EVOTING_HOME}/message-broker
       args:
         DOCKER_REGISTRY: ${DOCKER_REGISTRY}
     image: ev/message-broker:${EVOTING_VERSION}
@@ -199,12 +203,17 @@ services:
     networks:
       - area-control-component
       - area-message-broker
+    volumes:
+      - ./testdata/message-broker/ca_certificate.pem:/etc/rabbitmq/ca_certificate.pem
+      - ./testdata/message-broker/rabbit.definitions.json:/data/rabbit.definitions.json
+      - ./testdata/message-broker/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf
+      - ./testdata/message-broker/server_certificate.pem:/etc/rabbitmq/server_certificate.pem
+      - ./testdata/message-broker/server_key.pem:/etc/rabbitmq/server_key.pem
     oom_kill_disable: true
 
   message-broker-3:
     build:
-      context: ../message-broker
-      dockerfile: ../message-broker/message-broker.dockerfile
+      context: ${EVOTING_HOME}/message-broker
       args:
         DOCKER_REGISTRY: ${DOCKER_REGISTRY}
     image: ev/message-broker:${EVOTING_VERSION}
@@ -226,6 +235,12 @@ services:
     networks:
       - area-control-component
       - area-message-broker
+    volumes:
+      - ./testdata/message-broker/ca_certificate.pem:/etc/rabbitmq/ca_certificate.pem
+      - ./testdata/message-broker/rabbit.definitions.json:/data/rabbit.definitions.json
+      - ./testdata/message-broker/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf
+      - ./testdata/message-broker/server_certificate.pem:/etc/rabbitmq/server_certificate.pem
+      - ./testdata/message-broker/server_key.pem:/etc/rabbitmq/server_key.pem
     oom_kill_disable: true
 
   haproxy:
