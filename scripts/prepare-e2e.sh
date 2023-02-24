@@ -73,7 +73,7 @@ prepare_multiple_sdm() {
   printf "\nrole.isConfig=false" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nrole.isTally=false" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nimport.export.zip.password=sdmpassword" >>$SDM_LOCAL_PATH/../application.properties
-  printf "\nchoiceCodeGenerationChunkSize=10" >>$SDM_LOCAL_PATH/../application.properties
+  printf "\nchoiceCodeGenerationChunkSize=3" >>$SDM_LOCAL_PATH/../application.properties
 
   echo "Creating setup, online and tally secure-data-manager. Please wait..."
   cp -R ./secure-data-manager-package-$evoting_version ./secure-data-manager-$evoting_version/SetupSDM
@@ -106,6 +106,8 @@ docker-compose ${composeFileOptions} up -d --force-recreate
 
 echo "Extracting and configuring the three secure-data-manager instances (OnlineSDM, SetupSDM, TallySDM)."
 prepare_multiple_sdm
+
+echo "End-to-end environment of e-voting ready!"
 
 echo "Starting to listen on docker container logs..."
 docker-compose ${composeFileOptions} logs --follow | grep --colour "SEVERE\|ERROR\|WARN"
