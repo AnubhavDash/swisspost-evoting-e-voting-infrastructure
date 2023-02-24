@@ -59,5 +59,3 @@ echo "Creating and running docker containers for an end-to-end test. Please wait
 cd evoting-e2e-dev
 ./scripts/prepare-e2e.sh
 cd ..
-
-echo "End-to-end environment of e-voting ready!"
