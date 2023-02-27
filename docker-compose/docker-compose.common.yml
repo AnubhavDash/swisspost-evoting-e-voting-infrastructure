@@ -36,17 +36,14 @@ services:
     security_opt:
       - no-new-privileges
     environment:
-      CATALINA_OPTS: >-
-        -Dtc.http.port=8011 -Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -XX:+UseParallelGC -Dch.post.it.environment=dev
-        -Dch.post.it.container=tomcat -Dch.post.it.config.dir=/data/appl/tomee/etc -Dch.post.it.logging.dir=/data/appl/tomee/logs
-        -Dch.post.it.logging.defaultSeverity=WARN -XX:+HeapDumpOnOutOfMemoryError
-        -Dtenantpasswordsdirectory=/data/appl/tomee/conf/password/tenant
-        -Donetimefiledirectory=/data/appl/tomee/conf/password -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:6006
-        -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=api-gateway -Dotel.traces.exporter=jaeger
-        -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
+      JAVA_TOOL_OPTIONS: |-
+        "-agentlib:jdwp=transport=dt_socket,address=*:6006,server=y,suspend=n"
+        '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=api-gateway'
+        '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250' '-Dotel.metrics.exporter=none'
       TZ: Europe/Zurich
-      VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
-      MESSAGE_BROKER_ORCHESTRATOR_CONTEXT_URL: http://message-broker-orchestrator:8016/mo-ws-rest
+      SERVER_PORT: 8011
+      VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest/
+      MESSAGE_BROKER_ORCHESTRATOR_CONTEXT_URL: http://message-broker-orchestrator:8016/mo-ws-rest/
     networks:
       - area-voter-portal
       - area-database
@@ -63,27 +60,21 @@ services:
       context: ${EVOTING_HOME}/voting-server/vote-verification/
       args:
         DOCKER_REGISTRY: ${DOCKER_REGISTRY}
-        TC_HTTP_PORT: 8003
-        TC_HTTPS_PORT: 9003
     image: ev/vote-verification:${EVOTING_VERSION}
     container_name: vote-verification
     hostname: vote-verification
     security_opt:
       - no-new-privileges
     environment:
-      CATALINA_OPTS: >-
-        -Dtc.http.port=8003 -Djava.security.egd=file:/dev/./urandom -Djava.awt.headless=true -server -XX:+UseParallelGC -Dch.post.it.environment=dev
-        -Dch.post.it.container=tomcat -Dch.post.it.config.dir=/data/appl/tomee/etc -Dch.post.it.logging.dir=/data/appl/tomee/logs
-        -Dch.post.it.logging.defaultSeverity=WARN -XX:+HeapDumpOnOutOfMemoryError
-        -Dtenantpasswordsdirectory=/data/appl/tomee/conf/password/tenant
-        -Donetimefiledirectory=/data/appl/tomee/conf/password -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:6003
-        -javaagent:/data/appl/libs/opentelemetry-javaagent.jar -Dotel.resource.attributes=service.name=vote-verification -Dotel.traces.exporter=jaeger
-        -Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250
+      JAVA_TOOL_OPTIONS: |-
+        "-agentlib:jdwp=transport=dt_socket,address=*:6003,server=y,suspend=n"
+        '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=vote-verification'
+        '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250' '-Dotel.metrics.exporter=none'
       TZ: Europe/Zurich
-      VERIFICATION_CONTEXT_URL: http://vote-verification:8003/vv-ws-rest
-      MESSAGE_BROKER_ORCHESTRATOR_CONTEXT_URL: http://message-broker-orchestrator:8016/mo-ws-rest
-      DATABASE_USER: vote_verification
-      DATABASE_PASSWORD: vote_verification
+      SERVER_PORT: 8003
+      MESSAGE_BROKER_ORCHESTRATOR_CONTEXT_URL: http://message-broker-orchestrator:8016/mo-ws-rest/
+      SPRING_DATASOURCE_USERNAME: vote_verification
+      SPRING_DATASOURCE_PASSWORD: vote_verification
       DIRECT_TRUST_KEYSTORE_LOCATION: /home/evote/keystore/signing_keystore_voting_server.p12
       DIRECT_TRUST_KEYSTORE_PASSWORD_LOCATION: /home/evote/keystore/signing_pw_voting_server.txt
     networks:
@@ -115,8 +106,8 @@ services:
       JAVA_TOOL_OPTIONS: |-
         "-agentlib:jdwp=transport=dt_socket,address=*:6016,server=y,suspend=n"
         '-Dserver.port=8016'
-        '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=message-broker-orchestrator' '-Dotel.traces.exporter=jaeger'
-        '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250'
+        '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=message-broker-orchestrator'
+        '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250' '-Dotel.metrics.exporter=none'
       TZ: Europe/Zurich
       SERVER_PORT: 8016
       SPRING_RABBITMQ_ADDRESSES: amqps://message-broker:5671
