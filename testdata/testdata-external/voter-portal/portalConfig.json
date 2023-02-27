@@ -4,8 +4,20 @@
     "writeIns": true
   },
   "identification": "dob",
+  "header": {
+    "logoPath": {
+      "desktop": "logo-post.png",
+      "mobile": "logo-post.png"
+    },
+    "logoHeight": {
+      "desktop": 84,
+      "mobile": 60
+    },
+    "background": "#ffcc00"
+  },
   "translatePlaceholders": {
     "en": {
+      "logo_title": "Swiss Post",
       "voting_card_1": "card 1",
       "voting_card_2": "card 2",
       "voting_card_3": "card 3",
@@ -15,6 +27,7 @@
       "support": "en@support.ch"
     },
     "de": {
+      "logo_title": "Die Post",
       "voting_card_1": "Stimmrechtsausweis",
       "voting_card_2": "dem Stimmrechtsausweis",
       "voting_card_3": "Dieser Stimmrechtsausweis",
@@ -24,6 +37,7 @@
       "support": "das Supportteam (evoting@post.ch)"
     },
     "fr": {
+      "logo_title": "La Poste",
       "voting_card_1": "carte de vote",
       "voting_card_2": "la carte de vote",
       "voting_card_3": "Cette carte de vote",
@@ -33,6 +47,7 @@
       "support": "l’équipe d’assistance (evoting@post.ch)"
     },
     "it": {
+      "logo_title": "La Posta",
       "voting_card_1": "carta 1",
       "voting_card_2": "carta 2",
       "voting_card_3": "carta 3",
@@ -42,6 +57,7 @@
       "support": "l’assistenza (evoting@post.ch)"
     },
     "rm": {
+      "logo_title": "La Posta",
       "voting_card_1": "**Karte 1",
       "voting_card_2": "**Karte 2",
       "voting_card_3": "**Karte 3",
