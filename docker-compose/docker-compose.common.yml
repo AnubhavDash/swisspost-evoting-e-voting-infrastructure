@@ -155,8 +155,8 @@ services:
     ports:
       - "7000:7000"
     volumes:
-      - ./testdata/voter-portal/portalConfig.json:/data/appl/midw/httpd/work/htdocs/vote/assets/configuration/portalConfig.json
-      - ./testdata/voter-portal/httpd.conf:/etc/httpd/conf/httpd.conf
+      - ./testdata/voter-portal/portalConfig.json:/usr/local/apache2/htdocs/vote/assets/configuration/portalConfig.json
+      - ./testdata/voter-portal/httpd.conf:/usr/local/apache2/conf/httpd.conf
     oom_kill_disable: true
 
   message-broker-1:
