@@ -65,7 +65,7 @@ prepare_multiple_sdm() {
 
   echo "Configuring global secure-data-manager instances properties. Please wait..."
   printf "\nadmin.portal.enabled=false" >>$SDM_LOCAL_PATH/../application.properties
-  printf "\nrole.isConfig=false" >>$SDM_LOCAL_PATH/../application.properties
+  printf "\nrole.isSetup=false" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nrole.isTally=false" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nimport.export.zip.password=sdmpassword" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nchoiceCodeGenerationChunkSize=3" >>$SDM_LOCAL_PATH/../application.properties
@@ -76,7 +76,7 @@ prepare_multiple_sdm() {
   mv ./secure-data-manager-package-$evoting_version ./secure-data-manager-$evoting_version/OnlineSDM
 
   echo "Configuring specific secure-data-manager instances properties. Please wait..."
-  sed -i 's/role.isConfig=false/role.isConfig=true/g' ./secure-data-manager-$evoting_version/SetupSDM/application.properties
+  sed -i 's/role.isSetup=false/role.isSetup=true/g' ./secure-data-manager-$evoting_version/SetupSDM/application.properties
   sed -i 's/role.isTally=false/role.isTally=true/g' ./secure-data-manager-$evoting_version/TallySDM/application.properties
 
   printf "\nvoting.portal.enabled=false" >>./secure-data-manager-$evoting_version/SetupSDM/application.properties
