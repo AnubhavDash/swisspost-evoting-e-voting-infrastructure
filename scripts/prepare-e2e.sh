@@ -64,7 +64,6 @@ prepare_multiple_sdm() {
   cp evoting-e2e-dev/docker-compose/testdata/sdm/config/database_password.properties $SDM_LOCAL_PATH/sdmConfig/database_password.properties
 
   echo "Configuring global secure-data-manager instances properties. Please wait..."
-  printf "\nadmin.portal.enabled=false" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nrole.isSetup=false" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nrole.isTally=false" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nimport.export.zip.password=sdmpassword" >>$SDM_LOCAL_PATH/../application.properties
