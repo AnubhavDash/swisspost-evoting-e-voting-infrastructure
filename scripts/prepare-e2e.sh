@@ -9,11 +9,11 @@
 
 set -o errexit
 
-source $EVOTING_DOCKER_HOME/scripts/copy-evoting-version-in-env-file.sh
+source $EVOTING_INFRASTRUCTURE_HOME/scripts/copy-evoting-version-in-env-file.sh
 
 reset_testdata() {
-  rm -rf $EVOTING_DOCKER_HOME/docker-compose/testdata
-  cp -r $EVOTING_DOCKER_HOME/testdata/testdata-external $EVOTING_DOCKER_HOME/docker-compose/testdata
+  rm -rf $EVOTING_INFRASTRUCTURE_HOME/docker-compose/testdata
+  cp -r $EVOTING_INFRASTRUCTURE_HOME/testdata/testdata-external $EVOTING_INFRASTRUCTURE_HOME/docker-compose/testdata
 }
 
 # Arg 1: prompt
@@ -39,7 +39,7 @@ rebuild_service_images() {
 }
 
 define_compose_file_options() {
-  composeFileOptions="-f ${EVOTING_DOCKER_HOME}/docker-compose/docker-compose.common.yml -f ${EVOTING_DOCKER_HOME}/docker-compose/docker-compose.h2.yml"
+  composeFileOptions="-f ${EVOTING_INFRASTRUCTURE_HOME}/docker-compose/docker-compose.common.yml -f ${EVOTING_INFRASTRUCTURE_HOME}/docker-compose/docker-compose.h2.yml"
 }
 
 prepare_multiple_sdm() {
