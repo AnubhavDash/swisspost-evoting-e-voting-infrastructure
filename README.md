@@ -6,6 +6,17 @@ does **not** represent Swiss
 Post's [productive environment](https://gitlab.com/swisspost-evoting/e-voting/e-voting-documentation/-/blob/master/Operations/Infrastructure%20whitepaper%20of%20the%20Swiss%20Post%20voting%20system.md)
 and omits numerous security elements such as HTTP security headers, separate network zones, and a web application firewall.
 
+## E-voting supported versions
+
+The following table indicates the versions of the e-voting system that can be used to run these end-to-end tests.
+
+| [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) version                  |
+|---------------------------------------------------------------------------------------------|
+| [0.15.2.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-0.15.2.1) |
+| [0.15.3.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-0.15.3.0) |
+| [1.0.0.2](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.0.0.2)   |
+| [1.2.0.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.2.0.0)   |
+
 ## Prerequisites
 
 - **Windows**  
