@@ -18,44 +18,9 @@ services:
       - "8082:8082"
       - "9093:9093"
 
-  authentication:
+  voting-server:
     environment:
-      DATABASE_URL: jdbc:h2:tcp://h2:9093/~/h2db1;MODE=Oracle;DATABASE_TO_UPPER=true;SCHEMA=AUTHENTICATION
-      DATABASE_DRIVER: org.h2.Driver
-
-  certificate-registry:
-    environment:
-      DATABASE_URL: jdbc:h2:tcp://h2:9093/~/h2db1;MODE=Oracle;DATABASE_TO_UPPER=true;SCHEMA=CERTIFICATE_REGISTRY
-      DATABASE_DRIVER: org.h2.Driver
-
-  election-information:
-    environment:
-      DATABASE_URL: jdbc:h2:tcp://h2:9093/~/h2db1;MODE=Oracle;DATABASE_TO_UPPER=true;SCHEMA=ELECTION_INFORMATION
-      DATABASE_DRIVER: org.h2.Driver
-
-  extended-authentication:
-    environment:
-      DATABASE_URL: jdbc:h2:tcp://h2:9093/~/h2db1;MODE=Oracle;DATABASE_TO_UPPER=true;SCHEMA=EXTENDED_AUTHENTICATION
-      DATABASE_DRIVER: org.h2.Driver
-
-  vote-verification:
-    environment:
-      DATABASE_URL: jdbc:h2:tcp://h2:9093/~/h2db1;MODE=Oracle;DATABASE_TO_UPPER=true;SCHEMA=VOTE_VERIFICATION
-      DATABASE_DRIVER: org.h2.Driver
-
-  voter-material:
-    environment:
-      DATABASE_URL: jdbc:h2:tcp://h2:9093/~/h2db1;MODE=Oracle;DATABASE_TO_UPPER=true;SCHEMA=VOTER_MATERIAL
-      DATABASE_DRIVER: org.h2.Driver
-
-  voting-workflow:
-    environment:
-      DATABASE_URL: jdbc:h2:tcp://h2:9093/~/h2db1;MODE=Oracle;DATABASE_TO_UPPER=true;SCHEMA=VOTING_WORKFLOW
-      DATABASE_DRIVER: org.h2.Driver
-
-  message-broker-orchestrator:
-    environment:
-      SPRING_DATASOURCE_URL: jdbc:h2:tcp://h2:9093/~/h2db1;MODE=Oracle;DATABASE_TO_UPPER=true;SCHEMA=MESSAGE_BROKER_ORCHESTRATOR
+      SPRING_DATASOURCE_URL: jdbc:h2:tcp://h2:9093/~/h2db1;MODE=Oracle;DATABASE_TO_UPPER=true;SCHEMA=VOTING_SERVER
       SPRING_DATASOURCE_DRIVER_CLASS: org.h2.Driver
 
   control-component-1:
