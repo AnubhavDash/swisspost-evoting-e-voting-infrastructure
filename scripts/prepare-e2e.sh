@@ -49,7 +49,7 @@ prepare_multiple_sdm() {
 
   rm -rf secure-data-manager*
 
-  evoting_version=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout -f e-voting/pom.xml)
+  evoting_version=$(mvn help:evaluate -s $EVOTING_HOME/.mvn/settings.xml -Dexpression=project.version -q -DforceStdout -f $EVOTING_HOME/pom.xml)
   SDM_LOCAL_PATH=./secure-data-manager-package-$evoting_version/sdm
 
   unzip "e-voting/secure-data-manager/packaging/target/secure-data-manager-package-$evoting_version.zip" -d ./secure-data-manager-package-$evoting_version
