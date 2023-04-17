@@ -49,7 +49,7 @@ prepare_multiple_sdm() {
 
   rm -rf secure-data-manager*
 
-  evoting_version=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout -f e-voting/pom.xml)
+  evoting_version=$(mvn help:evaluate -s $EVOTING_HOME/.mvn/settings.xml -Dexpression=project.version -q -DforceStdout -f $EVOTING_HOME/pom.xml)
   SDM_LOCAL_PATH=./secure-data-manager-package-$evoting_version/sdm
 
   unzip "e-voting/secure-data-manager/packaging/target/secure-data-manager-package-$evoting_version.zip" -d ./secure-data-manager-package-$evoting_version
@@ -59,7 +59,6 @@ prepare_multiple_sdm() {
   mkdir -p $SDM_LOCAL_PATH/sdmConfig
 
   cp -R evoting-e2e-dev/docker-compose/testdata/sdm/config/. $SDM_LOCAL_PATH/config
-  cp -R evoting-e2e-dev/docker-compose/testdata/sdm/systemKeys/. $SDM_LOCAL_PATH/systemKeys
   cp -R evoting-e2e-dev/docker-compose/testdata/sdm/direct-trust/. $SDM_LOCAL_PATH/direct-trust
   cp evoting-e2e-dev/docker-compose/testdata/sdm/config/database_password.properties $SDM_LOCAL_PATH/sdmConfig/database_password.properties
 
