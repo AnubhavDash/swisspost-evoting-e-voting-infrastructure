@@ -39,42 +39,55 @@ To facilitate testing, this guide describes how to run a test when all three ins
 
 ## Day 1 - Setting up the election event
 
-### Online SDM - Import test data:
+### Setup SDM - Preconfiguration:
+
+**Workflow**
+
+1. Launch the Setup SDM in ```C:/tmp/secure-data-manager-<version>/SetupSDM/SecureDataManager.exe```.
+2. After the SDM initiates, the preconfiguration process will commence automatically, utilizing the files found in the
+   directory ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/input```. A new entry will added to the **Election Events**
+3. Select the newly created **Post_E2E_DEV** election event using the checkbox.
+4. Click **EXPORT**.
+5. Select an arbitrary location for the export, e.g. ```C:/tmp/1-export-Post_E2E_DEV.sdm```.
+6. Close the Setup SDM.
+
+### Online SDM - Import preconfiguration:
+
+For real Election Events the export and transfer are performed with USB Sticks.
 
 ![Online SDM](../.gitlab/media/online-sdm.png)
 
 **Workflow:**
-1. Launch the Online SDM in ```C:/tmp/secure-data-manager-<version>/OnlineSDM/SecureDataManager.exe```
-2. Click **IMPORT**
-3. Navigate and select the SDM archive previously downloaded at: [IMPORT-ME](../testdata/testdata-external/sdm/import-me.sdm)
-4. Click **Open**
+
+1. Launch the Online SDM in ```C:/tmp/secure-data-manager-<version>/OnlineSDM/SecureDataManager.exe```.
+2. Click **IMPORT**.
+3. Select the previously exported content to ```C:/tmp/1-export-Post_E2E_DEV.sdm```.
+4. Click **Open**.
 
 ---
 
 ### Online SDM - Request and import the CC-Keys
+
 This function provides the public keys of the control components.
 These keys are crucial for verifiability and privacy protection in the cryptographic protocol.
 
 **Workflow:**
-1. Click **Election Events** to select your election event in the SDM
-2. Select ```Post_E2E_DEV```
-3. Click on **REQUEST CC KEYS** to start the import.
-4. Wait for successful confirmation by the SDM.
+
+1. Select **Post_E2E_DEV** in the **Election Events** using the checkbox.
+2. Click on **REQUEST CC KEYS** to start the request/import.
+3. Wait for successful confirmation by the SDM.
 
 ---
 
 ### Online SDM - Export Election Event
 
 **Workflow:**
-1. Click **Election Events**
-2. Select **Post_E2E_DEV**
-3. Click **EXPORT**
-4. **Select all items**
-5. Enter the password of the ```integration_online.p12```(*The password for the integration_online.p12 provided for tests is "222222"*)
-6. Click **EXPORT**
-7. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/1-export-Post_E2E_DEV```
-8. Wait until all data has successfully been exported
-9. Close the Online SDM
+
+1. Click **Election Events**.
+2. Select **Post_E2E_DEV** in the **Election Events** using the checkbox.
+3. Click **EXPORT**.
+4. Select an arbitrary location for the export, e.g. ```C:/tmp/2-export-Post_E2E_DEV.sdm```.
+5. Close the Online SDM.
 
 ---
 
@@ -83,93 +96,75 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 ![Setup SDM](../.gitlab/media/setup-sdm.png)
 
 **Workflow:**
-1. Launch the Setup SDM in ```C:/tmp/secure-data-manager-<version>/SetupSDM/SecureDataManager.exe```
-2. Click **IMPORT**
-3. Select the Election Event previously exported to ```C:/tmp/1-export-Post_E2E_DEV```
-4. Click **Open**
+
+1. Launch the Setup SDM in ```C:/tmp/secure-data-manager-<version>/SetupSDM/SecureDataManager.exe```.
+2. Known-issue: there is a preconfiguration error message shown to the user. Please ignore it.
+3. Click **IMPORT**.
+4. Select the Election Event previously exported to ```C:/tmp/2-export-Post_E2E_DEV.sdm```.
+5. Click **Open**.
 
 ---
 
 ### Setup SDM - Constitute the Admin Board
 
-In order to make testing accessible, this guide describes a special configuration for automated E2E Tests where the Smart Cards are simulated and no physical hardware is required.\
-This configuration is activated by the property ```smartcards.profile=e2e``` in ```C:/tmp/secure-data-manager-<version>/SetupSDM/application.properties```\
-The threshold of the number of Administration Board members required to activate the Administration Board is configurable.\
-In order to simplify testing a single member of the Administration Board can activate the Administration Board in the current configuration.
-
 **Workflow:**
-1. Click **Administration Boards**
-2. Select **Admin Board**
-3. Click **CONSTITUTE**
-4. Click **CHOOSE FILE**
-5. Select the [tenant key file](../testdata/testdata-external/sdm/tenant/tenant_100.sks)
-6. Enter the password of the tenant key (see [tenant_PW.txt](../testdata/testdata-external/sdm/tenant/tenant_PW.txt))
-7. Click **Open**
-8. Navigate to ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/smart-cards```
-9. For each member of the Administration Board (e.g. 2 members):
-   + Create an empty text file *smart-card.b64*
-   + Enter a PIN (*e.g. "222222" - When simulating Smart Cards the PIN has no effect*)
-   + Click **OK**
-   + Rename the file ```smart-card.b64``` to ```smart-card.b64.ab<N>``` (*e.g. smart-card.b64.ab1, smart-card.b64..ab2*)
-10. The directory ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/smart-cards``` shall contain:
--  *smart-card.b64.ab1*
--  *smart-card.b64.ab2*
+
+1. Click **Administration Boards**.
+2. Select **Admin Board** **Post_E2E_DEV**.
+3. Click **CONSTITUTE**.
+4. For each member of the Administration Board:
+    + Insert and confirm the member password. It must respect the policy shown below.
+    + We suggest the first password to be ```Password_AB1``` and the second to be ```Password_AB2```.
+5. Once the two members passwords have been successfully entered. Click on **CONSTITUTE**.
+6. Wait for the confirmation message of successful constitution.
 
 ---
 
 ### Setup SDM - Secure the Election Event
 
 **Workflow:**
-1. Click **Election Events**
-2. Select ```Post_E2E_DEV```
-3. Click **SECURE**
-4. The status of the Election Event will change to **Ready**
+
+1. Click **Election Events**.
+2. Select **Post_E2E_DEV** in the **Election Events** using the checkbox.
+3. Click **SECURE**.
+4. The status of the Election Event will change to **Ready** once the secure process is finished.
 
 ---
 
 ### Setup SDM - Activate the Administration Board
 
 **Workflow:**
-1. Click ```Post_E2E_DEV```
-2. Click **Activate Administration Board**
-3. Navigate to ```C:/tmp/secure-data-manager-<version>/SetupSDM/SecureDataManager.exe```
-4. For each member of the Administration Board:
-   + Rename the corresponding ```AB<N>.b64``` file to ```smart-card.b64```
-   + Enter the PIN (*e.g. "222222"*)
-   + Click **OK**
-   + Rename the file ```smart-card.b64``` back to ```smart-card.b64.<N>``` (*e.g. smart-card.b64.ab1, smart-card.b64.ab2*)
-5. For each member of the Administration Board:
-   + Click **ACTIVATE**
+
+1. Click on ```Urnengang Template``` to enter into the election event itself.
+2. Click **ACTIVATE ADMIN BOARD**.
+3. Since the configuration specifies a threshold to 1 member, you are required only to enter one of the two members password.
+    + The suggested password were ```Password_AB1``` and ```Password_AB2```.
+4. Once you entered successfully at least one of the two passwords, click **ACTIVATE**.
+5. Wait for the successful confirmation message.
 
 ---
 
-### Setup SDM - Prepare Ballot and Voting Card Sets
+### Setup SDM - Update Ballot and Precompute Voting Card Sets
 
 **Workflow:**
+
 1. Click **Ballots**
-2. **Select all Ballots**
-3. Click **SIGN**
-4. Click **Voting Card Sets**
-5. Click **LOCKED**
-6. **Select all Voting Card Sets**
-7. Click **PRECOMPUTE** (*The status changes to "Pre-computing" - This process can take some time*)
+2. Click **UPDATE**
+3. Click **Voting Card Sets**
+4. Select **LOCKED** tab
+5. Click **PRECOMPUTE** (*This process can take some time*) and wait for all entries to be switched to the **PRE-COMPUTED** tab.
 
 ---
 
 ### Setup SDM - Export Election Event
 
-For real Election Events the export and transfer would be performed with USB Sticks.
-
 **Workflow:**
+
 1. Click **Election Events**
-2. Select **Post_E2E_DEV**
+2. Select **Post_E2E_DEV** in the **Election Events** using the checkbox.
 3. Click **EXPORT**
-4. **Select all items**
-5. Enter the password of the ```integration_online.p12``` (*The password for the integration_online.p12 provided for tests is "222222"*)
-6. Click **EXPORT**
-7. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/2-export-Post_E2E_DEV```
-8. Wait until all data has successfully been exported
-9. Close the Setup SDM
+4. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/3-export-Post_E2E_DEV.sdm```
+5. Close the Setup SDM
 
 ---
 
@@ -178,42 +173,38 @@ For real Election Events the export and transfer would be performed with USB Sti
 ![Online SDM](../.gitlab/media/online-sdm.png)
 
 **Workflow:**
+
 1. Launch the Online SDM in ```C:/tmp/secure-data-manager-<version>/OnlineSDM/SecureDataManager.exe```
 2. Click **IMPORT**
-3. Select the Election Event previously exported to ```C:/tmp/2-export-Post_E2E_DEV```
+3. Select the Election Event previously exported to ```C:/tmp/3-export-Post_E2E_DEV.sdm```
 4. Click **Open**
 
 ---
 
-### Online SDM - Compute Voting Card Sets
+### Online SDM - Compute and Download Voting Card Sets
 
 **Workflow:**
-1. Click **Election Events**
-2. Select ```Post_E2E_DEV```
-3. Click **Voting Card Sets**
-4. Click **PRE-COMPUTED**
-5. **Select all Voting Card Sets**
-6. Click **COMPUTE** (*The status changes to "Computing" - This process can take some time*)
-7. Click **SYNC** repeatedly until all Voting Card Sets appear under **COMPUTED**
-8. Click **COMPUTED**
-9. **Select all Voting Card Sets**
-10. Click **DOWNLOAD**
-11. All Voting Card Sets have been moved to **DOWNLOADED**
+
+1. Click **Election Events**.
+2. Click on ```Urnengang Template``` to enter into the election event itself.
+3. Click **Voting Card Sets**.
+4. Select **PRE-COMPUTED** tab.
+5. Click **COMPUTE** (*The entries switch to the **COMPUTING** tab - This process can take some time*)
+6. Click **UPDATE COMPUTING STATUS** repeatedly until all Voting Card Sets appear under **COMPUTED**.
+7. Select **COMPUTED** tab.
+8. Click **DOWNLOAD ALL VOTING CARD SETS** and wait until all Voting Card Sets have been moved to the **DOWNLOADED** tab.
 
 ---
 
 ### Online SDM - Export Election Event
 
 **Workflow:**
+
 1. Click **Election Events**
-2. Select ```Post_E2E_DEV```
+2. Select **Post_E2E_DEV** in the **Election Events** using the checkbox.
 3. Click **EXPORT**
-4. **Select all items**
-5. Enter the password of the ```integration_online.p12```(*The password for the integration_online.p12 provided for tests is "222222"*)
-6. Click **EXPORT**
-7. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/3-export-Post_E2E_DEV```
-8. Wait until all data has successfully been exported
-9. Close the Online SDM
+4. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/4-export-Post_E2E_DEV.sdm```
+5. Close the Online SDM
 
 ---
 
@@ -222,109 +213,104 @@ For real Election Events the export and transfer would be performed with USB Sti
 ![Setup SDM](../.gitlab/media/setup-sdm.png)
 
 **Workflow:**
+
 1. Launch the Setup SDM in ```C:/tmp/secure-data-manager-<version>/SetupSDM/SecureDataManager.exe```
 2. Click **IMPORT**
-3. Select the Election Event previously exported to ```C:/tmp/3-export-Post_E2E_DEV```
+3. Select the Election Event previously exported to ```C:/tmp/4-export-Post_E2E_DEV.sdm```
 4. Click **Open**
 
 ---
 
-### Setup SDM - Download and generate Voting Card Sets
+### Setup SDM - Generate Voting Card Sets
 
 **Workflow:**
-1. Click **Election Events**
-2. Select ```Post_E2E_DEV```
-3. Click **Voting Card Sets**
-4. Click **DOWNLOADED**
-5. **Select all Voting Card Sets**
-6. Click **GENERATE**
-7. All Voting Card Sets have been moved to **GENERATING**
-8. Click **UPDATE GENERATING STATUS** repeatedly until all Voting Card Sets appear under **GENERATED**
+
+1. Click **Election Events**.
+2. Click on ```Urnengang Template``` to enter into the election event itself.
+3. Click **Voting Card Sets**.
+4. Select **DOWNLOADED** tab.
+5. Click **GENERATE** (*The entries switch to the **GENERATING** tab - This process can take some time*)
+6. Click **UPDATE GENERATING STATUS** repeatedly until all Voting Card Sets appear under **GENERATED**
+7. Select **GENERATED** tab.
 
 ---
 
 ### Setup SDM - Sign Voting Card Sets
 
 **Workflow:**
-1. Click **Activate Administration Board**
-2. Navigate to ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/smart-cards```
-3. For each member of the Administration Board:
-   + Rename the corresponding ```smart-card.b64.ab<N>``` file to ```smart-card.b64```
-   + Enter the PIN (*e.g. "222222"*)
-   + Click **OK**
-   + Rename the file ```smart-card.b64``` back to ```smart-card.b64.<N>``` (*e.g. smart-card.b64.ab1, smart-card.b64.ab2*)
-4. For each member of the Administration Board:
-   + Click **ACTIVATE**
-5. Click **GENERATED**
-6. **Select all Voting Card Sets**
-7. Click **SIGN**
-8. All Voting Card Sets are now under **SIGNED**
+
+1. Click **ACTIVATE ADMIN BOARD**.
+2. Since the configuration specifies a threshold to 1 member, you are required only to enter one of the two members password.
+    + The suggested password were ```Password_AB1``` and ```Password_AB2```.
+3. Once you entered successfully at least one of the two passwords, click **ACTIVATE**.
+4. Wait for the successful confirmation message.
+5. Click **SIGN**
+6. All Voting Card Sets are now under **SIGNED** tab.
 
 ---
 
-### Setup SDM - Generate print file
+### Setup SDM - Generate print file and first Upload
 
 **Workflow:**
-1.  Click **SIGNED**
-2. Click **GENERATE PRINT FILE**
+
+1. Select **SIGNED** tab.
+2. Click **GENERATE PRINT FILE** and wait for successful confirmation message.
+3. Click **UPLOAD** and wait for successful confirmation message.
 
 ---
 
 ## Day 2 - Release of the election event
 
-### Setup SDM - Constitute Electoral Authorities
+### Setup SDM - Constitute Electoral Board
 
 **Workflow:**
+
 1. Click **Election Events**
-2. Click **Post_E2E_DEV**
-3. Click **Electoral Authorities**
-4. Select the Electoral Authority *Post_E2E_DEV*
-5. Click **CONSTITUTE**
-6. Enter two times the EA1 password (*e.g. "E-voting_EA1"*)
-7. Click **OK**
-8. Enter two times the EA2 password (*e.g. "E-voting_EA2"*)
-9. Click **OK**
-10. Wait for successful confirmation by the SDM. The status of the Election Event will change to **Ready**
+2. Click on ```Urnengang Template``` to enter into the election event itself.
+3. Click **Electoral Board**
+4. Click **CONSTITUTE**
+5. Enter two times the EB1 password (*e.g. ```Password_EB1```*)
+6. Click **OK**
+7. Enter two times the EB2 password (*e.g. ```Password_EB2```*)
+8. Click **OK**
+9. Click **CONSTITUTE**
+10. Wait for successful confirmation by the SDM. The status of the electoral board will change to **Ready**
 
 ---
 
-### Setup SDM - Sign Electoral Authorities
+### Setup SDM - Sign Electoral Board
 
 **Workflow:**
-1. Click **Electoral Authorities**
-2. Select **Post_E2E_DEV**
-3. Click **SIGN**
-4. Wait for successful confirmation by the SDM.
+
+1. Click **Electoral Board**
+2. Click **SIGN**
+3. Wait for successful confirmation by the SDM. The status of the electoral board will change to **Signed**
 
 ---
-
 
 ### Setup SDM - Sign Test Ballot Boxes
 
 **Workflow:**
-1. Click **Election Events**
-2. Select **Post_E2E_DEV**
-3. Click **Ballot Boxes**
-4. Click **READY**
-5. Click **TEST**
-6. **Select all Ballot Boxes** (*Regular and Test Ballot Boxes*)
-7. Click **SIGN**
-8. All Ballot Boxes are now under **SIGNED**
+
+1. Click **Ballot Boxes**.
+2. Select **READY** tab.
+3. Select **TEST** sub-tab.
+4. **Select all Ballot Boxes**.
+5. Click **SIGN**.
+6. All Ballot Boxes are now under **SIGNED**.
 
 ---
 
 ### Setup SDM - Export Election Event and Transfer to the Online SDM
 
 **Workflow:**
-1. Click **Election Events**
-2. Select **Post_E2E_DEV**
-3. Click **EXPORT**
-4. **Select all items**
-5. Enter the password of the ```integration_online.p12``` (*The password for the integration_online.p12 provided for tests is "222222"*)
-6. Click **EXPORT**
-7. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/4-export-Post_E2E_DEV```
-8. Wait until all data has successfully been exported
-9. Close the Setup SDM
+
+1. Click **Election Events**.
+2. Select **Post_E2E_DEV**.
+3. Click **EXPORT**.
+4. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/5-export-Post_E2E_DEV.sdm```.
+5. Wait until all data has successfully been exported.
+6. Close the Setup SDM.
 
 ---
 
@@ -333,9 +319,10 @@ For real Election Events the export and transfer would be performed with USB Sti
 ![Online SDM](../.gitlab/media/online-sdm.png)
 
 **Workflow:**
+
 1. Launch the Online SDM in ```C:/tmp/secure-data-manager-<version>/OnlineSDM/SecureDataManager.exe```
 2. Click **IMPORT**
-3. Select the Election Event previously exported to ```C:/tmp/4-export-Post_E2E_DEV```
+3. Select the Election Event previously exported to ```C:/tmp/5-export-Post_E2E_DEV.sdm```
 4. Click **OK**
 
 ---
@@ -343,31 +330,30 @@ For real Election Events the export and transfer would be performed with USB Sti
 ### Online SDM - Synchronize Election Event
 
 **Workflow:**
-1. Click **Election Events**
-2. Select **Post_E2E_DEV**
-3. Click **SYNC** (*in order to synchronize the Election Event with the voter portal*)
-4. Verify that all elements were successfully signed and synchronized:
-   + Ballots
-   + Voting Card Sets
-   + Electoral Authorities
-   + Ballot Boxes
 
-Note: If all status are not "synchronized", please click again on **SYNC**, this is a known issue
+1. Click **Election Events**
+2. Click on ```Urnengang Template``` to enter into the election event itself.
+3. Click **Ballot Boxes**.
+4. Select **SIGNED** tab.
+5. Click **UPLOAD**
+6. Verify that all elements were successfully signed and uploaded:
+    + Ballots
+    + Voting Card Sets
+    + Electoral Board
+    + Ballot Boxes
 
 ---
 
 ### Online SDM - Export Election Event
 
 **Workflow:**
+
 1. Click **Election Events**
 2. Select ```Post_E2E_DEV```
 3. Click **EXPORT**
-4. **Select all items**
-5. Enter the password of the ```integration_online.p12```(*The password for the integration_online.p12 provided for tests is "222222"*)
-6. Click **EXPORT**
-7. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/5-export-Post_E2E_DEV```
-8. Wait until all data has successfully been exported
-9. Close the Online SDM
+4. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/6-export-Post_E2E_DEV.sdm```
+5. Wait until all data has successfully been exported
+6. Close the Online SDM
 
 ## Voter-portal
 
@@ -376,27 +362,30 @@ Voting is done from a WEB browser.
 ### Voter-portal - Submit Votes from the browser
 
 **Workflow:**
+
 1. Open the following URL in your browser: http://localhost:7000/vote/#/legal-terms/**EEID**
 2. Acknowledge the **Legal Terms**
 3. In order to authenticate yourself as a voter, enter:
-   + the **Start Voting Key**
-   + the **date of birth**
+    + the **Start Voting Key**
+    + the **date of birth**
 4. Make your selection
 5. Validated your choice
 6. Confirm your choice with your **Vote Cast Code**
 
 **The information in points 1 to 6 in bold are described below:**
 
-The Election Event ID EEID is a hex number, e.g. ```dfffc06a3ee249fa9b72584507a55fd3```
+The Election Event ID EEID is a hex number, e.g. ```89366520BD5AE183DD6B28AA81D25448```
 The current EEID corresponds to the folder name in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config```
 
 The voter needs 4 values:
-1. Start Voting Key: Initializing (e.g. ihhrubtmb3rpchyu6kvg)
-2. Ballot Casting Key: Confirmation
-3. Vote Cast Code: Finalisation
-4. Date of birth: 2nd factor (01.01.1970 for all voters as a test value)
 
-The first 3 values can be found in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config/<EEID>/ONLINE/printing/evoting-print_Post_E2E_DEV.xml:```\
+1. Start Voting Key: Initializing (e.g. t6zwyjppxohur6bpxt7456mf)
+2. Ballot Casting Key: Confirmation (e.g. 967236893)
+3. Vote Cast Return Code: Finalization (e.g. 32867235)
+4. Date of birth: 2nd factor (01.06.1944 for all voters as a test value)
+
+The first 3 values can be found
+in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config/<EEID>/ONLINE/printing/evoting-print_Post_E2E_DEV.xml:```\
 ![img.png](../.gitlab/media/evoting-print_Post_E2E_DEV.png)
 
 ---
@@ -405,55 +394,53 @@ The first 3 values can be found in ```C:/tmp/secure-data-manager-<version>/Setup
 
 ![Online SDM](../.gitlab/media/online-sdm.png)
 
-### Online SDM - Import Election Event in the Online SDM
+### Online SDM - Import Election Event
 
 **Workflow:**
+
 1. Launch the Online SDM in ```C:/tmp/secure-data-manager-<version>/OnlineSDM/SecureDataManager.exe```
 2. Click **IMPORT**
-3. Select the Election Event previously exported to ```C:/tmp/5-export-Post_E2E_DEV```
+3. Select the Election Event previously exported to ```C:/tmp/6-export-Post_E2E_DEV.sdm```
 4. Click **OK**
 
 ### Online SDM - Mixing the Ballot Boxes
 
 **Workflow:**
-1. Click **Election Events**
-2. Select ```Post_E2E_DEV```
-3. Click **Ballot Boxes**
-4. Click **SIGNED**
+
+1. Click **Election Events**.
+2. Click on ```Urnengang Template``` to enter into the election event itself.
+3. Click **Ballot Boxes**.
+4. Select **SIGNED** tab.
 5. Select all Ballot Boxes (*Regular and Test Ballot Boxes*)
 6. Click **MIX**
-7. **Enter the shown Confirmation Code**
-8. Click **CONFIRM** (*This process can take some time*)
-9. Click **MIXING**
-10. **Select all Ballot Boxes** (*Regular and Test Ballot Boxes*)
-11. Click **UPDATE MIXING STATUS** repeatedly until all Ballot Boxes appear under **MIXED**
+7. **Enter the shown Confirmation Code**.
+8. Click **CONFIRM**.
+9. Select **MIXING** tab.
+10. **Select all Ballot Boxes** and click **UPDATE MIXING STATUS** repeatedly until all Ballot Boxes appear under **MIXED** (*This process can take
+    some time*)
+11. Select **MIXED** tab.
 
 ---
 
 ### Online SDM - Download the Ballot Boxes
 
 **Workflow:**
-1. Click **Ballot Boxes**
-2. Click **MIXED**
-3. Select all Ballot Boxes (*Regular and Test Ballot Boxes*)
-4. Click **DOWNLOAD**
-5. Wait until all Ballot Boxes appear under **DOWNLOADED**
+
+1. **Select all Ballot Boxes** and click **DOWNLOAD**
+2. Wait until all Ballot Boxes appear under **DOWNLOADED**
 
 ---
 
-### Online SDM - Export and Transfer the Election Event to the Post-Processing SDM
+### Online SDM - Export Election Event
 
 **Workflow:**
-1. Click **Election Events**
-2. Select **Post_E2E_DEV**
-3. Click **EXPORT**
-4. **Select all items**
-5. Enter the password of the ```integration_online.p12``` (*The password for the integration_online.p12 provided for tests is "222222"*)
-6. Click **EXPORT**
-7. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/6-export-Post_E2E_DEV```
-8. Wait until all data has successfully been exported
-9. Close the Online SDM
 
+1. Click **Election Events**
+2. Select ```Post_E2E_DEV```
+3. Click **EXPORT**
+4. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/7-export-Post_E2E_DEV.sdm```
+5. Wait until all data has successfully been exported
+6. Close the Online SDM
 ---
 
 ### Tally SDM - Import Election Event
@@ -461,9 +448,10 @@ The first 3 values can be found in ```C:/tmp/secure-data-manager-<version>/Setup
 ![Tally SDM](../.gitlab/media/tally-sdm.png)
 
 **Workflow:**
+
 1. Launch the Tally SDM in ```C:/tmp/secure-data-manager-<version>/TallySDM/SecureDataManager.exe```
 2. Click **IMPORT**
-3. Select the Election Event previously exported to ```C:/tmp/6-export-Post_E2E_DEV```
+3. Select the Election Event previously exported to ```C:/tmp/7-export-Post_E2E_DEV.SDM```
 4. Click **OK**
 
 ---
@@ -471,40 +459,30 @@ The first 3 values can be found in ```C:/tmp/secure-data-manager-<version>/Setup
 ### Tally SDM - Activate the Administration Board
 
 **Workflow:**
-1. Copy the simulated smart cards of the Administration Board and Electoral Authority from
-   + C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/smart-cards to
-   + C:/tmp/secure-data-manager-<version>/TallySDM/sdm/smart-cards
-2. Click **Election Events**
-3. Select **Post_E2E_DEV**
-4. Click **Activate Administration Board**
-5. Navigate to ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/smart-cards```
-6. Copy all ```smart-card.b64.ab<N>``` files into ```C:/tmp/secure-data-manager-<version>/TallySDM/sdm/smart-cards```
-7. Navigate to ```C:/tmp/secure-data-manager-<version>/TallySDM/sdm/smart-cards```
-8. For each member of the Administration Board:
-   + Rename the corresponding ```smart-card.b64.ab<N>``` file to ```smart-card.b64```
-   + Enter the PIN (*e.g. "222222"*)
-   + Click **OK**
-   + Rename the file ```smart-card.b64``` back to ```smart-card.b64.ab<N>``` (*e.g. smart-card.b64.ab1, smart-card.b64.ab2*)
-9. For each member of the Administration Board:
-   + Click **ACTIVATE**
+
+1. Click on ```Urnengang Template``` to enter into the election event itself.
+2. Click **ACTIVATE ADMIN BOARD**.
+3. Since the configuration specifies a threshold to 1 member, you are required only to enter one of the two members password.
+   + The suggested password were ```Password_AB1``` and ```Password_AB2```.
+4. Once you entered successfully at least one of the two passwords, click **ACTIVATE**.
+5. Wait for the successful confirmation message.
 
 ---
 
-### Tally SDM - Offline Mixing and Decryption
+### Tally SDM - Decryption
 
 **Workflow:**
-1. Click **Ballot Boxes**
-2. Click **DOWNLOADED**
-3. Select all Ballot Boxes (*Regular and Test Ballot Boxes*)
+
+1. Click **Ballot Boxes**.
+2. Select **DOWNLOADED** tab.
+3. Select all Ballot Boxes
 4. Click **DECRYPT**
-5. Enter two times the EA1 password (*e.g. "E-voting_EA1"*)
+5. Enter the EB1 password (*e.g. ```Password_EB1```*)
 6. Click **OK**
-7. Enter two times the EA2 password (*e.g. "E-voting_EA2"*)
+7. Enter the EB2 password (*e.g. ```Password_EB2```*)
 8. Click **OK**
-9. Wait until all data has successfully been decrypted
-
-Note: Steps 5 to 8 can take some time.
-
+9. Click **ACTIVATE**
+10. Wait until all data has successfully been decrypted.
 
 ---
 
@@ -514,17 +492,18 @@ The list of prime numbers corresponding to the chosen voting options can be foun
 ```C:/tmp/secure-data-manager-<version>/TallySDM/wind64/sdm/config/<EEID>/ONLINE/electionInformation/ballots/<ballotID>/ballotBoxes/<ballotBoxID>```
 
 **Workflow:**
-1. Click **DECRYPTED**
-2. Verify that all Ballot Boxes appear
+
+1. Select **DECRYPTED** tab.
+2. Verify that all Ballot Boxes appear.
 
 ---
 
 ### Tally SDM - Generate tally files
 
 **Workflow:**
-1. Verify that all Ballot Boxes appear
-2. Click **GENERATE TALLY FILES**
-3. The results of the Election Event can be found under ```C:/tmp/secure-data-manager-<version>/TallySDM/sdm/config/<EEID>/CUSTOMER/output``` as XML
+
+1. Click **GENERATE TALLY FILES** and for successful generation message.
+2. The results of the Election Event can be found under ```C:/tmp/secure-data-manager-<version>/TallySDM/sdm/config/<EEID>/CUSTOMER/output``` as XML
    files.
 
 ---
@@ -532,10 +511,12 @@ The list of prime numbers corresponding to the chosen voting options can be foun
 ## Day 4 - Data deletion
 
 ### Cleanup
+
 In order to re-run the Election Event a cleanup of the previous Election Event is needed.
 
 **Workflow:**
 For each SDM instance <INSTANCE> (SetupSDM, OnlineSDM, TallySDM) delete following files and directories:
+
 - ```C:/tmp/secure-data-manager-<version>/<INSTANCE>/sdm/config/*.*```
 - ```C:/tmp/secure-data-manager-<version>/<INSTANCE>/sdm/logs```
 - ```C:/tmp/secure-data-manager-<version>/<INSTANCE>/sdm/sdmConfig/elections_config.json```
