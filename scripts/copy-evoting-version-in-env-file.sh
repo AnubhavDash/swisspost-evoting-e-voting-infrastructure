@@ -6,8 +6,10 @@
 
 set -o errexit
 
+OPTIONAL_SETTINGS="$*"
+
 set_evoting_version() {
-  EVOTING_VERSION=$(mvn -s $EVOTING_HOME/.mvn/settings.xml help:evaluate -Dexpression=project.version -q -DforceStdout -f $EVOTING_HOME/pom.xml)
+  EVOTING_VERSION=$(mvn help:evaluate ${OPTIONAL_SETTINGS} -Dexpression=project.version -q -DforceStdout -f $EVOTING_HOME/pom.xml)
   sed -i -r "s/^(EVOTING_VERSION=).*/\1${EVOTING_VERSION}/" "$EVOTING_INFRASTRUCTURE_HOME/docker-compose/.env"
 }
 set_evoting_version

@@ -13,7 +13,7 @@ source $EVOTING_INFRASTRUCTURE_HOME/scripts/copy-evoting-version-in-env-file.sh
 
 reset_testdata() {
   rm -rf $EVOTING_INFRASTRUCTURE_HOME/docker-compose/testdata
-  cp -r $EVOTING_INFRASTRUCTURE_HOME/testdata/testdata-external $EVOTING_INFRASTRUCTURE_HOME/docker-compose/testdata
+  cp -r $EVOTING_INFRASTRUCTURE_HOME/testdata $EVOTING_INFRASTRUCTURE_HOME/docker-compose/testdata
 }
 
 # Arg 1: prompt
@@ -49,7 +49,7 @@ prepare_multiple_sdm() {
 
   rm -rf secure-data-manager*
 
-  evoting_version=$(mvn help:evaluate -s $EVOTING_HOME/.mvn/settings.xml -Dexpression=project.version -q -DforceStdout -f $EVOTING_HOME/pom.xml)
+  evoting_version=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout -f $EVOTING_HOME/pom.xml)
   SDM_LOCAL_PATH=./secure-data-manager-package-$evoting_version/sdm
 
   unzip "e-voting/secure-data-manager/packaging/target/secure-data-manager-package-$evoting_version.zip" -d ./secure-data-manager-package-$evoting_version
@@ -58,9 +58,8 @@ prepare_multiple_sdm() {
   mkdir -p secure-data-manager-$evoting_version
   mkdir -p $SDM_LOCAL_PATH/sdmConfig
 
-  cp -R evoting-e2e-dev/docker-compose/testdata/sdm/config/. $SDM_LOCAL_PATH/config
   cp -R evoting-e2e-dev/docker-compose/testdata/sdm/direct-trust/. $SDM_LOCAL_PATH/direct-trust
-  cp evoting-e2e-dev/docker-compose/testdata/sdm/config/database_password.properties $SDM_LOCAL_PATH/sdmConfig/database_password.properties
+  cp evoting-e2e-dev/docker-compose/testdata/sdm/sdmConfig/database_password.properties $SDM_LOCAL_PATH/sdmConfig/database_password.properties
 
   echo "Configuring global secure-data-manager instances properties. Please wait..."
   printf "\nrole.isSetup=false" >>$SDM_LOCAL_PATH/../application.properties
@@ -80,7 +79,12 @@ prepare_multiple_sdm() {
   printf "\nvoting.portal.enabled=false" >>./secure-data-manager-$evoting_version/SetupSDM/application.properties
   printf "\nvoting.portal.enabled=false" >>./secure-data-manager-$evoting_version/TallySDM/application.properties
 
-  echo "Setup completed! You can now run the OnlineSDM 'SecureDataManager.exe' application!"
+  echo "Adding configuration files to setup secure-data-manager. Please wait..."
+  mkdir ./secure-data-manager-$evoting_version/SetupSDM/sdm/input
+  cp -R evoting-e2e-dev/docker-compose/testdata/tools/DIS/Post_E2E_DEV/output/batch/configuration-anonymized.xml ./secure-data-manager-$evoting_version/SetupSDM/sdm/input/configuration-anonymized.xml
+  cp -R evoting-e2e-dev/docker-compose/testdata/tools/encryption-parameters/encryptionParametersPayload.json ./secure-data-manager-$evoting_version/SetupSDM/sdm/input/encryptionParametersPayload.json
+
+  echo "Setup completed! You can now run the SetupSDM 'SecureDataManager.exe' application!"
 
   cd evoting-e2e-dev
 }

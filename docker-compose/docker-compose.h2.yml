@@ -7,7 +7,14 @@ version: "2.4"
 
 services:
   database:
-    image: ${DOCKER_REGISTRY}/ev/h2:${EVOTING_VERSION}
+    build:
+      context: ${EVOTING_HOME}/database/
+      dockerfile: h2/h2.dockerfile
+      args:
+        DOCKER_REGISTRY: ${DOCKER_REGISTRY}
+        FLYWAY_URL: https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/7.7.2/flyway-commandline-7.7.2-linux-x64.tar.gz
+        FLYWAY_VERSION: 7.7.2
+    image: ev/h2:${EVOTING_VERSION}
     container_name: h2
     hostname: h2
     security_opt:
