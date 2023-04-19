@@ -30,7 +30,7 @@ while [[ $# -gt 0 ]]; do
       echo "WARNING: This script only works if docker and docker-compose is installed on the machine running it."
       exit 0
       ;;
-    -*|--*)
+    -*)
       echo "Unknown option $1"
       exit 1
       ;;
