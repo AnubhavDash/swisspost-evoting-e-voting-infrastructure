@@ -220,6 +220,7 @@ services:
         "-agentlib:jdwp=transport=dt_socket,address=*:6025,server=y,suspend=n"
         '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=control-component-1' '-Dotel.metrics.exporter=none' 
         '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250'
+      SERVER_PORT: 8025
       SPRING_DATASOURCE_USERNAME: control_component_1
       SPRING_DATASOURCE_PASSWORD: control_component_1
       SPRING_RABBITMQ_USERNAME: control_components_1
@@ -235,6 +236,7 @@ services:
       - area-database
     ports:
       - "6025:6025"
+      - "8025:8025"
     volumes:
       - ./testdata/control-component/direct-trust/control_component_1/:/home/evote/keystore/
     mem_limit: 1024m
@@ -261,6 +263,7 @@ services:
         "-agentlib:jdwp=transport=dt_socket,address=*:6025,server=y,suspend=n"
         '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=control-component-2' '-Dotel.metrics.exporter=none' 
         '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250'
+      SERVER_PORT: 8025
       SPRING_DATASOURCE_USERNAME: control_component_2
       SPRING_DATASOURCE_PASSWORD: control_component_2
       SPRING_RABBITMQ_USERNAME: control_components_2
@@ -276,6 +279,7 @@ services:
       - area-database
     ports:
       - "6026:6025"
+      - "8026:8025"
     volumes:
       - ./testdata/control-component/direct-trust/control_component_2/:/home/evote/keystore/
     mem_limit: 1024m
@@ -302,6 +306,7 @@ services:
         "-agentlib:jdwp=transport=dt_socket,address=*:6025,server=y,suspend=n"
         '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=control-component-3' '-Dotel.metrics.exporter=none' 
         '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250'
+      SERVER_PORT: 8025
       SPRING_DATASOURCE_USERNAME: control_component_3
       SPRING_DATASOURCE_PASSWORD: control_component_3
       SPRING_RABBITMQ_USERNAME: control_components_3
@@ -317,6 +322,7 @@ services:
       - area-database
     ports:
       - "6027:6025"
+      - "8027:8025"
     volumes:
       - ./testdata/control-component/direct-trust/control_component_3/:/home/evote/keystore/
     mem_limit: 1024m
@@ -343,6 +349,7 @@ services:
         "-agentlib:jdwp=transport=dt_socket,address=*:6025,server=y,suspend=n"
         '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=control-component-4' '-Dotel.metrics.exporter=none' 
         '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250'
+      SERVER_PORT: 8025
       SPRING_DATASOURCE_USERNAME: control_component_4
       SPRING_DATASOURCE_PASSWORD: control_component_4
       SPRING_RABBITMQ_USERNAME: control_components_4
@@ -358,6 +365,7 @@ services:
       - area-database
     ports:
       - "6028:6025"
+      - "8028:8025"
     volumes:
       - ./testdata/control-component/direct-trust/control_component_4/:/home/evote/keystore/
     mem_limit: 1024m

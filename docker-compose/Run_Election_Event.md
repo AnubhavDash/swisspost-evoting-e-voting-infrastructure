@@ -41,6 +41,8 @@ To facilitate testing, this guide describes how to run a test when all three ins
 
 ### Setup SDM - Preconfiguration:
 
+![Setup SDM](../.gitlab/media/setup-sdm.png)
+
 **Workflow**
 
 1. Launch the Setup SDM in ```C:/tmp/secure-data-manager-<version>/SetupSDM/SecureDataManager.exe```.

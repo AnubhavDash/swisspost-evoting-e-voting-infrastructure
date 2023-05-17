@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<parameter xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.evoting.ch/xmlns/parameter/4" xsi:schemaLocation="http://www.evoting.ch/xmlns/parameter/4 file:///C:/Users/hepplerl/Documents/E-Voting/DIS_2_0_final/evoting-parameter-4-0.xsd">
+<parameter xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.evoting.ch/xmlns/parameter/4" xsi:schemaLocation="http://www.evoting.ch/xmlns/parameter/4">
 	<contest>
 		<defaultLanguage>de</defaultLanguage>
 		<evotingFromDate>2022-12-14T07:00:00+01:00</evotingFromDate>
