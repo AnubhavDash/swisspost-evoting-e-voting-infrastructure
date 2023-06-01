@@ -46,8 +46,8 @@ To facilitate testing, this guide describes how to run a test when all three ins
 **Workflow**
 
 1. Launch the Setup SDM in ```C:/tmp/secure-data-manager-<version>/SetupSDM/SecureDataManager.exe```.
-2. After the SDM initiates, the preconfiguration process will commence automatically, utilizing the files found in the
-   directory ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/input```. A new entry will added to the **Election Events**
+2. Click **PRECONFIGURE**. The preconfiguration process will start, utilizing the files found in the
+   directory ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/input```. A new entry will be added to the **Election Events**
 3. Select the newly created **Post_E2E_DEV** election event using the checkbox.
 4. Click **EXPORT**.
 5. Select an arbitrary location for the export, e.g. ```C:/tmp/1-export-Post_E2E_DEV.sdm```.
@@ -100,10 +100,9 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 **Workflow:**
 
 1. Launch the Setup SDM in ```C:/tmp/secure-data-manager-<version>/SetupSDM/SecureDataManager.exe```.
-2. Known-issue: there is a preconfiguration error message shown to the user. Please ignore it.
-3. Click **IMPORT**.
-4. Select the Election Event previously exported to ```C:/tmp/2-export-Post_E2E_DEV.sdm```.
-5. Click **Open**.
+2. Click **IMPORT**.
+3. Select the Election Event previously exported to ```C:/tmp/2-export-Post_E2E_DEV.sdm```.
+4. Click **Open**.
 
 ---
 
