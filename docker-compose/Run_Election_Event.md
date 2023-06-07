@@ -55,7 +55,7 @@ To facilitate testing, this guide describes how to run a test when all three ins
 
 ### Online SDM - Import preconfiguration:
 
-For real Election Events the export and transfer are performed with USB Sticks.
+In real Election Events the export and transfer between the air-gapped machines are performed with USB Sticks.
 
 ![Online SDM](../.gitlab/media/online-sdm.png)
 
@@ -296,9 +296,8 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 1. Click **Ballot Boxes**.
 2. Select **READY** tab.
 3. Select **TEST** sub-tab.
-4. **Select all Ballot Boxes**.
-5. Click **SIGN**.
-6. All Ballot Boxes are now under **SIGNED**.
+4. Click **SIGN**.
+5. All Ballot Boxes are now under **SIGNED**.
 
 ---
 
@@ -328,7 +327,7 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 
 ---
 
-### Online SDM - Synchronize Election Event
+### Online SDM - Upload Election Event
 
 **Workflow:**
 
@@ -364,7 +363,7 @@ Voting is done from a WEB browser.
 
 **Workflow:**
 
-1. Open the following URL in your browser: http://localhost:7000/vote/#/legal-terms/**EEID**
+1. Open the following URL in your browser: http://localhost:7000/vote/#/legal-terms/<EEID>
 2. Acknowledge the **Legal Terms**
 3. In order to authenticate yourself as a voter, enter:
     + the **Start Voting Key**
@@ -378,15 +377,15 @@ Voting is done from a WEB browser.
 The Election Event ID EEID is a hex number, e.g. ```89366520BD5AE183DD6B28AA81D25448```
 The current EEID corresponds to the folder name in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config```
 
-The voter needs 4 values:
+Each voter needs 4 values:
 
-1. Start Voting Key: Initializing (e.g. t6zwyjppxohur6bpxt7456mf)
-2. Ballot Casting Key: Confirmation (e.g. 967236893)
-3. Vote Cast Return Code: Finalization (e.g. 32867235)
+1. Start Voting Key: Initializing (e.g. fxyugfs7x3gvnyg36poevv4e)
+2. Ballot Casting Key: Confirmation (e.g. 558570817)
+3. Vote Cast Return Code: Finalization (e.g. 50383416)
 4. Date of birth: 2nd factor (01.06.1944 for all voters as a test value)
 
-The first 3 values can be found
-in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config/<EEID>/ONLINE/printing/evoting-print_Post_E2E_DEV.xml:```\
+For each voting card, the first 3 values can be found
+in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config/<EEID>/ONLINE/printing/evoting-print_Post_E2E_DEV.xml``` right below each ```<votingCard>``` tag: \
 ![img.png](../.gitlab/media/evoting-print_Post_E2E_DEV.png)
 
 ---
@@ -490,7 +489,7 @@ in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config/<EEID>/ONLINE/pri
 ### Tally SDM - Election Results
 
 The list of prime numbers corresponding to the chosen voting options can be found in the file tallyComponentVotesPayload.json under
-```C:/tmp/secure-data-manager-<version>/TallySDM/wind64/sdm/config/<EEID>/ONLINE/electionInformation/ballots/<ballotID>/ballotBoxes/<ballotBoxID>```
+```C:/tmp/secure-data-manager-<version>/TallySDM/sdm/config/<EEID>/ONLINE/electionInformation/ballots/<ballotID>/ballotBoxes/<ballotBoxID>```
 
 **Workflow:**
 
