@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <configuration xmlns="http://www.evoting.ch/xmlns/config/5">
   <header>
-    <fileDate>2023-04-11T14:37:56.862+02:00</fileDate>
+    <fileDate>2023-05-30T15:57:47.053+02:00</fileDate>
     <voterTotal>43</voterTotal>
   </header>
   <contest>
@@ -51,7 +51,7 @@
       <keyName>birthDate</keyName>
     </extendedAuthenticationKeys>
     <electionGroupBallot>
-      <electionGroupIdentification>ca127938-5e2f-372f-8a4e-a0cb1da35b3b</electionGroupIdentification>
+      <electionGroupIdentification>3c9ace8b-f2f3-375e-a545-22111985c52f</electionGroupIdentification>
       <domainOfInfluence>doid-ct1-mu</domainOfInfluence>
       <electionGroupDescription>
         <electionGroupDescriptionInfo>
@@ -78,7 +78,7 @@
       <electionGroupPosition>1</electionGroupPosition>
       <electionInformation>
         <election>
-          <electionIdentification>majorz_test</electionIdentification>
+          <electionIdentification>b1d85030-9104-48e6-9108-94cf16b8aad8</electionIdentification>
           <typeOfElection>2</typeOfElection>
           <electionDescription>
             <electionDescriptionInfo>
@@ -259,7 +259,7 @@
           </partyAffiliation>
         </candidate>
         <list>
-          <listIdentification>ca127938-5e2f-372f-8a4e-a0cb1da35b3b</listIdentification>
+          <listIdentification>3c9ace8b-f2f3-375e-a545-22111985c52f</listIdentification>
           <listIndentureNumber>99</listIndentureNumber>
           <listDescription>
             <listDescriptionInfo>
@@ -286,7 +286,7 @@
           <listOrderOfPrecedence>99</listOrderOfPrecedence>
           <listEmpty>true</listEmpty>
           <candidatePosition>
-            <candidateListIdentification>1cde3adc-d3b8-3077-95b4-21ac2958a8fe</candidateListIdentification>
+            <candidateListIdentification>7a31df2c-f3fe-3187-8e3f-a88e31582a64</candidateListIdentification>
             <positionOnList>1</positionOnList>
             <candidateReferenceOnPosition>99.01</candidateReferenceOnPosition>
             <candidateTextOnPosition>
@@ -310,13 +310,13 @@
           </candidatePosition>
         </list>
         <writeInCandidate>
-          <writeInCandidateIdentification>f71ffce9-78c9-3621-895b-aebcc0849ad1</writeInCandidateIdentification>
+          <writeInCandidateIdentification>8541d316-9e3a-356d-a572-db9b0ac8e861</writeInCandidateIdentification>
           <position>1</position>
         </writeInCandidate>
       </electionInformation>
     </electionGroupBallot>
     <electionGroupBallot>
-      <electionGroupIdentification>bb58e1f2-659c-3fb1-9897-c396e40c9b9e</electionGroupIdentification>
+      <electionGroupIdentification>88596f18-97f2-3050-b346-482e0deee7a7</electionGroupIdentification>
       <domainOfInfluence>doid-ch1-mu</domainOfInfluence>
       <electionGroupDescription>
         <electionGroupDescriptionInfo>
@@ -343,7 +343,7 @@
       <electionGroupPosition>2</electionGroupPosition>
       <electionInformation>
         <election>
-          <electionIdentification>nrw_test</electionIdentification>
+          <electionIdentification>01904d8c-8a10-4998-aecd-377f2688e3fa</electionIdentification>
           <typeOfElection>1</typeOfElection>
           <electionDescription>
             <electionDescriptionInfo>
@@ -2154,7 +2154,7 @@
     </electionGroupBallot>
     <voteInformation>
       <vote>
-        <voteIdentification>ch_test</voteIdentification>
+        <voteIdentification>4151943c-0b78-4c96-b46e-3f209e65dc2c</voteIdentification>
         <domainOfInfluence>doid-ch1-mu</domainOfInfluence>
         <voteDescription>
           <voteDescriptionInfo>
@@ -3193,5 +3193,5 @@
       <voterType>SWISSABROAD</voterType>
     </voter>
   </register>
-  <signature>uIW6bxAAXcwkntKGQ4c1otj7ZwXvqz3t4yP5QDHLHblKGP/b0/eyI0FPwD0397aOdwi7IEU5h7+yhGO4OwhXsAcqqSmwPqK855BA4Mc6gSURVFc+JMwf0iDUFgw4dxTKRTTiuI9uS4P5fyT5kqQfhwbBMjh2IOYzYadaNqQ+jGCv/kmhSlw59yG03OUqObDwcvhjaTS3CqhBk/DhEHfnfcYnCri+KEXArV4PCCS8cGO8cqzi+oQzX66o+NSGmihbj0T/FZTRbvWE+VoXa0XTNSdwOVnjVkv9YuQRPBw0jy/CEuO+mwigVZckX5FjINENcRd9KTEvNf1Erxlp1o0l1p2Dqo2WZsx40O31SQmyvHYRu6xAVTDndtT/FCd3yqsJo8u3wFM6jd8oI20/kGInk8B/+bAjYDG/syAj742dLpstrkG77LEa01PVcGlhny4k8y+76gsMFrCEAEIqKtUODX8b15QARmmACQVuZ57VBGllBAWkWpJa44GAMTjCEiPe</signature>
+  <signature>NdhtoirOplenoPHS3FbPy58jIvGFAwcHCf9s9K5RNetbUHICsoA1nAqL2EreANw67CPljuJSkrnjB0VZjla8vRNIIe6IimwtJORFh1yacVrxk5chFoyk1CarV/n8/kgOIeFWHAE3p1FDj0UAXs8yMJ5IuzGmcZfblVA13XpntGAgZF5WbpNRdETAEADtnszbaD8Cy5L2drLQq8QDKqEgFwA4mt3E53dyE2lh43T8ZQIkjMzZ2O9lHZhFAmUy5AA3dl+/8vkHwcSIfc7SSdRvE3mJ6p9oGMCjs0CAck8njwDLdACIQIN5SYQcnTYTeUBaAdwy2TaOdU6zIbpLzauTYWtdEtZ26R9yV2fkJtIobIt/lI2eTLHGP4ONma4Eng7e7PWiRTTul2ur9D/XZO2kWapoHvDIb4yDaK0bt1ocAJOlpe1M1+GOOBe2JatJpGosDj/+tjrcAhMZ319sGMzoAelP6GqRFPnAvIt12DReP+gCRMShqfSZNp21Km/eMITe</signature>
 </configuration>
