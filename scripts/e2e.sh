@@ -8,7 +8,7 @@ set -o errexit
 
 archive_name="build.tar.gz"
 e_voting="e-voting"
-evoting_e2e_dev="infrastructure"
+evoting_e2e_dev="evoting-e2e-dev"
 
 while [[ $# -gt 0 ]]; do
   case $1 in
@@ -51,11 +51,11 @@ fi
 
 current_dir=$(pwd)
 
-export EVOTING_INFRASTRUCTURE_HOME=$current_dir/infrastructure
-export DOCKER_REGISTRY=registry.gitlab.com/swisspost-evoting/e-voting/infrastructure
+export EVOTING_INFRASTRUCTURE_HOME=$current_dir/evoting-e2e-dev
+export DOCKER_REGISTRY=registry.gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev
 export EVOTING_HOME=$current_dir/e-voting
 
 echo "Creating and running docker containers for an end-to-end test. Please wait..."
-cd infrastructure
+cd evoting-e2e-dev
 ./scripts/prepare-e2e.sh
 cd ..
