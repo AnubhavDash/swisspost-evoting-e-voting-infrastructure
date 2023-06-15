@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <configuration xmlns="http://www.evoting.ch/xmlns/config/5">
   <header>
-    <fileDate>2023-03-30T10:37:51.932+02:00</fileDate>
+    <fileDate>2023-05-30T15:57:47.053+02:00</fileDate>
     <voterTotal>43</voterTotal>
   </header>
   <contest>
@@ -51,7 +51,7 @@
       <keyName>birthDate</keyName>
     </extendedAuthenticationKeys>
     <electionGroupBallot>
-      <electionGroupIdentification>ca127938-5e2f-372f-8a4e-a0cb1da35b3b</electionGroupIdentification>
+      <electionGroupIdentification>3c9ace8b-f2f3-375e-a545-22111985c52f</electionGroupIdentification>
       <domainOfInfluence>doid-ct1-mu</domainOfInfluence>
       <electionGroupDescription>
         <electionGroupDescriptionInfo>
@@ -78,7 +78,7 @@
       <electionGroupPosition>1</electionGroupPosition>
       <electionInformation>
         <election>
-          <electionIdentification>majorz_test</electionIdentification>
+          <electionIdentification>b1d85030-9104-48e6-9108-94cf16b8aad8</electionIdentification>
           <typeOfElection>2</typeOfElection>
           <electionDescription>
             <electionDescriptionInfo>
@@ -102,7 +102,7 @@
               <electionDescription>Elecziuns d'exempel cun Write-Ins</electionDescription>
             </electionDescriptionInfo>
           </electionDescription>
-          <electionPosition>0</electionPosition>
+          <electionPosition>1</electionPosition>
           <numberOfMandates>1</numberOfMandates>
           <writeInsAllowed>true</writeInsAllowed>
           <candidateAccumulation>1</candidateAccumulation>
@@ -259,7 +259,7 @@
           </partyAffiliation>
         </candidate>
         <list>
-          <listIdentification>ca127938-5e2f-372f-8a4e-a0cb1da35b3b</listIdentification>
+          <listIdentification>3c9ace8b-f2f3-375e-a545-22111985c52f</listIdentification>
           <listIndentureNumber>99</listIndentureNumber>
           <listDescription>
             <listDescriptionInfo>
@@ -286,7 +286,7 @@
           <listOrderOfPrecedence>99</listOrderOfPrecedence>
           <listEmpty>true</listEmpty>
           <candidatePosition>
-            <candidateListIdentification>1cde3adc-d3b8-3077-95b4-21ac2958a8fe</candidateListIdentification>
+            <candidateListIdentification>7a31df2c-f3fe-3187-8e3f-a88e31582a64</candidateListIdentification>
             <positionOnList>1</positionOnList>
             <candidateReferenceOnPosition>99.01</candidateReferenceOnPosition>
             <candidateTextOnPosition>
@@ -310,12 +310,13 @@
           </candidatePosition>
         </list>
         <writeInCandidate>
-          <writeInCandidateIdentification>b8b21b21-8905-3d42-a231-ee35d5801cf9</writeInCandidateIdentification>
+          <writeInCandidateIdentification>8541d316-9e3a-356d-a572-db9b0ac8e861</writeInCandidateIdentification>
+          <position>1</position>
         </writeInCandidate>
       </electionInformation>
     </electionGroupBallot>
     <electionGroupBallot>
-      <electionGroupIdentification>bb58e1f2-659c-3fb1-9897-c396e40c9b9e</electionGroupIdentification>
+      <electionGroupIdentification>88596f18-97f2-3050-b346-482e0deee7a7</electionGroupIdentification>
       <domainOfInfluence>doid-ch1-mu</domainOfInfluence>
       <electionGroupDescription>
         <electionGroupDescriptionInfo>
@@ -342,7 +343,7 @@
       <electionGroupPosition>2</electionGroupPosition>
       <electionInformation>
         <election>
-          <electionIdentification>nrw_test</electionIdentification>
+          <electionIdentification>01904d8c-8a10-4998-aecd-377f2688e3fa</electionIdentification>
           <typeOfElection>1</typeOfElection>
           <electionDescription>
             <electionDescriptionInfo>
@@ -366,7 +367,7 @@
               <electionDescription>Elecziuns d'exempel cun glistas</electionDescription>
             </electionDescriptionInfo>
           </electionDescription>
-          <electionPosition>0</electionPosition>
+          <electionPosition>1</electionPosition>
           <numberOfMandates>6</numberOfMandates>
           <writeInsAllowed>false</writeInsAllowed>
           <candidateAccumulation>2</candidateAccumulation>
@@ -2153,7 +2154,7 @@
     </electionGroupBallot>
     <voteInformation>
       <vote>
-        <voteIdentification>ch_test</voteIdentification>
+        <voteIdentification>4151943c-0b78-4c96-b46e-3f209e65dc2c</voteIdentification>
         <domainOfInfluence>doid-ch1-mu</domainOfInfluence>
         <voteDescription>
           <voteDescriptionInfo>
@@ -2706,6 +2707,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AM</country>
+          <countryNameShort>Armenia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>OVERSEA</frankingArea>
         </physicalAddress>
@@ -2742,6 +2744,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AM</country>
+          <countryNameShort>Armenia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>SWITZERLAND</frankingArea>
         </physicalAddress>
@@ -2778,6 +2781,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AM</country>
+          <countryNameShort>Armenia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>SWITZERLAND</frankingArea>
         </physicalAddress>
@@ -2814,6 +2818,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AM</country>
+          <countryNameShort>Armenia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>SWITZERLAND</frankingArea>
         </physicalAddress>
@@ -2850,6 +2855,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AM</country>
+          <countryNameShort>Armenia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>SWITZERLAND</frankingArea>
         </physicalAddress>
@@ -2886,6 +2892,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AM</country>
+          <countryNameShort>Armenia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>SWITZERLAND</frankingArea>
         </physicalAddress>
@@ -2922,6 +2929,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AD</country>
+          <countryNameShort>Andorra</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>SWITZERLAND</frankingArea>
         </physicalAddress>
@@ -2958,6 +2966,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AD</country>
+          <countryNameShort>Andorra</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>SWITZERLAND</frankingArea>
         </physicalAddress>
@@ -2994,6 +3003,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AD</country>
+          <countryNameShort>Andorra</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>SWITZERLAND</frankingArea>
         </physicalAddress>
@@ -3030,6 +3040,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AD</country>
+          <countryNameShort>Andorra</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>SWITZERLAND</frankingArea>
         </physicalAddress>
@@ -3066,6 +3077,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AD</country>
+          <countryNameShort>Andorra</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>SWITZERLAND</frankingArea>
         </physicalAddress>
@@ -3102,6 +3114,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AD</country>
+          <countryNameShort>Andorra</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3138,6 +3151,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AD</country>
+          <countryNameShort>Andorra</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3174,6 +3188,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AD</country>
+          <countryNameShort>Andorra</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3210,6 +3225,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AD</country>
+          <countryNameShort>Andorra</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3246,6 +3262,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AD</country>
+          <countryNameShort>Andorra</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3282,6 +3299,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AD</country>
+          <countryNameShort>Andorra</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3318,6 +3336,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AD</country>
+          <countryNameShort>Andorra</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3354,6 +3373,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AD</country>
+          <countryNameShort>Andorra</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3390,6 +3410,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AD</country>
+          <countryNameShort>Andorra</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3426,6 +3447,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>AD</country>
+          <countryNameShort>Andorra</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3462,6 +3484,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3498,6 +3521,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3534,6 +3558,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3570,6 +3595,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3606,6 +3632,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3642,6 +3669,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3678,6 +3706,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3714,6 +3743,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3750,6 +3780,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3786,6 +3817,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3822,6 +3854,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3858,6 +3891,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3894,6 +3928,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3930,6 +3965,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -3966,6 +4002,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -4002,6 +4039,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -4038,6 +4076,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -4074,6 +4113,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -4110,6 +4150,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -4146,6 +4187,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>BY</country>
+          <countryNameShort>Belorussia</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>EUROPE</frankingArea>
         </physicalAddress>
@@ -4182,6 +4224,7 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>DZ</country>
+          <countryNameShort>Algeria</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>OVERSEA</frankingArea>
         </physicalAddress>
@@ -4218,11 +4261,12 @@
           <zipCode>1111</zipCode>
           <town>Testingen</town>
           <country>DZ</country>
+          <countryNameShort>Algeria</countryNameShort>
           <belowNameLine>Adresszeile 1</belowNameLine>
           <frankingArea>OVERSEA</frankingArea>
         </physicalAddress>
       </person>
     </voter>
   </register>
-  <signature>CPwyTL7EKgsXpghGCObOQfA72onsuspoHuDuS9+n2TgKCnJd/OJyhTmWRODoQdKOtyCYFIyIURay7/o3Epo41vQXk2/SC1U4kifEBgdT9qdjSED401+lanCMZVisELKLD7rDqu4T3kJ2S3Ikohy4Oy6kDZv4dnBjuLrR9Z03q2M7b95L8k8nConIKDVkG7FTA5dPcvz2qJTe0WSYCtei56P87CiRz/hasNsqf5zGhsy4FHnu//+G4lP+kW20idgfMVstd6wrddZXBERImQ6MAX60p7oIetFXU2b+2/NMTgtnBSGO9uhZfaxDYIxd1TAbljxYHYa8dSpwFNC0g+LvSAQaJII9dsmH4GADcpEMPxPZUrwS9hx1NPFfMSQdgG0PFLodBuvuPtvwoO/8/5WFwQq47wIp9GIdV0y1Wzs0FSNM+wyLAO2lpyvQY8yQgLih1/KsgIaN7uHSfORp2oh9wdzGf3ujgJgEFJVfZD2HCRANodqTnMBJAMmTniUKxdPA</signature>
+  <signature>AKEdoPILxOQobVMozo5Kf+cCMKn39sw0lYvgLaQXlOiYhZteL4LY1B6l5fYaD6yokF4OAHUAKeg8UvsjDky4V5VRpkl5Vs/hl5aJkQvn0OVzPKhgI0pDZ0n4MjCN6KNGWUAjfLshNpsBTNHR7kmMCGLoWymqkedkH5sNNHfVgNz2TgdwvrzZIa7JZGj7dmT5Wl33Sq6YkiUzgLKTWzNhPH2yXJKyVmM0HH6amJGMNuDrOn8vK1XkuscXlGikru3IstoFp2Gl6j5U6gpoCTD9EYBbVq4neGOzVebNjHBCnw82dtPBUwC5ci2ruo4zdwEEYn6qlL67mhAew24AAl5esQedz41VNhhhqlMcbqFYefDqY7fhVWYCOf4o5bKlWiXv4OZKvtYMHEQSaYkE2H+47b2wXAddFXDcjYRw/6keY6nfC1sYNpLkEOfOUQIIVNvnfZVKuXqdjrMoLBIemEEto1M7115Xk/qVJN98mRbpiEi8RgrSewemYd20junrd5pw</signature>
 </configuration>

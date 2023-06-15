@@ -48,8 +48,8 @@ The following table indicates the versions of the e-voting system that can be us
   ```
   <DIRECTORY>
   │   e-voting/ (built)
-  │   infrastructure/
-  │   e2e.sh (initially located in infrastructure/scripts/)
+  │   evoting-e2e-dev/
+  │   e2e.sh (initially located in evoting-e2e-dev/scripts/)
   ```
   <br>
 
