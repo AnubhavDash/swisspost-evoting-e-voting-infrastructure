@@ -58,8 +58,7 @@ prepare_multiple_sdm() {
   mkdir -p secure-data-manager-$evoting_version
   mkdir -p $SDM_LOCAL_PATH/sdmConfig
 
-  cp -R evoting-e2e-dev/docker-compose/testdata/sdm/direct-trust/. $SDM_LOCAL_PATH/direct-trust
-  cp evoting-e2e-dev/docker-compose/testdata/sdm/sdmConfig/database_password.properties $SDM_LOCAL_PATH/sdmConfig/database_password.properties
+  cp evoting-e2e-dev/docker-compose/testdata/sdm-setup/sdmConfig/database_password.properties $SDM_LOCAL_PATH/sdmConfig/database_password.properties
 
   echo "Configuring global secure-data-manager instances properties. Please wait..."
   printf "\nrole.isSetup=false" >>$SDM_LOCAL_PATH/../application.properties
@@ -83,6 +82,10 @@ prepare_multiple_sdm() {
   mkdir ./secure-data-manager-$evoting_version/SetupSDM/sdm/input
   cp -R evoting-e2e-dev/docker-compose/testdata/tools/DIS/Post_E2E_DEV/output/batch/configuration-anonymized.xml ./secure-data-manager-$evoting_version/SetupSDM/sdm/input/configuration-anonymized.xml
   cp -R evoting-e2e-dev/docker-compose/testdata/tools/encryption-parameters/encryptionParametersPayload.json ./secure-data-manager-$evoting_version/SetupSDM/sdm/input/encryptionParametersPayload.json
+
+  echo "Adding keystores to setup and tally instances. Please wait..."
+  cp -R evoting-e2e-dev/docker-compose/testdata/sdm-setup/direct-trust/. /secure-data-manager-$evoting_version/SetupSDM/sdm/direct-trust
+  cp -R evoting-e2e-dev/docker-compose/testdata/sdm-tally/direct-trust/. /secure-data-manager-$evoting_version/TallySDM/sdm/direct-trust
 
   echo "Setup completed! You can now run the SetupSDM 'SecureDataManager.exe' application!"
 
