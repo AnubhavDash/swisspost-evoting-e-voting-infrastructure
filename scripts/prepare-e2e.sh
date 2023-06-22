@@ -35,7 +35,7 @@ confirm_operation() {
 
 rebuild_service_images() {
   echo "Rebuilding docker services images"
-  docker-compose ${composeFileOptions} build
+  docker compose ${composeFileOptions} build
 }
 
 define_compose_file_options() {
@@ -101,8 +101,8 @@ define_compose_file_options
 rebuild_service_images
 
 echo "Starting all services"
-docker-compose ${composeFileOptions} stop
-docker-compose ${composeFileOptions} up -d --force-recreate
+docker compose ${composeFileOptions} stop
+docker compose ${composeFileOptions} up -d --force-recreate
 
 echo "Extracting and configuring the three secure-data-manager instances (OnlineSDM, SetupSDM, TallySDM)."
 prepare_multiple_sdm
@@ -110,4 +110,4 @@ prepare_multiple_sdm
 echo "End-to-end environment of e-voting ready!"
 
 echo "Starting to listen on docker container logs..."
-docker-compose ${composeFileOptions} logs --follow | grep --colour "SEVERE\|ERROR\|WARN"
+docker compose ${composeFileOptions} logs --follow | grep --colour "SEVERE\|ERROR\|WARN"
