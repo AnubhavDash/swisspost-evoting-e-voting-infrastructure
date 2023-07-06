@@ -84,8 +84,8 @@ prepare_multiple_sdm() {
   cp -R evoting-e2e-dev/docker-compose/testdata/tools/encryption-parameters/encryptionParametersPayload.json ./secure-data-manager-$evoting_version/SetupSDM/sdm/input/encryptionParametersPayload.json
 
   echo "Adding keystores to setup and tally instances. Please wait..."
-  cp -R evoting-e2e-dev/docker-compose/testdata/sdm-setup/direct-trust/. /secure-data-manager-$evoting_version/SetupSDM/sdm/direct-trust
-  cp -R evoting-e2e-dev/docker-compose/testdata/sdm-tally/direct-trust/. /secure-data-manager-$evoting_version/TallySDM/sdm/direct-trust
+  cp -R evoting-e2e-dev/docker-compose/testdata/sdm-setup/direct-trust/. ./secure-data-manager-$evoting_version/SetupSDM/sdm/direct-trust
+  cp -R evoting-e2e-dev/docker-compose/testdata/sdm-tally/direct-trust/. ./secure-data-manager-$evoting_version/TallySDM/sdm/direct-trust
 
   echo "Setup completed! You can now run the SetupSDM 'SecureDataManager.exe' application!"
 
