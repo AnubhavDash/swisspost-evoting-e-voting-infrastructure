@@ -63,7 +63,7 @@ prepare_multiple_sdm() {
   echo "Configuring global secure-data-manager instances properties. Please wait..."
   printf "\nrole.isSetup=false" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nrole.isTally=false" >>$SDM_LOCAL_PATH/../application.properties
-  printf "\nimport.export.zip.password=sdmpassword" >>$SDM_LOCAL_PATH/../application.properties
+  printf "\nimport.export.zip.password=LongPassword_ImportExport1" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nchoiceCodeGenerationChunkSize=3" >>$SDM_LOCAL_PATH/../application.properties
 
   echo "Creating setup, online and tally secure-data-manager. Please wait..."
