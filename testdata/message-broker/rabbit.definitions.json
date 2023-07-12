@@ -1,5 +1,5 @@
 {
-  "rabbit_version": "3.11.13",
+  "rabbit_version": "3.12.1",
   "vhosts": [
     {
       "name": "/"
