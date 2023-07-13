@@ -438,14 +438,15 @@ in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config/<EEID>/ONLINE/pri
 2. Click on ```Urnengang Template``` to enter into the election event itself.
 3. Click **Ballot Boxes**.
 4. Select **SIGNED** tab.
-5. Select all Ballot Boxes (*Regular and Test Ballot Boxes*)
-6. Click **MIX**
-7. **Enter the shown Confirmation Code**.
-8. Click **CONFIRM**.
-9. Select **MIXING** tab.
-10. **Select all Ballot Boxes** and click **UPDATE MIXING STATUS** repeatedly until all Ballot Boxes appear under **MIXED** (*This process can take
+5. Select **TEST** sub-tab.
+6. Select all Ballot Boxes
+7. Click **MIX**
+8. **Enter the shown Confirmation Code**.
+9. Click **CONFIRM**.
+10. Select **MIXING** tab.
+11. **Select all Ballot Boxes** and click **UPDATE MIXING STATUS** repeatedly until all Ballot Boxes appear under **MIXED** (*This process can take
     some time*)
-11. Select **MIXED** tab.
+12. Select **MIXED** tab.
 
 ---
 
@@ -453,8 +454,9 @@ in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config/<EEID>/ONLINE/pri
 
 **Workflow:**
 
-1. **Select all Ballot Boxes** and click **DOWNLOAD**
-2. Wait until all Ballot Boxes appear under **DOWNLOADED**
+1. Select **TEST** sub-tab.
+2. **Select all Ballot Boxes** and click **DOWNLOAD**
+3. Wait until all Ballot Boxes appear under **DOWNLOADED**
 
 ---
 
@@ -502,14 +504,15 @@ in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config/<EEID>/ONLINE/pri
 
 1. Click **Ballot Boxes**.
 2. Select **DOWNLOADED** tab.
-3. Select all Ballot Boxes
-4. Click **DECRYPT**
-5. Enter the EB1 password (*e.g. ```Password_EB1_Password_EB1```*)
-6. Click **OK**
-7. Enter the EB2 password (*e.g. ```Password_EB2_Password_EB2```*)
-8. Click **OK**
-9. Click **ACTIVATE**
-10. Wait until all data has successfully been decrypted.
+3. Select **TEST** sub-tab.
+4. Select all Ballot Boxes
+5. Click **DECRYPT**
+6. Enter the EB1 password (*e.g. ```Password_EB1_Password_EB1```*)
+7. Click **OK**
+8. Enter the EB2 password (*e.g. ```Password_EB2_Password_EB2```*)
+9. Click **OK**
+10. Click **ACTIVATE**
+11. Wait until all data has successfully been decrypted.
 
 ---
 
@@ -521,7 +524,8 @@ The list of prime numbers corresponding to the chosen voting options can be foun
 **Workflow:**
 
 1. Select **DECRYPTED** tab.
-2. Verify that all Ballot Boxes appear.
+2. Select **TEST** sub-tab.
+3. Verify that all Ballot Boxes appear.
 
 ---
 
