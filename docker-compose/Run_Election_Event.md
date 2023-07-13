@@ -115,7 +115,7 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 3. Click **CONSTITUTE**.
 4. For each member of the Administration Board:
     + Insert and confirm the member password. It must respect the policy shown below.
-    + We suggest the first password to be ```Password_AB1``` and the second to be ```Password_AB2```.
+    + We suggest the first password to be ```Password_AB1_Password_AB1``` and the second to be ```Password_AB2_Password_AB2```.
 5. Once the two members passwords have been successfully entered. Click on **CONSTITUTE**.
 6. Wait for the confirmation message of successful constitution.
 
@@ -139,7 +139,7 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 1. Click on ```Urnengang Template``` to enter into the election event itself.
 2. Click **ACTIVATE ADMIN BOARD**.
 3. Since the configuration specifies a threshold to 1 member, you are required only to enter one of the two members password.
-    + The suggested password were ```Password_AB1``` and ```Password_AB2```.
+    + The suggested password were ```Password_AB1_Password_AB1``` and ```Password_AB2_Password_AB2```.
 4. Once you entered successfully at least one of the two passwords, click **ACTIVATE**.
 5. Wait for the successful confirmation message.
 
@@ -270,9 +270,9 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 2. Click on ```Urnengang Template``` to enter into the election event itself.
 3. Click **Electoral Board**
 4. Click **CONSTITUTE**
-5. Enter two times the EB1 password (*e.g. ```Password_EB1```*)
+5. Enter two times the EB1 password (*e.g. ```Password_EB1_Password_EB1```*)
 6. Click **OK**
-7. Enter two times the EB2 password (*e.g. ```Password_EB2```*)
+7. Enter two times the EB2 password (*e.g. ```Password_EB2_Password_EB2```*)
 8. Click **OK**
 9. Click **CONSTITUTE**
 10. Wait for successful confirmation by the SDM. The status of the electoral board will change to **Ready**
@@ -463,7 +463,7 @@ in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config/<EEID>/ONLINE/pri
 1. Click on ```Urnengang Template``` to enter into the election event itself.
 2. Click **ACTIVATE ADMIN BOARD**.
 3. Since the configuration specifies a threshold to 1 member, you are required only to enter one of the two members password.
-   + The suggested password were ```Password_AB1``` and ```Password_AB2```.
+   + The suggested password were ```Password_AB1_Password_AB1``` and ```Password_AB2_Password_AB2```.
 4. Once you entered successfully at least one of the two passwords, click **ACTIVATE**.
 5. Wait for the successful confirmation message.
 
@@ -477,9 +477,9 @@ in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config/<EEID>/ONLINE/pri
 2. Select **DOWNLOADED** tab.
 3. Select all Ballot Boxes
 4. Click **DECRYPT**
-5. Enter the EB1 password (*e.g. ```Password_EB1```*)
+5. Enter the EB1 password (*e.g. ```Password_EB1_Password_EB1```*)
 6. Click **OK**
-7. Enter the EB2 password (*e.g. ```Password_EB2```*)
+7. Enter the EB2 password (*e.g. ```Password_EB2_Password_EB2```*)
 8. Click **OK**
 9. Click **ACTIVATE**
 10. Wait until all data has successfully been decrypted.
