@@ -8,7 +8,7 @@ version: "2.4"
 services:
 
   jaeger:
-    image: jaegertracing/all-in-one:latest
+    image: jaegertracing/all-in-one:1.47.0
     hostname: jaegertracing
     container_name: jaegertracing
     ports:
