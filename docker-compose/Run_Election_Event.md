@@ -48,7 +48,7 @@ To facilitate testing, this guide describes how to run a test when all three ins
 1. Launch the Setup SDM in ```C:/tmp/secure-data-manager-<version>/SetupSDM/SecureDataManager.exe```.
 2. Click **PRECONFIGURE**. The preconfiguration process will start, utilizing the files found in the
    directory ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/input```. A new entry will be added to the **Election Events**
-3. Select the newly created **Post_E2E_DEV** election event using the checkbox.
+3. Select the newly created **Urnengang Template** election event using the checkbox.
 4. Click **EXPORT**.
 5. Select an arbitrary location for the export, e.g. ```C:/tmp/1-export-Post_E2E_DEV.sdm```.
 6. Close the Setup SDM.
@@ -75,7 +75,7 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 
 **Workflow:**
 
-1. Select **Post_E2E_DEV** in the **Election Events** using the checkbox.
+1. Select **Urnengang Template** in the **Election Events** using the checkbox.
 2. Click on **REQUEST CC KEYS** to start the request/import.
 3. Wait for successful confirmation by the SDM.
 
@@ -86,7 +86,7 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 **Workflow:**
 
 1. Click **Election Events**.
-2. Select **Post_E2E_DEV** in the **Election Events** using the checkbox.
+2. Select **Urnengang Template** in the **Election Events** using the checkbox.
 3. Click **EXPORT**.
 4. Select an arbitrary location for the export, e.g. ```C:/tmp/2-export-Post_E2E_DEV.sdm```.
 5. Close the Online SDM.
@@ -126,7 +126,7 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 **Workflow:**
 
 1. Click **Election Events**.
-2. Select **Post_E2E_DEV** in the **Election Events** using the checkbox.
+2. Select **Urnengang Template** in the **Election Events** using the checkbox.
 3. Click **SECURE**.
 4. The status of the Election Event will change to **Ready** once the secure process is finished.
 
@@ -162,7 +162,7 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 **Workflow:**
 
 1. Click **Election Events**
-2. Select **Post_E2E_DEV** in the **Election Events** using the checkbox.
+2. Select **Urnengang Template** in the **Election Events** using the checkbox.
 3. Click **EXPORT**
 4. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/3-export-Post_E2E_DEV.sdm```
 5. Close the Setup SDM
@@ -202,7 +202,7 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 **Workflow:**
 
 1. Click **Election Events**
-2. Select **Post_E2E_DEV** in the **Election Events** using the checkbox.
+2. Select **Urnengang Template** in the **Election Events** using the checkbox.
 3. Click **EXPORT**
 4. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/4-export-Post_E2E_DEV.sdm```
 5. Close the Online SDM
@@ -256,7 +256,29 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 
 1. Select **SIGNED** tab.
 2. Click **GENERATE PRINT FILE** and wait for successful confirmation message.
-3. Click **UPLOAD** and wait for successful confirmation message.
+3. Select **Urnengang Template** in the **Election Events** using the checkbox.
+4. Click **EXPORT**
+5. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/5-export-Post_E2E_DEV.sdm```
+6. Close the Setup SDM
+
+---
+
+### Online SDM - Import Election Event and upload data
+
+![Online SDM](../.gitlab/media/online-sdm.png)
+
+1. Launch the Online SDM in ```C:/tmp/secure-data-manager-<version>/OnlineSDM/SecureDataManager.exe```
+2. Click **IMPORT**
+3. Select the Election Event previously exported to ```C:/tmp/5-export-Post_E2E_DEV.sdm```
+4. Click **Open**
+5. Click on ```Urnengang Template``` to enter into the election event itself.
+6. Click **Voting Card Sets**.
+7. Select **SIGNED** tab.
+8. Click **UPLOAD** and wait for successful confirmation message.
+9. Select **Urnengang Template** in the **Election Events** using the checkbox.
+10. Click **EXPORT**
+11. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/6-export-Post_E2E_DEV.sdm```
+12. Close the Setup SDM
 
 ---
 
@@ -264,18 +286,23 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 
 ### Setup SDM - Constitute Electoral Board
 
-**Workflow:**
+![Setup SDM](../.gitlab/media/setup-sdm.png)
 
-1. Click **Election Events**
-2. Click on ```Urnengang Template``` to enter into the election event itself.
-3. Click **Electoral Board**
-4. Click **CONSTITUTE**
-5. Enter two times the EB1 password (*e.g. ```Password_EB1_Password_EB1```*)
-6. Click **OK**
-7. Enter two times the EB2 password (*e.g. ```Password_EB2_Password_EB2```*)
-8. Click **OK**
-9. Click **CONSTITUTE**
-10. Wait for successful confirmation by the SDM. The status of the electoral board will change to **Ready**
+**Workflow:**
+1. Launch the Setup SDM in ```C:/tmp/secure-data-manager-<version>/SetupSDM/SecureDataManager.exe```
+2. Click **IMPORT**
+3. Select the Election Event previously exported to ```C:/tmp/6-export-Post_E2E_DEV.sdm```
+4. Click **Open**
+5. Click **Election Events**
+6. Click on ```Urnengang Template``` to enter into the election event itself.
+7. Click **Electoral Board**
+8. Click **CONSTITUTE**
+9. Enter two times the EB1 password (*e.g. ```Password_EB1_Password_EB1```*)
+10. Click **OK**
+11. Enter two times the EB2 password (*e.g. ```Password_EB2_Password_EB2```*)
+12. Click **OK**
+13. Click **CONSTITUTE**
+14. Wait for successful confirmation by the SDM. The status of the electoral board will change to **Ready**
 
 ---
 
@@ -306,9 +333,9 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 **Workflow:**
 
 1. Click **Election Events**.
-2. Select **Post_E2E_DEV**.
+2. Select **Urnengang Template**.
 3. Click **EXPORT**.
-4. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/5-export-Post_E2E_DEV.sdm```.
+4. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/7-export-Post_E2E_DEV.sdm```.
 5. Wait until all data has successfully been exported.
 6. Close the Setup SDM.
 
@@ -322,7 +349,7 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 
 1. Launch the Online SDM in ```C:/tmp/secure-data-manager-<version>/OnlineSDM/SecureDataManager.exe```
 2. Click **IMPORT**
-3. Select the Election Event previously exported to ```C:/tmp/5-export-Post_E2E_DEV.sdm```
+3. Select the Election Event previously exported to ```C:/tmp/7-export-Post_E2E_DEV.sdm```
 4. Click **OK**
 
 ---
@@ -349,9 +376,9 @@ These keys are crucial for verifiability and privacy protection in the cryptogra
 **Workflow:**
 
 1. Click **Election Events**
-2. Select ```Post_E2E_DEV```
+2. Select ```Urnengang Template```
 3. Click **EXPORT**
-4. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/6-export-Post_E2E_DEV.sdm```
+4. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/8-export-Post_E2E_DEV.sdm```
 5. Wait until all data has successfully been exported
 6. Close the Online SDM
 
@@ -400,7 +427,7 @@ in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config/<EEID>/ONLINE/pri
 
 1. Launch the Online SDM in ```C:/tmp/secure-data-manager-<version>/OnlineSDM/SecureDataManager.exe```
 2. Click **IMPORT**
-3. Select the Election Event previously exported to ```C:/tmp/6-export-Post_E2E_DEV.sdm```
+3. Select the Election Event previously exported to ```C:/tmp/8-export-Post_E2E_DEV.sdm```
 4. Click **OK**
 
 ### Online SDM - Mixing the Ballot Boxes
@@ -436,9 +463,9 @@ in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config/<EEID>/ONLINE/pri
 **Workflow:**
 
 1. Click **Election Events**
-2. Select ```Post_E2E_DEV```
+2. Select ```Urnengang Template```
 3. Click **EXPORT**
-4. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/7-export-Post_E2E_DEV.sdm```
+4. Select an arbitrary location for the Election Event, e.g. ```C:/tmp/9-export-Post_E2E_DEV.sdm```
 5. Wait until all data has successfully been exported
 6. Close the Online SDM
 ---
@@ -451,7 +478,7 @@ in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config/<EEID>/ONLINE/pri
 
 1. Launch the Tally SDM in ```C:/tmp/secure-data-manager-<version>/TallySDM/SecureDataManager.exe```
 2. Click **IMPORT**
-3. Select the Election Event previously exported to ```C:/tmp/7-export-Post_E2E_DEV.SDM```
+3. Select the Election Event previously exported to ```C:/tmp/9-export-Post_E2E_DEV.SDM```
 4. Click **OK**
 
 ---
