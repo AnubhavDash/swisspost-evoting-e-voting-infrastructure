@@ -27,7 +27,7 @@ while [[ $# -gt 0 ]]; do
       echo "   |- ${evoting_e2e_dev}/"
       echo "   |- e2e.sh"
       echo
-      echo "WARNING: This script only works if docker and docker-compose is installed on the machine running it."
+      echo "WARNING: This script only works if docker and docker compose is installed on the machine running it."
       exit 0
       ;;
     -*)

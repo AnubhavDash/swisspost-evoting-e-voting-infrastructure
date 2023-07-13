@@ -35,7 +35,7 @@ confirm_operation() {
 
 rebuild_service_images() {
   echo "Rebuilding docker services images"
-  docker-compose ${composeFileOptions} build
+  docker compose ${composeFileOptions} build
 }
 
 define_compose_file_options() {
@@ -63,7 +63,7 @@ prepare_multiple_sdm() {
   echo "Configuring global secure-data-manager instances properties. Please wait..."
   printf "\nrole.isSetup=false" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nrole.isTally=false" >>$SDM_LOCAL_PATH/../application.properties
-  printf "\nimport.export.zip.password=sdmpassword" >>$SDM_LOCAL_PATH/../application.properties
+  printf "\nimport.export.zip.password=LongPassword_ImportExport1" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nchoiceCodeGenerationChunkSize=3" >>$SDM_LOCAL_PATH/../application.properties
 
   echo "Creating setup, online and tally secure-data-manager. Please wait..."
@@ -84,8 +84,8 @@ prepare_multiple_sdm() {
   cp -R evoting-e2e-dev/docker-compose/testdata/tools/encryption-parameters/encryptionParametersPayload.json ./secure-data-manager-$evoting_version/SetupSDM/sdm/input/encryptionParametersPayload.json
 
   echo "Adding keystores to setup and tally instances. Please wait..."
-  cp -R evoting-e2e-dev/docker-compose/testdata/sdm-setup/direct-trust/. /secure-data-manager-$evoting_version/SetupSDM/sdm/direct-trust
-  cp -R evoting-e2e-dev/docker-compose/testdata/sdm-tally/direct-trust/. /secure-data-manager-$evoting_version/TallySDM/sdm/direct-trust
+  cp -R evoting-e2e-dev/docker-compose/testdata/sdm-setup/direct-trust/. ./secure-data-manager-$evoting_version/SetupSDM/sdm/direct-trust
+  cp -R evoting-e2e-dev/docker-compose/testdata/sdm-tally/direct-trust/. ./secure-data-manager-$evoting_version/TallySDM/sdm/direct-trust
 
   echo "Setup completed! You can now run the SetupSDM 'SecureDataManager.exe' application!"
 
@@ -101,8 +101,8 @@ define_compose_file_options
 rebuild_service_images
 
 echo "Starting all services"
-docker-compose ${composeFileOptions} stop
-docker-compose ${composeFileOptions} up -d --force-recreate
+docker compose ${composeFileOptions} stop
+docker compose ${composeFileOptions} up -d --force-recreate
 
 echo "Extracting and configuring the three secure-data-manager instances (OnlineSDM, SetupSDM, TallySDM)."
 prepare_multiple_sdm
@@ -110,4 +110,4 @@ prepare_multiple_sdm
 echo "End-to-end environment of e-voting ready!"
 
 echo "Starting to listen on docker container logs..."
-docker-compose ${composeFileOptions} logs --follow | grep --colour "SEVERE\|ERROR\|WARN"
+docker compose ${composeFileOptions} logs --follow | grep --colour "SEVERE\|ERROR\|WARN"
