@@ -37,7 +37,9 @@
 		<elections>
 			<election>
 				<electionIdentification>nrw_test</electionIdentification>
+				<writeInsAllowed>false</writeInsAllowed>
 				<candidateAccumulation>2</candidateAccumulation>
+				<minimalCandidateSelectionInList>1</minimalCandidateSelectionInList>
 			</election>
 			<election>
 				<electionIdentification>majorz_test</electionIdentification>
@@ -45,6 +47,20 @@
 				<candidateAccumulation>1</candidateAccumulation>
 			</election>
 		</elections>
+		<sorting>
+			<electionGroup>
+				<electionGroupIdentification>nrw_test</electionGroupIdentification>
+				<positionNumber>2</positionNumber>
+			</electionGroup>
+			<electionGroup>
+				<electionGroupIdentification>majorz_test</electionGroupIdentification>
+				<positionNumber>3</positionNumber>
+			</electionGroup>
+			<vote>
+				<voteIdentification>ch_test</voteIdentification>
+				<positionNumber>1</positionNumber>
+			</vote>
+		</sorting>
 	</contest>
 	<plugins>
 		<afterReadVoter>
