@@ -22,18 +22,18 @@ The following table indicates the versions of the e-voting system that can be us
 
 ## Prerequisites
 
-- **Windows**  
+- **Windows**
 
   The e-voting end-to-end environment requires to be run from a Windows machine since the Secure Data Manager components are only available for Windows.
   <br>
 
-- **Built e-voting system**  
+- **Built e-voting system**
 
   To set up a working e-voting end-to-end test, you need to build the e-voting system itself. For that please refer to
   the [building guide](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/blob/master/BUILDING.md) of e-voting.
   <br>
 
-- **Folder structure**  
+- **Folder structure**
 
   Once you followed the [building guide](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/blob/master/BUILDING.md) of e-voting, you should have
   a folder with the following structure:
@@ -70,10 +70,10 @@ The following table indicates the versions of the e-voting system that can be us
 
 - **Memory requirements**
 
-  Beware that running the entire E-voting system (comprising multiple components) on a single machine is very memory intensive. We recommend configuring
-  Docker with at least 30 GB RAM.
+  Please take into consideration that running the entire E-voting system, which comprises multiple components, on a single machine can be quite
+  memory-intensive. To ensure smooth operation, we recommend configuring Docker with a minimum of 30 GB of RAM. Moreover, the execution of Secure
+  Data Manager instances requires an additional minimum of 20GB of RAM.  
   <br>
-  
 
 ## Build, configure and start all services
 
@@ -93,6 +93,17 @@ command:
 
 ```sh
 docker ps
+```
+
+### Extra Information: Additional manual configuration of the Secure Data Manager instances when running the docker services on a different machine
+
+In the case you want to execute the services on a different machine for any specific reasons, let's say on a `DOCKER_SERVER_INSTANCE`, it will be
+necessary to modify the `secure-data-manager-<VERSION>/{Online, Setup, Tally}SDM/application.properties` files. In these files, replace the
+default configuration of `localhost` with the IP address of the alternate machine:
+
+```sh
+# Defines the host address of the voting-portal. Default is http://localhost:7000. Must be changed.
+voting.portal.host=http://DOCKER_SERVER_INSTANCE_IP:7000
 ```
 
 ## Run an Election Event
