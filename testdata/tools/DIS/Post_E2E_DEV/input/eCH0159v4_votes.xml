@@ -86,7 +86,6 @@
         </eCH-0155:ballotDescription>
         <eCH-0155:standardBallot>
           <eCH-0155:questionIdentification>806f52e6-9d49-4906-b2a8-7c89dfdf53e2</eCH-0155:questionIdentification>
-          <eCH-0155:ballotQuestionNumber>1</eCH-0155:ballotQuestionNumber>
           <eCH-0155:answerInformation>
             <eCH-0155:answerType>2</eCH-0155:answerType>
           </eCH-0155:answerInformation>
@@ -138,7 +137,6 @@
         <eCH-0155:variantBallot>
           <eCH-0155:questionInformation>
             <eCH-0155:questionIdentification>16f99be5-0ce6-4a81-ae8b-1817ceecaebc</eCH-0155:questionIdentification>
-            <eCH-0155:ballotQuestionNumber>2</eCH-0155:ballotQuestionNumber>
             <eCH-0155:questionPosition>2</eCH-0155:questionPosition>
             <eCH-0155:answerInformation>
               <eCH-0155:answerType>2</eCH-0155:answerType>
@@ -146,25 +144,24 @@
             <eCH-0155:ballotQuestion>
               <eCH-0155:ballotQuestionInfo>
                 <eCH-0155:language>de</eCH-0155:language>
-                <eCH-0155:ballotQuestion>2a. Wollen Sie den Vorschlag annehmen?</eCH-0155:ballotQuestion>
+                <eCH-0155:ballotQuestion>Wollen Sie den Vorschlag annehmen?</eCH-0155:ballotQuestion>
               </eCH-0155:ballotQuestionInfo>
               <eCH-0155:ballotQuestionInfo>
                 <eCH-0155:language>fr</eCH-0155:language>
-                <eCH-0155:ballotQuestion>2a. Acceptez-vous la deuxième proposition ?</eCH-0155:ballotQuestion>
+                <eCH-0155:ballotQuestion>Acceptez-vous la deuxième proposition ?</eCH-0155:ballotQuestion>
               </eCH-0155:ballotQuestionInfo>
               <eCH-0155:ballotQuestionInfo>
                 <eCH-0155:language>it</eCH-0155:language>
-                <eCH-0155:ballotQuestion>2a. Accettare la seconda proposta ?</eCH-0155:ballotQuestion>
+                <eCH-0155:ballotQuestion>Accettare la seconda proposta ?</eCH-0155:ballotQuestion>
               </eCH-0155:ballotQuestionInfo>
               <eCH-0155:ballotQuestionInfo>
                 <eCH-0155:language>rm</eCH-0155:language>
-                <eCH-0155:ballotQuestion>2a. Acceptar la segunda proposta ?</eCH-0155:ballotQuestion>
+                <eCH-0155:ballotQuestion>Acceptar la segunda proposta ?</eCH-0155:ballotQuestion>
               </eCH-0155:ballotQuestionInfo>
             </eCH-0155:ballotQuestion>
           </eCH-0155:questionInformation>
           <eCH-0155:questionInformation>
             <eCH-0155:questionIdentification>b173aebb-7b2c-476a-97fa-c81d640e498a</eCH-0155:questionIdentification>
-            <eCH-0155:ballotQuestionNumber>3</eCH-0155:ballotQuestionNumber>
             <eCH-0155:questionPosition>3</eCH-0155:questionPosition>
             <eCH-0155:answerInformation>
               <eCH-0155:answerType>2</eCH-0155:answerType>
@@ -172,19 +169,19 @@
             <eCH-0155:ballotQuestion>
               <eCH-0155:ballotQuestionInfo>
                 <eCH-0155:language>de</eCH-0155:language>
-                <eCH-0155:ballotQuestion>2b. Wollen Sie den Gegenvorschlag annehmen?</eCH-0155:ballotQuestion>
+                <eCH-0155:ballotQuestion>Wollen Sie den Gegenvorschlag annehmen?</eCH-0155:ballotQuestion>
               </eCH-0155:ballotQuestionInfo>
               <eCH-0155:ballotQuestionInfo>
                 <eCH-0155:language>fr</eCH-0155:language>
-                <eCH-0155:ballotQuestion>2b. Acceptez-vous la contre proposition ?</eCH-0155:ballotQuestion>
+                <eCH-0155:ballotQuestion>Acceptez-vous la contre proposition ?</eCH-0155:ballotQuestion>
               </eCH-0155:ballotQuestionInfo>
               <eCH-0155:ballotQuestionInfo>
                 <eCH-0155:language>it</eCH-0155:language>
-                <eCH-0155:ballotQuestion>2b. Accettare la contra proposta ?</eCH-0155:ballotQuestion>
+                <eCH-0155:ballotQuestion>Accettare la contra proposta ?</eCH-0155:ballotQuestion>
               </eCH-0155:ballotQuestionInfo>
               <eCH-0155:ballotQuestionInfo>
                 <eCH-0155:language>rm</eCH-0155:language>
-                <eCH-0155:ballotQuestion>2b. Acceptar la cuntra proposta ?</eCH-0155:ballotQuestion>
+                <eCH-0155:ballotQuestion>Acceptar la cuntra proposta ?</eCH-0155:ballotQuestion>
               </eCH-0155:ballotQuestionInfo>
             </eCH-0155:ballotQuestion>
           </eCH-0155:questionInformation>
@@ -193,24 +190,23 @@
               <eCH-0155:answerType>4</eCH-0155:answerType>
             </eCH-0155:answerInformation>
             <eCH-0155:questionIdentification>1129f74b-1e49-4636-9731-84dba618bec6</eCH-0155:questionIdentification>
-            <eCH-0155:tieBreakQuestionNumber>4</eCH-0155:tieBreakQuestionNumber>
             <eCH-0155:questionPosition>4</eCH-0155:questionPosition>
             <eCH-0155:tieBreakQuestion>
               <eCH-0155:tieBreakQuestionInfo>
                 <eCH-0155:language>de</eCH-0155:language>
-                <eCH-0155:tieBreakQuestion>2c. Bei Gleichstand: Wollen Sie den Vorschlag oder den Gegenvorschlag annehmen?</eCH-0155:tieBreakQuestion>
+                <eCH-0155:tieBreakQuestion>Bei Gleichstand: Wollen Sie den Vorschlag oder den Gegenvorschlag annehmen?</eCH-0155:tieBreakQuestion>
               </eCH-0155:tieBreakQuestionInfo>
               <eCH-0155:tieBreakQuestionInfo>
                 <eCH-0155:language>fr</eCH-0155:language>
-                <eCH-0155:tieBreakQuestion>2c. En cas d'égalité : voulez-vous accepter la proposition ou la contre-proposition ?</eCH-0155:tieBreakQuestion>
+                <eCH-0155:tieBreakQuestion>En cas d'égalité : voulez-vous accepter la proposition ou la contre-proposition ?</eCH-0155:tieBreakQuestion>
               </eCH-0155:tieBreakQuestionInfo>
               <eCH-0155:tieBreakQuestionInfo>
                 <eCH-0155:language>it</eCH-0155:language>
-                <eCH-0155:tieBreakQuestion>2c. In caso di parità di voti: volete accettare la proposta o la controproposta?</eCH-0155:tieBreakQuestion>
+                <eCH-0155:tieBreakQuestion>In caso di parità di voti: volete accettare la proposta o la controproposta?</eCH-0155:tieBreakQuestion>
               </eCH-0155:tieBreakQuestionInfo>
               <eCH-0155:tieBreakQuestionInfo>
                 <eCH-0155:language>rm</eCH-0155:language>
-                <eCH-0155:tieBreakQuestion>2c. En connex cun l’egualitad: vulais Vus acceptar la proposta u la cuntraproposta?</eCH-0155:tieBreakQuestion>
+                <eCH-0155:tieBreakQuestion>En connex cun l’egualitad: vulais Vus acceptar la proposta u la cuntraproposta?</eCH-0155:tieBreakQuestion>
               </eCH-0155:tieBreakQuestionInfo>
             </eCH-0155:tieBreakQuestion>
             <eCH-0155:referencedQuestion1>16f99be5-0ce6-4a81-ae8b-1817ceecaebc</eCH-0155:referencedQuestion1>
