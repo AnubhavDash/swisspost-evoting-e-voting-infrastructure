@@ -39,7 +39,7 @@ rebuild_service_images() {
 }
 
 define_compose_file_options() {
-  composeFileOptions="-f ${EVOTING_INFRASTRUCTURE_HOME}/docker-compose/docker-compose.common.yml -f ${EVOTING_INFRASTRUCTURE_HOME}/docker-compose/docker-compose.postgres.yml"
+  composeFileOptions="-f ${EVOTING_INFRASTRUCTURE_HOME}/docker-compose/docker-compose.common.yml -f ${EVOTING_INFRASTRUCTURE_HOME}/docker-compose/docker-compose.h2.yml"
 }
 
 prepare_multiple_sdm() {

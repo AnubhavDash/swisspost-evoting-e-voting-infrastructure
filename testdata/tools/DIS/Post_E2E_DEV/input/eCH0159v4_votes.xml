@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<eCH-0159:delivery xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ech.ch/xmlns/eCH-0159/4 http://www.ech.ch/xmlns/eCH-0159/4/eCH-0159-4-0.xsd" xmlns:eCH-0159="http://www.ech.ch/xmlns/eCH-0159/4">
+<eCH-0159:delivery xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xsi:schemaLocation="http://www.ech.ch/xmlns/eCH-0159/4 http://www.ech.ch/xmlns/eCH-0159/4/eCH-0159-4-0.xsd" xmlns:eCH-0159="http://www.ech.ch/xmlns/eCH-0159/4">
   <eCH-0159:deliveryHeader xmlns:eCH-0058="http://www.ech.ch/xmlns/eCH-0058/5">
     <eCH-0058:senderId>ABC-VOTING</eCH-0058:senderId>
     <eCH-0058:messageId>15f4dc3e3e22419dac41757134ff596f</eCH-0058:messageId>
