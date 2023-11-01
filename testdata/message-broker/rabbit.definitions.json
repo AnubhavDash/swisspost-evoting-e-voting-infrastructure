@@ -160,16 +160,6 @@
       }
     },
     {
-      "name": "configuration.return-codes.GenKeysCCRRequest.1",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
       "name": "configuration.electioncontext.ElectionContextRequest.1",
       "vhost": "control-component",
       "durable": true,
@@ -241,16 +231,6 @@
     },
     {
       "name": "configuration.return-codes.GenEncLongCodeSharesResponse.2",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
-      "name": "configuration.return-codes.GenKeysCCRRequest.2",
       "vhost": "control-component",
       "durable": true,
       "auto_delete": false,
@@ -340,16 +320,6 @@
       }
     },
     {
-      "name": "configuration.return-codes.GenKeysCCRRequest.3",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
       "name": "configuration.electioncontext.ElectionContextRequest.3",
       "vhost": "control-component",
       "durable": true,
@@ -420,16 +390,6 @@
     },
     {
       "name": "configuration.return-codes.GenEncLongCodeSharesResponse.4",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
-      "name": "configuration.return-codes.GenKeysCCRRequest.4",
       "vhost": "control-component",
       "durable": true,
       "auto_delete": false,
@@ -947,6 +907,46 @@
         "x-dead-letter-exchange": "dead-letter-exchange",
         "x-dead-letter-routing-key": "dead-letter"
       }
+    },
+    {
+      "name": "control-component.1",
+      "vhost": "control-component",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "dead-letter-exchange",
+        "x-dead-letter-routing-key": "dead-letter"
+      }
+    },
+    {
+      "name": "control-component.2",
+      "vhost": "control-component",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "dead-letter-exchange",
+        "x-dead-letter-routing-key": "dead-letter"
+      }
+    },
+    {
+      "name": "control-component.3",
+      "vhost": "control-component",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "dead-letter-exchange",
+        "x-dead-letter-routing-key": "dead-letter"
+      }
+    },
+    {
+      "name": "control-component.4",
+      "vhost": "control-component",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "dead-letter-exchange",
+        "x-dead-letter-routing-key": "dead-letter"
+      }
     }
   ],
   "exchanges": [
@@ -1202,38 +1202,6 @@
       "destination": "configuration.return-codes.GenEncLongCodeSharesResponse.4",
       "destination_type": "queue",
       "routing_key": "configuration.return-codes.GenEncLongCodeSharesResponse.4",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
-      "destination": "configuration.return-codes.GenKeysCCRRequest.1",
-      "destination_type": "queue",
-      "routing_key": "configuration.return-codes.GenKeysCCRRequest.1",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
-      "destination": "configuration.return-codes.GenKeysCCRRequest.2",
-      "destination_type": "queue",
-      "routing_key": "configuration.return-codes.GenKeysCCRRequest.2",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
-      "destination": "configuration.return-codes.GenKeysCCRRequest.3",
-      "destination_type": "queue",
-      "routing_key": "configuration.return-codes.GenKeysCCRRequest.3",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
-      "destination": "configuration.return-codes.GenKeysCCRRequest.4",
-      "destination_type": "queue",
-      "routing_key": "configuration.return-codes.GenKeysCCRRequest.4",
       "arguments": {}
     },
     {
@@ -1642,6 +1610,38 @@
       "destination": "voting-server",
       "destination_type": "queue",
       "routing_key": "voting-server",
+      "arguments": {}
+    },
+    {
+      "source": "evoting-exchange",
+      "vhost": "control-component",
+      "destination": "control-component.1",
+      "destination_type": "queue",
+      "routing_key": "control-component.1",
+      "arguments": {}
+    },
+    {
+      "source": "evoting-exchange",
+      "vhost": "control-component",
+      "destination": "control-component.2",
+      "destination_type": "queue",
+      "routing_key": "control-component.2",
+      "arguments": {}
+    },
+    {
+      "source": "evoting-exchange",
+      "vhost": "control-component",
+      "destination": "control-component.3",
+      "destination_type": "queue",
+      "routing_key": "control-component.3",
+      "arguments": {}
+    },
+    {
+      "source": "evoting-exchange",
+      "vhost": "control-component",
+      "destination": "control-component.4",
+      "destination_type": "queue",
+      "routing_key": "control-component.4",
       "arguments": {}
     }
   ]
