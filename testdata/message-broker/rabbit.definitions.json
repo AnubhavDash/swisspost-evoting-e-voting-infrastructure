@@ -140,26 +140,6 @@
       "arguments": {}
     },
     {
-      "name": "configuration.return-codes.GenEncLongCodeSharesRequest.1",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
-      "name": "configuration.return-codes.GenEncLongCodeSharesResponse.1",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
       "name": "configuration.electioncontext.ElectionContextRequest.1",
       "vhost": "control-component",
       "durable": true,
@@ -211,26 +191,6 @@
     },
     {
       "name": "configuration.setupkeys.SetupComponentPublicKeysResponse.1",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
-      "name": "configuration.return-codes.GenEncLongCodeSharesRequest.2",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
-      "name": "configuration.return-codes.GenEncLongCodeSharesResponse.2",
       "vhost": "control-component",
       "durable": true,
       "auto_delete": false,
@@ -300,26 +260,6 @@
       }
     },
     {
-      "name": "configuration.return-codes.GenEncLongCodeSharesRequest.3",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
-      "name": "configuration.return-codes.GenEncLongCodeSharesResponse.3",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
       "name": "configuration.electioncontext.ElectionContextRequest.3",
       "vhost": "control-component",
       "durable": true,
@@ -370,26 +310,6 @@
     },
     {
       "name": "configuration.setupkeys.SetupComponentPublicKeysResponse.3",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
-      "name": "configuration.return-codes.GenEncLongCodeSharesRequest.4",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
-      "name": "configuration.return-codes.GenEncLongCodeSharesResponse.4",
       "vhost": "control-component",
       "durable": true,
       "auto_delete": false,
@@ -999,22 +919,6 @@
     {
       "source": "evoting-exchange",
       "vhost": "control-component",
-      "destination": "configuration.return-codes.GenEncLongCodeSharesRequest.1",
-      "destination_type": "queue",
-      "routing_key": "configuration.return-codes.GenEncLongCodeSharesRequest.1",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
-      "destination": "configuration.return-codes.GenEncLongCodeSharesResponse.1",
-      "destination_type": "queue",
-      "routing_key": "configuration.return-codes.GenEncLongCodeSharesResponse.1",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
       "destination": "configuration.electioncontext.ElectionContextRequest.1",
       "destination_type": "queue",
       "routing_key": "configuration.electioncontext.ElectionContextRequest.1",
@@ -1058,22 +962,6 @@
       "destination": "configuration.setup-voting.longVoteCastReturnCodesAllowListResponse.1",
       "destination_type": "queue",
       "routing_key": "configuration.setup-voting.longVoteCastReturnCodesAllowListResponse.1",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
-      "destination": "configuration.return-codes.GenEncLongCodeSharesRequest.2",
-      "destination_type": "queue",
-      "routing_key": "configuration.return-codes.GenEncLongCodeSharesRequest.2",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
-      "destination": "configuration.return-codes.GenEncLongCodeSharesResponse.2",
-      "destination_type": "queue",
-      "routing_key": "configuration.return-codes.GenEncLongCodeSharesResponse.2",
       "arguments": {}
     },
     {
@@ -1127,22 +1015,6 @@
     {
       "source": "evoting-exchange",
       "vhost": "control-component",
-      "destination": "configuration.return-codes.GenEncLongCodeSharesRequest.3",
-      "destination_type": "queue",
-      "routing_key": "configuration.return-codes.GenEncLongCodeSharesRequest.3",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
-      "destination": "configuration.return-codes.GenEncLongCodeSharesResponse.3",
-      "destination_type": "queue",
-      "routing_key": "configuration.return-codes.GenEncLongCodeSharesResponse.3",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
       "destination": "configuration.electioncontext.ElectionContextRequest.3",
       "destination_type": "queue",
       "routing_key": "configuration.electioncontext.ElectionContextRequest.3",
@@ -1186,22 +1058,6 @@
       "destination": "configuration.setup-voting.longVoteCastReturnCodesAllowListResponse.3",
       "destination_type": "queue",
       "routing_key": "configuration.setup-voting.longVoteCastReturnCodesAllowListResponse.3",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
-      "destination": "configuration.return-codes.GenEncLongCodeSharesRequest.4",
-      "destination_type": "queue",
-      "routing_key": "configuration.return-codes.GenEncLongCodeSharesRequest.4",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
-      "destination": "configuration.return-codes.GenEncLongCodeSharesResponse.4",
-      "destination_type": "queue",
-      "routing_key": "configuration.return-codes.GenEncLongCodeSharesResponse.4",
       "arguments": {}
     },
     {
