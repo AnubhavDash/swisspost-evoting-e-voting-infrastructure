@@ -140,26 +140,6 @@
       "arguments": {}
     },
     {
-      "name": "configuration.electioncontext.ElectionContextRequest.1",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
-      "name": "configuration.electioncontext.ElectionContextResponse.1",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
       "name": "configuration.setup-voting.longVoteCastReturnCodesAllowListRequest.1",
       "vhost": "control-component",
       "durable": true,
@@ -191,26 +171,6 @@
     },
     {
       "name": "configuration.setupkeys.SetupComponentPublicKeysResponse.1",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
-      "name": "configuration.electioncontext.ElectionContextRequest.2",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
-      "name": "configuration.electioncontext.ElectionContextResponse.2",
       "vhost": "control-component",
       "durable": true,
       "auto_delete": false,
@@ -260,25 +220,6 @@
       }
     },
     {
-      "name": "configuration.electioncontext.ElectionContextRequest.3",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
-      "name": "configuration.electioncontext.ElectionContextResponse.3",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },    {
       "name": "configuration.setup-voting.longVoteCastReturnCodesAllowListRequest.3",
       "vhost": "control-component",
       "durable": true,
@@ -310,26 +251,6 @@
     },
     {
       "name": "configuration.setupkeys.SetupComponentPublicKeysResponse.3",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
-      "name": "configuration.electioncontext.ElectionContextRequest.4",
-      "vhost": "control-component",
-      "durable": true,
-      "auto_delete": false,
-      "arguments": {
-        "x-dead-letter-exchange": "dead-letter-exchange",
-        "x-dead-letter-routing-key": "dead-letter"
-      }
-    },
-    {
-      "name": "configuration.electioncontext.ElectionContextResponse.4",
       "vhost": "control-component",
       "durable": true,
       "auto_delete": false,
@@ -928,14 +849,6 @@
     {
       "source": "evoting-exchange",
       "vhost": "control-component",
-      "destination": "configuration.electioncontext.ElectionContextRequest.1",
-      "destination_type": "queue",
-      "routing_key": "configuration.electioncontext.ElectionContextRequest.1",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
       "destination": "configuration.setupkeys.SetupComponentPublicKeysResponse.1",
       "destination_type": "queue",
       "routing_key": "configuration.setupkeys.SetupComponentPublicKeysResponse.1",
@@ -952,14 +865,6 @@
     {
       "source": "evoting-exchange",
       "vhost": "control-component",
-      "destination": "configuration.electioncontext.ElectionContextResponse.1",
-      "destination_type": "queue",
-      "routing_key": "configuration.electioncontext.ElectionContextResponse.1",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
       "destination": "configuration.setup-voting.longVoteCastReturnCodesAllowListRequest.1",
       "destination_type": "queue",
       "routing_key": "configuration.setup-voting.longVoteCastReturnCodesAllowListRequest.1",
@@ -971,22 +876,6 @@
       "destination": "configuration.setup-voting.longVoteCastReturnCodesAllowListResponse.1",
       "destination_type": "queue",
       "routing_key": "configuration.setup-voting.longVoteCastReturnCodesAllowListResponse.1",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
-      "destination": "configuration.electioncontext.ElectionContextRequest.2",
-      "destination_type": "queue",
-      "routing_key": "configuration.electioncontext.ElectionContextRequest.2",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
-      "destination": "configuration.electioncontext.ElectionContextResponse.2",
-      "destination_type": "queue",
-      "routing_key": "configuration.electioncontext.ElectionContextResponse.2",
       "arguments": {}
     },
     {
@@ -1024,22 +913,6 @@
     {
       "source": "evoting-exchange",
       "vhost": "control-component",
-      "destination": "configuration.electioncontext.ElectionContextRequest.3",
-      "destination_type": "queue",
-      "routing_key": "configuration.electioncontext.ElectionContextRequest.3",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
-      "destination": "configuration.electioncontext.ElectionContextResponse.3",
-      "destination_type": "queue",
-      "routing_key": "configuration.electioncontext.ElectionContextResponse.3",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
       "destination": "configuration.setupkeys.SetupComponentPublicKeysResponse.3",
       "destination_type": "queue",
       "routing_key": "configuration.setupkeys.SetupComponentPublicKeysResponse.3",
@@ -1067,22 +940,6 @@
       "destination": "configuration.setup-voting.longVoteCastReturnCodesAllowListResponse.3",
       "destination_type": "queue",
       "routing_key": "configuration.setup-voting.longVoteCastReturnCodesAllowListResponse.3",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
-      "destination": "configuration.electioncontext.ElectionContextRequest.4",
-      "destination_type": "queue",
-      "routing_key": "configuration.electioncontext.ElectionContextRequest.4",
-      "arguments": {}
-    },
-    {
-      "source": "evoting-exchange",
-      "vhost": "control-component",
-      "destination": "configuration.electioncontext.ElectionContextResponse.4",
-      "destination_type": "queue",
-      "routing_key": "configuration.electioncontext.ElectionContextResponse.4",
       "arguments": {}
     },
     {
