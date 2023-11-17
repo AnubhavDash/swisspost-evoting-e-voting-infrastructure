@@ -407,10 +407,10 @@ Voting is done from a WEB browser.
 
 **Workflow:**
 
-The Election Event ID \<EEID\> is a hex number, e.g. ```89366520BD5AE183DD6B28AA81D25448```.
-The current \<EEID\> corresponds to the folder name in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config```.
+The Election Event ID &lt;EEID&gt; is a hex number, e.g. ```89366520BD5AE183DD6B28AA81D25448```.
+The current &lt;EEID&gt; corresponds to the folder name in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config```.
 
-1. Open the following URL in your browser: http://localhost:7000/vote/#/legal-terms/\<EEID\>.
+1. Open the following URL in your browser: http://localhost:7000/vote/#/legal-terms/<EEID>.
 2. Acknowledge the **Legal Terms**.
 3. In order to authenticate yourself as a voter, enter:
     + the **{Start Voting Key}**
