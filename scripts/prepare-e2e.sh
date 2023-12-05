@@ -52,13 +52,13 @@ prepare_multiple_sdm() {
   evoting_version=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout -f $EVOTING_HOME/pom.xml)
   SDM_LOCAL_PATH=./secure-data-manager-package-$evoting_version/sdm
 
-  unzip "e-voting/secure-data-manager/packaging/target/secure-data-manager-package-$evoting_version.zip" -d ./secure-data-manager-package-$evoting_version
+  unzip "e-voting/secure-data-manager/secure-data-manager-packaging/target/secure-data-manager-package-$evoting_version.zip" -d ./secure-data-manager-package-$evoting_version
 
   echo "Creating secure-data-manager files and directories. Please wait..."
   mkdir -p secure-data-manager-$evoting_version
   mkdir -p $SDM_LOCAL_PATH/sdmConfig
 
-  cp evoting-e2e-dev/docker-compose/testdata/sdm-setup/sdmConfig/database_password.properties $SDM_LOCAL_PATH/sdmConfig/database_password.properties
+  cp evoting-e2e-dev/docker-compose/testdata/secure-data-manager-setup/sdmConfig/database_password.properties $SDM_LOCAL_PATH/sdmConfig/database_password.properties
 
   echo "Configuring global secure-data-manager instances properties. Please wait..."
   printf "\nrole.isSetup=false" >>$SDM_LOCAL_PATH/../application.properties
@@ -84,8 +84,8 @@ prepare_multiple_sdm() {
   cp -R evoting-e2e-dev/docker-compose/testdata/tools/encryption-parameters/encryptionParametersPayload.json ./secure-data-manager-$evoting_version/SetupSDM/sdm/input/encryptionParametersPayload.json
 
   echo "Adding keystores to setup and tally instances. Please wait..."
-  cp -R evoting-e2e-dev/docker-compose/testdata/sdm-setup/direct-trust/. ./secure-data-manager-$evoting_version/SetupSDM/sdm/direct-trust
-  cp -R evoting-e2e-dev/docker-compose/testdata/sdm-tally/direct-trust/. ./secure-data-manager-$evoting_version/TallySDM/sdm/direct-trust
+  cp -R evoting-e2e-dev/docker-compose/testdata/secure-data-manager-setup/direct-trust/. ./secure-data-manager-$evoting_version/SetupSDM/sdm/direct-trust
+  cp -R evoting-e2e-dev/docker-compose/testdata/secure-data-manager-tally/direct-trust/. ./secure-data-manager-$evoting_version/TallySDM/sdm/direct-trust
 
   echo "Setup completed! You can now run the SetupSDM 'SecureDataManager.exe' application!"
 
