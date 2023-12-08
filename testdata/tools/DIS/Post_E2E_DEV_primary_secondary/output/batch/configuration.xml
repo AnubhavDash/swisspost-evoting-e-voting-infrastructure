@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <configuration xmlns="http://www.evoting.ch/xmlns/config/5">
   <header>
-    <fileDate>2023-11-09T10:07:39.369+01:00</fileDate>
+    <fileDate>2023-12-07T07:09:54.987+01:00</fileDate>
     <voterTotal>43</voterTotal>
   </header>
   <contest>
     <contestIdentification>Post_Primary_Secondary</contestIdentification>
     <contestDefaultLanguage>de</contestDefaultLanguage>
-    <contestDate>2024-12-15</contestDate>
+    <contestDate>2027-11-25</contestDate>
     <contestDescription>
       <contestDescriptionInfo>
         <language>de</language>
@@ -26,8 +26,8 @@
         <contestDescription>Elecziun d'exempel cun elecziun principala ed accessorica</contestDescription>
       </contestDescriptionInfo>
     </contestDescription>
-    <evotingFromDate>2023-09-08T07:00:00+01:00</evotingFromDate>
-    <evotingToDate>2024-12-14T23:00:00+01:00</evotingToDate>
+    <evotingFromDate>2023-12-06T07:00:00+01:00</evotingFromDate>
+    <evotingToDate>2027-11-25T23:00:00+01:00</evotingToDate>
     <adminBoard>
       <adminBoardIdentification>Post_Primary_Secondary</adminBoardIdentification>
       <adminBoardName>Post_Primary_Secondary</adminBoardName>
@@ -1530,8 +1530,8 @@
       <authorizationName>CH_Testurne1</authorizationName>
       <authorizationAlias>db10f39d-a0c8-3692-a984-f81f9203f555</authorizationAlias>
       <authorizationTest>true</authorizationTest>
-      <authorizationFromDate>2023-09-08T07:00:00+01:00</authorizationFromDate>
-      <authorizationToDate>2024-12-14T23:00:00+01:00</authorizationToDate>
+      <authorizationFromDate>2023-12-06T07:00:00+01:00</authorizationFromDate>
+      <authorizationToDate>2027-11-25T23:00:00+01:00</authorizationToDate>
       <authorizationGracePeriod>900</authorizationGracePeriod>
       <authorizationObject>
         <domainOfInfluence>
@@ -1550,8 +1550,8 @@
       <authorizationName>CH_Testurne2</authorizationName>
       <authorizationAlias>8ac4e5dc-f643-330c-b919-ed6c685fec52</authorizationAlias>
       <authorizationTest>true</authorizationTest>
-      <authorizationFromDate>2023-09-08T07:00:00+01:00</authorizationFromDate>
-      <authorizationToDate>2024-12-14T23:00:00+01:00</authorizationToDate>
+      <authorizationFromDate>2023-12-06T07:00:00+01:00</authorizationFromDate>
+      <authorizationToDate>2027-11-25T23:00:00+01:00</authorizationToDate>
       <authorizationGracePeriod>900</authorizationGracePeriod>
       <authorizationObject>
         <domainOfInfluence>
@@ -1570,8 +1570,8 @@
       <authorizationName>CH_Testurne3</authorizationName>
       <authorizationAlias>7228df42-9812-3434-a123-7af149a88672</authorizationAlias>
       <authorizationTest>true</authorizationTest>
-      <authorizationFromDate>2023-09-08T07:00:00+01:00</authorizationFromDate>
-      <authorizationToDate>2024-12-14T23:00:00+01:00</authorizationToDate>
+      <authorizationFromDate>2023-12-06T07:00:00+01:00</authorizationFromDate>
+      <authorizationToDate>2027-11-25T23:00:00+01:00</authorizationToDate>
       <authorizationGracePeriod>900</authorizationGracePeriod>
       <authorizationObject>
         <domainOfInfluence>
@@ -1590,8 +1590,8 @@
       <authorizationName>CH_Testurne4</authorizationName>
       <authorizationAlias>50c0b461-93a0-33fb-82b7-d55d1d5423dc</authorizationAlias>
       <authorizationTest>true</authorizationTest>
-      <authorizationFromDate>2023-09-08T07:00:00+01:00</authorizationFromDate>
-      <authorizationToDate>2024-12-14T23:00:00+01:00</authorizationToDate>
+      <authorizationFromDate>2023-12-06T07:00:00+01:00</authorizationFromDate>
+      <authorizationToDate>2027-11-25T23:00:00+01:00</authorizationToDate>
       <authorizationGracePeriod>900</authorizationGracePeriod>
       <authorizationObject>
         <domainOfInfluence>
@@ -3199,5 +3199,5 @@
       </person>
     </voter>
   </register>
-  <signature>Q9k9zfLkU9JbF8ruN4li8Vd3Wp7bRliNMWifknIN1MmI0yAuoo0AS7p1vbEbxU37hCB7fwWpY9fS0X9dot3gYuqWoSj5i12YIBIaNPerKnNOrL6PbrNkdboa8ZH4JBs0hiLLFfBnaZvLLxMip3zYG55vtjEC+6y90WjRkVzTGXi0+aoyY3gMqcxPchyHoP/qPEsHEEavO9UxWEFiMPxTl1xSV+p4abBYuAWxTZdmMo0IwLxzZsue7auuCsQar/ovlrviTvzKjis2q3HXkAbR75Dkh/j9RQSTkax3NJvPtvcXLF6AYUymdGsWeTRW6KzolKqA8gDKUv43e04dQBW6RvOEbLVz3UHhuI9G/vR2i5R8Tu4jUMg5nDmrWl6KvHAFNIGSrPiY7JGVx9yX3w4AfcjCZAGrUGiDWxl3U39OUJ99kQlRnf9Ze3G7FFCf4vCy5Qr9HzYzglai0J9lE9PKdyrXXZVZ8OqiYls2DHWCu9lVzR4veFxYJAxJ/GWsJkGR</signature>
+  <signature>LOmH0HDmFqCgrYSP7PPa67OANFGZvhm+lrMyuOwfc6IuI1qlgo/oLVl15RFRgCi7F3zYn4OwKccvxyccsyNfDtgpiqcJEk2Tmt5+2183R9C0tcJF67DcVQ5ORGLOlE25SSjF126Ci4itQIrJE7kT7FkCeSXgzY2uCErcYBmt0uz8/k+TGugzrDODPrZ0DrkoceRM0rihGb6TVItkcGRip+Bb1uGnstBn0dlXUFZJ47xSvWXmdBCu5LV1ySYblX1f+lGhH1H8vf8YAXv0vrbwzAY+fkE4YLu4lY4zUodmBSngWzS8eC6eKCQov2VTmSp7AKBfwunPoMyqsiT5TL5DHDwguwZnrTKDaM9XcV1YAOB/fWs8ojQeQN0iP9HLcSeSuIvab68h6AnqlW03MydHCxtgzBlFtbLDQ1jsY9xMRy+X9HQof5IzU6Splp0/X7qRZCYc49U8Z6xSKB4N0QpyGU0njsK0knDVyrU0FD7eV283buiHDDWmFSsDYpc1BShc</signature>
 </configuration>
