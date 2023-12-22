@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <configuration xmlns="http://www.evoting.ch/xmlns/config/5">
   <header>
-    <fileDate>2023-12-14T09:23:37.885+01:00</fileDate>
+    <fileDate>2023-12-18T10:00:58.044+01:00</fileDate>
     <voterTotal>43</voterTotal>
   </header>
   <contest>
@@ -1306,6 +1306,24 @@
         <election>
           <electionIdentification>833341d6-26cb-46e7-9367-2c8353762cc1</electionIdentification>
           <typeOfElection>2</typeOfElection>
+          <electionRulesExplanation>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>Wählen Sie eine(n) der Kandidat(inn)en aus der Hauptwahl</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>Choisissez un(e) des candidat(e)s de l'élection principale</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>Scegliere uno dei candidati delle elezioni principali</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>Elegiai ina persuna u in candidat da l'elecziun principala</displayLineText>
+            </displayLineInfo>
+          </electionRulesExplanation>
           <electionDescription>
             <electionDescriptionInfo>
               <language>de</language>
@@ -3589,5 +3607,5 @@
       </person>
     </voter>
   </register>
-  <signature>YpDXC7hedt0TY7NVn+3QsiE9ARXKCBKHa7pCBVn5kPQV1t9IkUaJBFNsY6ol9SVV5u9rJtu3jdvOehD0uOu2gxaArX5qBVOT0L5wTtmFrW8XQSzmuJM9uB6Q1bft51DIc1j9MiP+qvW66wggflc/6S6o3iBBn1kqhj/CjxGID+MJyc8Aa9f3A8XQviv33ZgtWqZToEMW2t1sjyLavTLPZ1QyCGp4ablaQh3ic5Tz6ak0HG99367aWM91LgCzGX7qd0J14Ki8RL3D+rtcy/u1jreAuXQihrc4sJxk/bAzlYx4g8VFe+9j16DAAwwySZjzguIsfPgkBYo0dou6ewBz/bDKTq138MjGBRwcGHKk/ujX/1VDRaCoZ6WR3wDqB0Br99mE13RjbJaiNtEbi0H1l9QT2jyVZzwlPNx1jDOAS+XjlVcTLDsz7bUD7LkGgEukEZVeaMZNCQ4VnMbXu7yFzlwpyDClRx6RGwEB3XQrK1Grc6bIFpsmGnnHGlLoJJ4q</signature>
+  <signature>bVZVd26lvFC3MwRBCz8GuyAkfwPfy6SKzUDbBVGTwr/RFvdt7pfa+eqNm7B3Oxta5AkkfzJIOU6i8NU6EIXnHfcyzjRAkWcWnaU0k6Tw3XNdsoyuNn1Mtv2Dy7lAUVicxpQx1ptSgTmLG67VyvQXCsJDLFrQzDY3d0UdEnP+9F37rRa6bC4Ncm5rfZz+GqP4snntdSEoevZ1McHvuT1kWyn2Y7b1opR4mqYAOyn9gEuA1p9Up2qb/hoKjQ3DABazTaqkMqo31aDuaOqx3xuwjffuLUZXsH5klgZhfsSQDDSLEOdHk7mmyQDgGHMivlyzscWaCoqrzbGfCZS5g+dUIYB1bas05Mq6jaFtOfntLyJrGLeuz9oHAwqIlJg0iRtFxFBFT03RUYAWJyIEdqbBQGSdhTjV29oD/v1YLN3PWiD4lqbmHuwkt2zT6mGlmyGZQxnFTTeNxcqU5W8L1jygXAPANQnHEMncQeV4xYmyOrF1XmwJI8w9lRKynu/Z7Pbf</signature>
 </configuration>
