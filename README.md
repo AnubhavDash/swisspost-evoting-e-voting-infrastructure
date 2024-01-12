@@ -103,8 +103,8 @@ necessary to modify the `secure-data-manager-<VERSION>/{Online, Setup, Tally}SDM
 default configuration of `localhost` with the IP address of the alternate machine:
 
 ```sh
-# Defines the host address of the voting-portal. Default is http://localhost:7000. Must be changed.
-voting.portal.host=http://DOCKER_SERVER_INSTANCE_IP:7000
+# Defines the host address of the voter-portal. Default is http://localhost:7000. Must be changed.
+voter.portal.host=http://DOCKER_SERVER_INSTANCE_IP:7000
 ```
 
 ## Run an Election Event

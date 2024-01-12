@@ -75,8 +75,8 @@ prepare_multiple_sdm() {
   sed -i 's/role.isSetup=false/role.isSetup=true/g' ./secure-data-manager-$evoting_version/SetupSDM/application.properties
   sed -i 's/role.isTally=false/role.isTally=true/g' ./secure-data-manager-$evoting_version/TallySDM/application.properties
 
-  printf "\nvoting.portal.enabled=false" >>./secure-data-manager-$evoting_version/SetupSDM/application.properties
-  printf "\nvoting.portal.enabled=false" >>./secure-data-manager-$evoting_version/TallySDM/application.properties
+  printf "\nvoter.portal.enabled=false" >>./secure-data-manager-$evoting_version/SetupSDM/application.properties
+  printf "\nvoter.portal.enabled=false" >>./secure-data-manager-$evoting_version/TallySDM/application.properties
 
   echo "Adding configuration files to setup secure-data-manager. Please wait..."
   mkdir ./secure-data-manager-$evoting_version/SetupSDM/sdm/input
