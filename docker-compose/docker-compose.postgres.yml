@@ -13,7 +13,7 @@ services:
       args:
         builder_image: debian:bookworm-slim
         DOCKER_REGISTRY: ${DOCKER_REGISTRY}
-        FLYWAY_URL: https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/9.22.3/flyway-commandline-9.22.3-linux-x64.tar.gz
+        FLYWAY_URL: https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/10.6.0/flyway-commandline-10.6.0-linux-x64.tar.gz
     image: ev/postgres:${EVOTING_VERSION}
     container_name: postgres
     hostname: postgres
