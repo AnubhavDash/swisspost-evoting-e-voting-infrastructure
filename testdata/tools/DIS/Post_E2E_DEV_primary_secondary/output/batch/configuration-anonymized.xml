@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <configuration xmlns="http://www.evoting.ch/xmlns/config/5">
   <header>
-    <fileDate>2023-12-18T10:00:58.044+01:00</fileDate>
+    <fileDate>2024-01-22T10:00:52.625+01:00</fileDate>
     <voterTotal>43</voterTotal>
   </header>
   <contest>
@@ -113,118 +113,6 @@
           </referencedElection>
         </election>
         <candidate>
-          <candidateIdentification>233c00a5-4042-4388-9dc9-c967dcd8e3d5</candidateIdentification>
-          <mrMrs>1</mrMrs>
-          <familyName>II</familyName>
-          <firstName>Baptist</firstName>
-          <callName>Baptist</callName>
-          <candidateText>
-            <candidateTextInfo>
-              <language>de</language>
-              <candidateText>02.02.1991, Wil</candidateText>
-            </candidateTextInfo>
-            <candidateTextInfo>
-              <language>fr</language>
-              <candidateText>02.02.1991, Wil</candidateText>
-            </candidateTextInfo>
-            <candidateTextInfo>
-              <language>it</language>
-              <candidateText>02.02.1991, Wil</candidateText>
-            </candidateTextInfo>
-            <candidateTextInfo>
-              <language>rm</language>
-              <candidateText>02.02.1991, Wil</candidateText>
-            </candidateTextInfo>
-          </candidateText>
-          <dateOfBirth>1991-02-02</dateOfBirth>
-          <sex>1</sex>
-          <incumbent>
-            <incumbent>false</incumbent>
-          </incumbent>
-          <dwellingAddress>
-            <swissZipCode>9500</swissZipCode>
-            <town>Wil</town>
-          </dwellingAddress>
-          <swiss>
-            <origin>Verrat ich nicht</origin>
-          </swiss>
-          <occupationalTitle>
-            <occupationalTitleInfo>
-              <language>de</language>
-              <occupationalTitle>Kandidat</occupationalTitle>
-            </occupationalTitleInfo>
-            <occupationalTitleInfo>
-              <language>fr</language>
-              <occupationalTitle>Candidat</occupationalTitle>
-            </occupationalTitleInfo>
-            <occupationalTitleInfo>
-              <language>it</language>
-              <occupationalTitle>Candidato</occupationalTitle>
-            </occupationalTitleInfo>
-            <occupationalTitleInfo>
-              <language>rm</language>
-              <occupationalTitle>Candidat</occupationalTitle>
-            </occupationalTitleInfo>
-          </occupationalTitle>
-          <position>1</position>
-          <referenceOnPosition>2</referenceOnPosition>
-          <partyAffiliation>
-            <partyAffiliationInfo>
-              <language>de</language>
-              <partyAffiliationShort>Gelbe Partei</partyAffiliationShort>
-            </partyAffiliationInfo>
-            <partyAffiliationInfo>
-              <language>fr</language>
-              <partyAffiliationShort>Gelbe Partei</partyAffiliationShort>
-            </partyAffiliationInfo>
-            <partyAffiliationInfo>
-              <language>it</language>
-              <partyAffiliationShort>Gelbe Partei</partyAffiliationShort>
-            </partyAffiliationInfo>
-            <partyAffiliationInfo>
-              <language>rm</language>
-              <partyAffiliationShort>Gelbe Partei</partyAffiliationShort>
-            </partyAffiliationInfo>
-          </partyAffiliation>
-          <eligibility>explicit</eligibility>
-          <displayCandidateLine1>
-            <displayLineInfo>
-              <language>de</language>
-              <displayLineText>2 II Baptist</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>fr</language>
-              <displayLineText>2 II Baptist</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>it</language>
-              <displayLineText>2 II Baptist</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>rm</language>
-              <displayLineText>2 II Baptist</displayLineText>
-            </displayLineInfo>
-          </displayCandidateLine1>
-          <displayCandidateLine2>
-            <displayLineInfo>
-              <language>de</language>
-              <displayLineText>02.02.1991, Wil</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>fr</language>
-              <displayLineText>02.02.1991, Wil</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>it</language>
-              <displayLineText>02.02.1991, Wil</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>rm</language>
-              <displayLineText>02.02.1991, Wil</displayLineText>
-            </displayLineInfo>
-          </displayCandidateLine2>
-        </candidate>
-        <candidate>
           <candidateIdentification>d7a1753f-de89-4aaf-a6a8-6fee3b21dc8a</candidateIdentification>
           <mrMrs>2</mrMrs>
           <familyName>III</familyName>
@@ -296,24 +184,28 @@
               <occupationalTitle>Candidata</occupationalTitle>
             </occupationalTitleInfo>
           </occupationalTitle>
-          <position>2</position>
+          <position>1</position>
           <referenceOnPosition>3</referenceOnPosition>
           <partyAffiliation>
             <partyAffiliationInfo>
               <language>de</language>
-              <partyAffiliationShort>Grüne Partei</partyAffiliationShort>
+              <partyAffiliationShort>Grüne</partyAffiliationShort>
+              <partyAffiliationLong>Grüne Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>fr</language>
-              <partyAffiliationShort>Grüne Partei</partyAffiliationShort>
+              <partyAffiliationShort>Grüne</partyAffiliationShort>
+              <partyAffiliationLong>Grüne Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>it</language>
-              <partyAffiliationShort>Grüne Partei</partyAffiliationShort>
+              <partyAffiliationShort>Grüne</partyAffiliationShort>
+              <partyAffiliationLong>Grüne Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>rm</language>
-              <partyAffiliationShort>Grüne Partei</partyAffiliationShort>
+              <partyAffiliationShort>Grüne</partyAffiliationShort>
+              <partyAffiliationLong>Grüne Partei</partyAffiliationLong>
             </partyAffiliationInfo>
           </partyAffiliation>
           <eligibility>explicit</eligibility>
@@ -371,6 +263,24 @@
               <displayLineText>uscant</displayLineText>
             </displayLineInfo>
           </displayCandidateLine3>
+          <displayCandidateLine4>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>Grüne Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>Grüne Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>Grüne Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>Grüne Partei</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine4>
         </candidate>
         <candidate>
           <candidateIdentification>b0531159-eb8a-4a11-81a4-9abcc68a1c5d</candidateIdentification>
@@ -426,24 +336,28 @@
               <occupationalTitle>Candidat</occupationalTitle>
             </occupationalTitleInfo>
           </occupationalTitle>
-          <position>3</position>
+          <position>2</position>
           <referenceOnPosition>4</referenceOnPosition>
           <partyAffiliation>
             <partyAffiliationInfo>
               <language>de</language>
-              <partyAffiliationShort>Rote Partei</partyAffiliationShort>
+              <partyAffiliationShort>RP</partyAffiliationShort>
+              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>fr</language>
-              <partyAffiliationShort>Rote Partei</partyAffiliationShort>
+              <partyAffiliationShort>RP</partyAffiliationShort>
+              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>it</language>
-              <partyAffiliationShort>Rote Partei</partyAffiliationShort>
+              <partyAffiliationShort>RP</partyAffiliationShort>
+              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>rm</language>
-              <partyAffiliationShort>Rote Partei</partyAffiliationShort>
+              <partyAffiliationShort>RP</partyAffiliationShort>
+              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
             </partyAffiliationInfo>
           </partyAffiliation>
           <eligibility>explicit</eligibility>
@@ -483,6 +397,24 @@
               <displayLineText>04.04.1993, Wil</displayLineText>
             </displayLineInfo>
           </displayCandidateLine2>
+          <displayCandidateLine4>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine4>
         </candidate>
         <candidate>
           <candidateIdentification>2bb034f8-3851-4522-b639-f15a8a29f5bd</candidateIdentification>
@@ -556,24 +488,28 @@
               <occupationalTitle>Candidat</occupationalTitle>
             </occupationalTitleInfo>
           </occupationalTitle>
-          <position>4</position>
+          <position>3</position>
           <referenceOnPosition>5</referenceOnPosition>
           <partyAffiliation>
             <partyAffiliationInfo>
               <language>de</language>
-              <partyAffiliationShort>Gelbe Partei</partyAffiliationShort>
+              <partyAffiliationShort>GePa</partyAffiliationShort>
+              <partyAffiliationLong>Gelbe Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>fr</language>
-              <partyAffiliationShort>Gelbe Partei</partyAffiliationShort>
+              <partyAffiliationShort>GePa</partyAffiliationShort>
+              <partyAffiliationLong>Gelbe Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>it</language>
-              <partyAffiliationShort>Gelbe Partei</partyAffiliationShort>
+              <partyAffiliationShort>GePa</partyAffiliationShort>
+              <partyAffiliationLong>Gelbe Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>rm</language>
-              <partyAffiliationShort>Gelbe Partei</partyAffiliationShort>
+              <partyAffiliationShort>GePa</partyAffiliationShort>
+              <partyAffiliationLong>Gelbe Partei</partyAffiliationLong>
             </partyAffiliationInfo>
           </partyAffiliation>
           <eligibility>explicit</eligibility>
@@ -631,6 +567,24 @@
               <displayLineText>uscant</displayLineText>
             </displayLineInfo>
           </displayCandidateLine3>
+          <displayCandidateLine4>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>Gelbe Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>Gelbe Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>Gelbe Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>Gelbe Partei</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine4>
         </candidate>
         <candidate>
           <candidateIdentification>02f27af0-1681-452e-9bb5-78e2475570ec</candidateIdentification>
@@ -686,24 +640,28 @@
               <occupationalTitle>Candidat</occupationalTitle>
             </occupationalTitleInfo>
           </occupationalTitle>
-          <position>5</position>
+          <position>4</position>
           <referenceOnPosition>6</referenceOnPosition>
           <partyAffiliation>
             <partyAffiliationInfo>
               <language>de</language>
-              <partyAffiliationShort>Grüne Partei</partyAffiliationShort>
+              <partyAffiliationShort>Grüne</partyAffiliationShort>
+              <partyAffiliationLong>Grüne Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>fr</language>
-              <partyAffiliationShort>Grüne Partei</partyAffiliationShort>
+              <partyAffiliationShort>Grüne</partyAffiliationShort>
+              <partyAffiliationLong>Grüne Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>it</language>
-              <partyAffiliationShort>Grüne Partei</partyAffiliationShort>
+              <partyAffiliationShort>Grüne</partyAffiliationShort>
+              <partyAffiliationLong>Grüne Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>rm</language>
-              <partyAffiliationShort>Grüne Partei</partyAffiliationShort>
+              <partyAffiliationShort>Grüne</partyAffiliationShort>
+              <partyAffiliationLong>Grüne Partei</partyAffiliationLong>
             </partyAffiliationInfo>
           </partyAffiliation>
           <eligibility>explicit</eligibility>
@@ -743,6 +701,24 @@
               <displayLineText>06.06.1995, Wil</displayLineText>
             </displayLineInfo>
           </displayCandidateLine2>
+          <displayCandidateLine4>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>Grüne Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>Grüne Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>Grüne Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>Grüne Partei</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine4>
         </candidate>
         <candidate>
           <candidateIdentification>40185f98-27ff-459e-b73f-80486283eaef</candidateIdentification>
@@ -816,24 +792,28 @@
               <occupationalTitle>Candidat</occupationalTitle>
             </occupationalTitleInfo>
           </occupationalTitle>
-          <position>6</position>
+          <position>5</position>
           <referenceOnPosition>7</referenceOnPosition>
           <partyAffiliation>
             <partyAffiliationInfo>
               <language>de</language>
-              <partyAffiliationShort>Rote Partei</partyAffiliationShort>
+              <partyAffiliationShort>RP</partyAffiliationShort>
+              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>fr</language>
-              <partyAffiliationShort>Rote Partei</partyAffiliationShort>
+              <partyAffiliationShort>RP</partyAffiliationShort>
+              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>it</language>
-              <partyAffiliationShort>Rote Partei</partyAffiliationShort>
+              <partyAffiliationShort>RP</partyAffiliationShort>
+              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>rm</language>
-              <partyAffiliationShort>Rote Partei</partyAffiliationShort>
+              <partyAffiliationShort>RP</partyAffiliationShort>
+              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
             </partyAffiliationInfo>
           </partyAffiliation>
           <eligibility>explicit</eligibility>
@@ -891,6 +871,24 @@
               <displayLineText>uscant</displayLineText>
             </displayLineInfo>
           </displayCandidateLine3>
+          <displayCandidateLine4>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine4>
         </candidate>
         <candidate>
           <candidateIdentification>a6039f71-5f06-4ba8-8bf4-7158109b38cd</candidateIdentification>
@@ -946,24 +944,28 @@
               <occupationalTitle>Candidat</occupationalTitle>
             </occupationalTitleInfo>
           </occupationalTitle>
-          <position>7</position>
+          <position>6</position>
           <referenceOnPosition>8</referenceOnPosition>
           <partyAffiliation>
             <partyAffiliationInfo>
               <language>de</language>
-              <partyAffiliationShort>Gelbe Partei</partyAffiliationShort>
+              <partyAffiliationShort>GePa</partyAffiliationShort>
+              <partyAffiliationLong>Gelbe Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>fr</language>
-              <partyAffiliationShort>Gelbe Partei</partyAffiliationShort>
+              <partyAffiliationShort>GePa</partyAffiliationShort>
+              <partyAffiliationLong>Gelbe Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>it</language>
-              <partyAffiliationShort>Gelbe Partei</partyAffiliationShort>
+              <partyAffiliationShort>GePa</partyAffiliationShort>
+              <partyAffiliationLong>Gelbe Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>rm</language>
-              <partyAffiliationShort>Gelbe Partei</partyAffiliationShort>
+              <partyAffiliationShort>GePa</partyAffiliationShort>
+              <partyAffiliationLong>Gelbe Partei</partyAffiliationLong>
             </partyAffiliationInfo>
           </partyAffiliation>
           <eligibility>explicit</eligibility>
@@ -1003,32 +1005,220 @@
               <displayLineText>08.08.1997, Wil</displayLineText>
             </displayLineInfo>
           </displayCandidateLine2>
+          <displayCandidateLine4>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>Gelbe Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>Gelbe Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>Gelbe Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>Gelbe Partei</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine4>
         </candidate>
         <candidate>
-          <candidateIdentification>476f6642-ec69-4970-b732-1ce26695cef4</candidateIdentification>
+          <candidateIdentification>d6bbed74-17dc-43c6-85f3-b09354138a90</candidateIdentification>
           <mrMrs>1</mrMrs>
-          <familyName>X</familyName>
-          <firstName>Valentin</firstName>
-          <callName>Valentin</callName>
+          <familyName>XI</familyName>
+          <firstName>Paul</firstName>
+          <callName>Paul</callName>
           <candidateText>
             <candidateTextInfo>
               <language>de</language>
-              <candidateText>10.10.1999, Wil</candidateText>
+              <candidateText>11.11.2000, Wil</candidateText>
             </candidateTextInfo>
             <candidateTextInfo>
               <language>fr</language>
-              <candidateText>10.10.1999, Wil</candidateText>
+              <candidateText>11.11.2000, Wil</candidateText>
             </candidateTextInfo>
             <candidateTextInfo>
               <language>it</language>
-              <candidateText>10.10.1999, Wil</candidateText>
+              <candidateText>11.11.2000, Wil</candidateText>
             </candidateTextInfo>
             <candidateTextInfo>
               <language>rm</language>
-              <candidateText>10.10.1999, Wil</candidateText>
+              <candidateText>11.11.2000, Wil</candidateText>
             </candidateTextInfo>
           </candidateText>
-          <dateOfBirth>1999-10-10</dateOfBirth>
+          <dateOfBirth>2000-11-11</dateOfBirth>
+          <sex>1</sex>
+          <incumbent>
+            <incumbent>true</incumbent>
+            <incumbentText>
+              <incumbentTextInfo>
+                <language>de</language>
+                <incumbentText>bisher</incumbentText>
+              </incumbentTextInfo>
+              <incumbentTextInfo>
+                <language>fr</language>
+                <incumbentText>sortant/e</incumbentText>
+              </incumbentTextInfo>
+              <incumbentTextInfo>
+                <language>it</language>
+                <incumbentText>uscente</incumbentText>
+              </incumbentTextInfo>
+              <incumbentTextInfo>
+                <language>rm</language>
+                <incumbentText>uscant</incumbentText>
+              </incumbentTextInfo>
+            </incumbentText>
+          </incumbent>
+          <dwellingAddress>
+            <swissZipCode>9500</swissZipCode>
+            <town>Wil</town>
+          </dwellingAddress>
+          <swiss>
+            <origin>Vergiss es</origin>
+          </swiss>
+          <occupationalTitle>
+            <occupationalTitleInfo>
+              <language>de</language>
+              <occupationalTitle>Kandidat</occupationalTitle>
+            </occupationalTitleInfo>
+            <occupationalTitleInfo>
+              <language>fr</language>
+              <occupationalTitle>Candidat</occupationalTitle>
+            </occupationalTitleInfo>
+            <occupationalTitleInfo>
+              <language>it</language>
+              <occupationalTitle>Candidato</occupationalTitle>
+            </occupationalTitleInfo>
+            <occupationalTitleInfo>
+              <language>rm</language>
+              <occupationalTitle>Candidat</occupationalTitle>
+            </occupationalTitleInfo>
+          </occupationalTitle>
+          <position>7</position>
+          <referenceOnPosition>7</referenceOnPosition>
+          <partyAffiliation>
+            <partyAffiliationInfo>
+              <language>de</language>
+              <partyAffiliationShort>RP</partyAffiliationShort>
+              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
+            </partyAffiliationInfo>
+            <partyAffiliationInfo>
+              <language>fr</language>
+              <partyAffiliationShort>RP</partyAffiliationShort>
+              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
+            </partyAffiliationInfo>
+            <partyAffiliationInfo>
+              <language>it</language>
+              <partyAffiliationShort>RP</partyAffiliationShort>
+              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
+            </partyAffiliationInfo>
+            <partyAffiliationInfo>
+              <language>rm</language>
+              <partyAffiliationShort>RP</partyAffiliationShort>
+              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
+            </partyAffiliationInfo>
+          </partyAffiliation>
+          <eligibility>explicit</eligibility>
+          <displayCandidateLine1>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>7 XI Paul</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>7 XI Paul</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>7 XI Paul</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>7 XI Paul</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine1>
+          <displayCandidateLine2>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>11.11.2000, Wil</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>11.11.2000, Wil</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>11.11.2000, Wil</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>11.11.2000, Wil</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine2>
+          <displayCandidateLine3>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>bisher</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>sortant/e</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>uscente</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>uscant</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine3>
+          <displayCandidateLine4>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine4>
+        </candidate>
+        <candidate>
+          <candidateIdentification>60f0c27e-a94d-45c2-88a6-dce02d534fe0</candidateIdentification>
+          <mrMrs>1</mrMrs>
+          <familyName>XII</familyName>
+          <firstName>Jeremias</firstName>
+          <callName>Jeremias</callName>
+          <candidateText>
+            <candidateTextInfo>
+              <language>de</language>
+              <candidateText>12.12.2001, Wil</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>fr</language>
+              <candidateText>12.12.2001, Wil</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>it</language>
+              <candidateText>12.12.2001, Wil</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>rm</language>
+              <candidateText>12.12.2001, Wil</candidateText>
+            </candidateTextInfo>
+          </candidateText>
+          <dateOfBirth>2001-12-12</dateOfBirth>
           <sex>1</sex>
           <incumbent>
             <incumbent>false</incumbent>
@@ -1038,7 +1228,7 @@
             <town>Wil</town>
           </dwellingAddress>
           <swiss>
-            <origin>Darf ich nicht sagen</origin>
+            <origin>Die Welt wird es nie erfahren</origin>
           </swiss>
           <occupationalTitle>
             <occupationalTitleInfo>
@@ -1059,66 +1249,84 @@
             </occupationalTitleInfo>
           </occupationalTitle>
           <position>8</position>
-          <referenceOnPosition>10</referenceOnPosition>
+          <referenceOnPosition>8</referenceOnPosition>
           <partyAffiliation>
             <partyAffiliationInfo>
               <language>de</language>
-              <partyAffiliationShort>RP</partyAffiliationShort>
-              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
+              <partyAffiliationShort>GePa</partyAffiliationShort>
+              <partyAffiliationLong>Gelbe Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>fr</language>
-              <partyAffiliationShort>RP</partyAffiliationShort>
-              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
+              <partyAffiliationShort>GePa</partyAffiliationShort>
+              <partyAffiliationLong>Gelbe Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>it</language>
-              <partyAffiliationShort>RP</partyAffiliationShort>
-              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
+              <partyAffiliationShort>GePa</partyAffiliationShort>
+              <partyAffiliationLong>Gelbe Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>rm</language>
-              <partyAffiliationShort>RP</partyAffiliationShort>
-              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
+              <partyAffiliationShort>GePa</partyAffiliationShort>
+              <partyAffiliationLong>Gelbe Partei</partyAffiliationLong>
             </partyAffiliationInfo>
           </partyAffiliation>
           <eligibility>explicit</eligibility>
           <displayCandidateLine1>
             <displayLineInfo>
               <language>de</language>
-              <displayLineText>10 X Valentin</displayLineText>
+              <displayLineText>8 XII Jeremias</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>fr</language>
-              <displayLineText>10 X Valentin</displayLineText>
+              <displayLineText>8 XII Jeremias</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>it</language>
-              <displayLineText>10 X Valentin</displayLineText>
+              <displayLineText>8 XII Jeremias</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>rm</language>
-              <displayLineText>10 X Valentin</displayLineText>
+              <displayLineText>8 XII Jeremias</displayLineText>
             </displayLineInfo>
           </displayCandidateLine1>
           <displayCandidateLine2>
             <displayLineInfo>
               <language>de</language>
-              <displayLineText>10.10.1999, Wil</displayLineText>
+              <displayLineText>12.12.2001, Wil</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>fr</language>
-              <displayLineText>10.10.1999, Wil</displayLineText>
+              <displayLineText>12.12.2001, Wil</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>it</language>
-              <displayLineText>10.10.1999, Wil</displayLineText>
+              <displayLineText>12.12.2001, Wil</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>rm</language>
-              <displayLineText>10.10.1999, Wil</displayLineText>
+              <displayLineText>12.12.2001, Wil</displayLineText>
             </displayLineInfo>
           </displayCandidateLine2>
+          <displayCandidateLine4>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>Gelbe Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>Gelbe Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>Gelbe Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>Gelbe Partei</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine4>
         </candidate>
         <list>
           <listIdentification>641f8d10-9c47-3ac4-b076-ed4f3fe500eb</listIdentification>
@@ -1438,19 +1646,19 @@
           <displayCandidateLine1>
             <displayLineInfo>
               <language>de</language>
-              <displayLineText>1 I Alice Rote Partei</displayLineText>
+              <displayLineText>1 I Alice</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>fr</language>
-              <displayLineText>1 I Alice Rote Partei</displayLineText>
+              <displayLineText>1 I Alice</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>it</language>
-              <displayLineText>1 I Alice Rote Partei</displayLineText>
+              <displayLineText>1 I Alice</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>rm</language>
-              <displayLineText>1 I Alice Rote Partei</displayLineText>
+              <displayLineText>1 I Alice</displayLineText>
             </displayLineInfo>
           </displayCandidateLine1>
           <displayCandidateLine2>
@@ -1471,6 +1679,158 @@
               <displayLineText>01.01.1990, Wil</displayLineText>
             </displayLineInfo>
           </displayCandidateLine2>
+          <displayCandidateLine4>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine4>
+        </candidate>
+        <candidate>
+          <candidateIdentification>233c00a5-4042-4388-9dc9-c967dcd8e3d5</candidateIdentification>
+          <mrMrs>1</mrMrs>
+          <familyName>II</familyName>
+          <firstName>Baptist</firstName>
+          <callName>Baptist</callName>
+          <candidateText>
+            <candidateTextInfo>
+              <language>de</language>
+              <candidateText>02.02.1991, Wil</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>fr</language>
+              <candidateText>02.02.1991, Wil</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>it</language>
+              <candidateText>02.02.1991, Wil</candidateText>
+            </candidateTextInfo>
+            <candidateTextInfo>
+              <language>rm</language>
+              <candidateText>02.02.1991, Wil</candidateText>
+            </candidateTextInfo>
+          </candidateText>
+          <dateOfBirth>1991-02-02</dateOfBirth>
+          <sex>1</sex>
+          <incumbent>
+            <incumbent>false</incumbent>
+          </incumbent>
+          <dwellingAddress>
+            <swissZipCode>9500</swissZipCode>
+            <town>Wil</town>
+          </dwellingAddress>
+          <swiss>
+            <origin>Verrat ich nicht</origin>
+          </swiss>
+          <occupationalTitle>
+            <occupationalTitleInfo>
+              <language>de</language>
+              <occupationalTitle>Kandidat</occupationalTitle>
+            </occupationalTitleInfo>
+            <occupationalTitleInfo>
+              <language>fr</language>
+              <occupationalTitle>Candidat</occupationalTitle>
+            </occupationalTitleInfo>
+            <occupationalTitleInfo>
+              <language>it</language>
+              <occupationalTitle>Candidato</occupationalTitle>
+            </occupationalTitleInfo>
+            <occupationalTitleInfo>
+              <language>rm</language>
+              <occupationalTitle>Candidat</occupationalTitle>
+            </occupationalTitleInfo>
+          </occupationalTitle>
+          <position>2</position>
+          <referenceOnPosition>2</referenceOnPosition>
+          <partyAffiliation>
+            <partyAffiliationInfo>
+              <language>de</language>
+              <partyAffiliationShort>GePa</partyAffiliationShort>
+              <partyAffiliationLong>Gelbe Partei</partyAffiliationLong>
+            </partyAffiliationInfo>
+            <partyAffiliationInfo>
+              <language>fr</language>
+              <partyAffiliationShort>GePa</partyAffiliationShort>
+              <partyAffiliationLong>Gelbe Partei</partyAffiliationLong>
+            </partyAffiliationInfo>
+            <partyAffiliationInfo>
+              <language>it</language>
+              <partyAffiliationShort>GePa</partyAffiliationShort>
+              <partyAffiliationLong>Gelbe Partei</partyAffiliationLong>
+            </partyAffiliationInfo>
+            <partyAffiliationInfo>
+              <language>rm</language>
+              <partyAffiliationShort>GePa</partyAffiliationShort>
+              <partyAffiliationLong>Gelbe Partei</partyAffiliationLong>
+            </partyAffiliationInfo>
+          </partyAffiliation>
+          <eligibility>implicitDiscreet</eligibility>
+          <displayCandidateLine1>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>2 II Baptist</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>2 II Baptist</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>2 II Baptist</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>2 II Baptist</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine1>
+          <displayCandidateLine2>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>02.02.1991, Wil</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>02.02.1991, Wil</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>02.02.1991, Wil</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>02.02.1991, Wil</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine2>
+          <displayCandidateLine4>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>Gelbe Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>Gelbe Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>Gelbe Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>Gelbe Partei</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine4>
         </candidate>
         <candidate>
           <candidateIdentification>d7a1753f-de89-4aaf-a6a8-6fee3b21dc8a</candidateIdentification>
@@ -1544,7 +1904,7 @@
               <occupationalTitle>Candidata</occupationalTitle>
             </occupationalTitleInfo>
           </occupationalTitle>
-          <position>2</position>
+          <position>3</position>
           <referenceOnPosition>3</referenceOnPosition>
           <partyAffiliation>
             <partyAffiliationInfo>
@@ -1572,19 +1932,19 @@
           <displayCandidateLine1>
             <displayLineInfo>
               <language>de</language>
-              <displayLineText>3 III Celina Grüne Partei</displayLineText>
+              <displayLineText>3 III Celina</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>fr</language>
-              <displayLineText>3 III Celina Grüne Partei</displayLineText>
+              <displayLineText>3 III Celina</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>it</language>
-              <displayLineText>3 III Celina Grüne Partei</displayLineText>
+              <displayLineText>3 III Celina</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>rm</language>
-              <displayLineText>3 III Celina Grüne Partei</displayLineText>
+              <displayLineText>3 III Celina</displayLineText>
             </displayLineInfo>
           </displayCandidateLine1>
           <displayCandidateLine2>
@@ -1623,6 +1983,24 @@
               <displayLineText>uscant</displayLineText>
             </displayLineInfo>
           </displayCandidateLine3>
+          <displayCandidateLine4>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>Grüne Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>Grüne Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>Grüne Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>Grüne Partei</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine4>
         </candidate>
         <candidate>
           <candidateIdentification>b0531159-eb8a-4a11-81a4-9abcc68a1c5d</candidateIdentification>
@@ -1678,7 +2056,7 @@
               <occupationalTitle>Candidat</occupationalTitle>
             </occupationalTitleInfo>
           </occupationalTitle>
-          <position>3</position>
+          <position>4</position>
           <referenceOnPosition>4</referenceOnPosition>
           <partyAffiliation>
             <partyAffiliationInfo>
@@ -1706,19 +2084,19 @@
           <displayCandidateLine1>
             <displayLineInfo>
               <language>de</language>
-              <displayLineText>4 IV Christos Rote Partei</displayLineText>
+              <displayLineText>4 IV Christos</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>fr</language>
-              <displayLineText>4 IV Christos Rote Partei</displayLineText>
+              <displayLineText>4 IV Christos</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>it</language>
-              <displayLineText>4 IV Christos Rote Partei</displayLineText>
+              <displayLineText>4 IV Christos</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>rm</language>
-              <displayLineText>4 IV Christos Rote Partei</displayLineText>
+              <displayLineText>4 IV Christos</displayLineText>
             </displayLineInfo>
           </displayCandidateLine1>
           <displayCandidateLine2>
@@ -1739,32 +2117,50 @@
               <displayLineText>04.04.1993, Wil</displayLineText>
             </displayLineInfo>
           </displayCandidateLine2>
+          <displayCandidateLine4>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine4>
         </candidate>
         <candidate>
-          <candidateIdentification>447b0810-e935-4c55-82e3-55a152c9d434</candidateIdentification>
+          <candidateIdentification>476f6642-ec69-4970-b732-1ce26695cef4</candidateIdentification>
           <mrMrs>1</mrMrs>
-          <familyName>IX</familyName>
-          <firstName>Patrizius</firstName>
-          <callName>Patrizius</callName>
+          <familyName>X</familyName>
+          <firstName>Valentin</firstName>
+          <callName>Valentin</callName>
           <candidateText>
             <candidateTextInfo>
               <language>de</language>
-              <candidateText>09.09.1998, Wil</candidateText>
+              <candidateText>10.10.1999, Wil</candidateText>
             </candidateTextInfo>
             <candidateTextInfo>
               <language>fr</language>
-              <candidateText>09.09.1998, Wil</candidateText>
+              <candidateText>10.10.1999, Wil</candidateText>
             </candidateTextInfo>
             <candidateTextInfo>
               <language>it</language>
-              <candidateText>09.09.1998, Wil</candidateText>
+              <candidateText>10.10.1999, Wil</candidateText>
             </candidateTextInfo>
             <candidateTextInfo>
               <language>rm</language>
-              <candidateText>09.09.1998, Wil</candidateText>
+              <candidateText>10.10.1999, Wil</candidateText>
             </candidateTextInfo>
           </candidateText>
-          <dateOfBirth>1998-09-09</dateOfBirth>
+          <dateOfBirth>1999-10-10</dateOfBirth>
           <sex>1</sex>
           <incumbent>
             <incumbent>false</incumbent>
@@ -1774,7 +2170,7 @@
             <town>Wil</town>
           </dwellingAddress>
           <swiss>
-            <origin>Rate mal</origin>
+            <origin>Darf ich nicht sagen</origin>
           </swiss>
           <occupationalTitle>
             <occupationalTitleInfo>
@@ -1794,67 +2190,85 @@
               <occupationalTitle>Candidat</occupationalTitle>
             </occupationalTitleInfo>
           </occupationalTitle>
-          <position>4</position>
-          <referenceOnPosition>9</referenceOnPosition>
+          <position>5</position>
+          <referenceOnPosition>10</referenceOnPosition>
           <partyAffiliation>
             <partyAffiliationInfo>
               <language>de</language>
-              <partyAffiliationShort>GP</partyAffiliationShort>
-              <partyAffiliationLong>Grüne Partei</partyAffiliationLong>
+              <partyAffiliationShort>RP</partyAffiliationShort>
+              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>fr</language>
-              <partyAffiliationShort>GP</partyAffiliationShort>
-              <partyAffiliationLong>Grüne Partei</partyAffiliationLong>
+              <partyAffiliationShort>RP</partyAffiliationShort>
+              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>it</language>
-              <partyAffiliationShort>GP</partyAffiliationShort>
-              <partyAffiliationLong>Grüne Partei</partyAffiliationLong>
+              <partyAffiliationShort>RP</partyAffiliationShort>
+              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
             </partyAffiliationInfo>
             <partyAffiliationInfo>
               <language>rm</language>
-              <partyAffiliationShort>GP</partyAffiliationShort>
-              <partyAffiliationLong>Grüne Partei</partyAffiliationLong>
+              <partyAffiliationShort>RP</partyAffiliationShort>
+              <partyAffiliationLong>Rote Partei</partyAffiliationLong>
             </partyAffiliationInfo>
           </partyAffiliation>
-          <eligibility>implicit</eligibility>
+          <eligibility>implicitDiscreet</eligibility>
           <displayCandidateLine1>
             <displayLineInfo>
               <language>de</language>
-              <displayLineText>9 IX Patrizius Grüne Partei</displayLineText>
+              <displayLineText>10 X Valentin</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>fr</language>
-              <displayLineText>9 IX Patrizius Grüne Partei</displayLineText>
+              <displayLineText>10 X Valentin</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>it</language>
-              <displayLineText>9 IX Patrizius Grüne Partei</displayLineText>
+              <displayLineText>10 X Valentin</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>rm</language>
-              <displayLineText>9 IX Patrizius Grüne Partei</displayLineText>
+              <displayLineText>10 X Valentin</displayLineText>
             </displayLineInfo>
           </displayCandidateLine1>
           <displayCandidateLine2>
             <displayLineInfo>
               <language>de</language>
-              <displayLineText>09.09.1998, Wil</displayLineText>
+              <displayLineText>10.10.1999, Wil</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>fr</language>
-              <displayLineText>09.09.1998, Wil</displayLineText>
+              <displayLineText>10.10.1999, Wil</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>it</language>
-              <displayLineText>09.09.1998, Wil</displayLineText>
+              <displayLineText>10.10.1999, Wil</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>rm</language>
-              <displayLineText>09.09.1998, Wil</displayLineText>
+              <displayLineText>10.10.1999, Wil</displayLineText>
             </displayLineInfo>
           </displayCandidateLine2>
+          <displayCandidateLine4>
+            <displayLineInfo>
+              <language>de</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>fr</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>it</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+            <displayLineInfo>
+              <language>rm</language>
+              <displayLineText>Rote Partei</displayLineText>
+            </displayLineInfo>
+          </displayCandidateLine4>
         </candidate>
         <list>
           <listIdentification>599ae7c2-9c46-3fa5-8fbb-372d5f279df9</listIdentification>
@@ -2532,5 +2946,5 @@
       <voterType>SWISSABROAD</voterType>
     </voter>
   </register>
-  <signature>YYez+mXeQ3Qxw4pZMEfOCP1VKXpB04UGZa+NfXfuc4TNV+isHEXkgbEJFrnpZ1hPZMat4JzBjidlWHjrnj+ZS3tBA695Hc61S+tsBqJn3pDIkmtNgaqOi7EyqNRBy2V55uIYwNozj37pwjCTh5VC82N/xjpemIGgeciekzuGGqkrmTjiY2rb7qRaBAHmcn9XfDaVGtJ6B3QnKofSHLS9DIN+6UXKRB0dlJ+cp3ECFxyL0rplO2qhlYZSSxpygh7s6Y6BiE2PGpfuuztuScEjnEBwx74NOd99YklX2Rf81mdE73metY3bMkLx1F+qKMq6nJG6iJ9Pk2Dp6Q2TWWDc3YEY1GXQqS6lLRgEKjUgIokimOCMqGHZ31LbiZVw2IVJ1oucC6TqCF80wmSSGhFFDM1zSFUglOP6ovR2YXpa2oJ7UOrHdo2p2waQH2BZ9kLR4GCXolSKpRXRQIh5Yf2QPEFtg9XUW7RVdIMeQZmBd+xFUmhthYBGeuTiIZDW8kzf</signature>
+  <signature>FXeQczJ72ZVN9N02iK4zofQWIpKgs2KWlJuEX9eX3CmoI4bpF8vjustkM9zdN5MUZQq1nEmjzstv0cszBZEcFMATMOW5xFqX951QvLe0aa/g4irtIxiUvSd42V1SbFaSb3ey5+9RAqWc2INSLl/owkz6INiNKMVLow3eml1E6P4fmBjuv3zzqLwaZEYTlCWaVBC7eVn7NwVJd3bU1m0xP2MoZhGYyp0lF68PTor5+b75/OBe1FZObnPNI8Z+bUQwyBHzU92IaFTnIR7+vQ4FzSGwF7oT0QtoJnss1VDrNP/U2cotPWk3y9IKNeJA16JHcDKupJnSqLHfV05hGegVO1LWT5j/bkCj8v+RW1/DEV/bIip60ctjmw+T28vC+HHH3gbf9onMXK/Uss9C9PyheS5PCO1lcPqzxl3bK6HiUo9HqbVFdTHU/JLqXQAYrDvaGiW5W2GPdZjyNtWFPUrr7k+wtqVomYgJUzw/xY9k09lmISsp+ZXlFtd/woCRb9uj</signature>
 </configuration>
