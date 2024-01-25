@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <configuration xmlns="http://www.evoting.ch/xmlns/config/5">
   <header>
-    <fileDate>2023-12-18T17:28:20.911+01:00</fileDate>
+    <fileDate>2024-01-10T07:47:43.364+01:00</fileDate>
     <voterTotal>43</voterTotal>
   </header>
   <contest>
@@ -3061,19 +3061,19 @@
           <displayCandidateLine1>
             <displayLineInfo>
               <language>de</language>
-              <displayLineText>1 Rot Doris</displayLineText>
+              <displayLineText>1 Rot Doris Rote Partei</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>fr</language>
-              <displayLineText>1 Rot Doris</displayLineText>
+              <displayLineText>1 Rot Doris Rote Partei</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>it</language>
-              <displayLineText>1 Rot Doris</displayLineText>
+              <displayLineText>1 Rot Doris Rote Partei</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>rm</language>
-              <displayLineText>1 Rot Doris</displayLineText>
+              <displayLineText>1 Rot Doris Rote Partei</displayLineText>
             </displayLineInfo>
           </displayCandidateLine1>
           <displayCandidateLine2>
@@ -3094,24 +3094,6 @@
               <displayLineText>29.11.1961, Wil</displayLineText>
             </displayLineInfo>
           </displayCandidateLine2>
-          <displayCandidateLine4>
-            <displayLineInfo>
-              <language>de</language>
-              <displayLineText>Rote Partei</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>fr</language>
-              <displayLineText>Rote Partei</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>it</language>
-              <displayLineText>Rote Partei</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>rm</language>
-              <displayLineText>Rote Partei</displayLineText>
-            </displayLineInfo>
-          </displayCandidateLine4>
         </candidate>
         <candidate>
           <candidateIdentification>b5c605ec-9398-41d9-b934-006c548381c3</candidateIdentification>
@@ -3195,19 +3177,19 @@
           <displayCandidateLine1>
             <displayLineInfo>
               <language>de</language>
-              <displayLineText>2 Gelb Henry</displayLineText>
+              <displayLineText>2 Gelb Henry Gelbe Partei</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>fr</language>
-              <displayLineText>2 Gelb Henry</displayLineText>
+              <displayLineText>2 Gelb Henry Gelbe Partei</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>it</language>
-              <displayLineText>2 Gelb Henry</displayLineText>
+              <displayLineText>2 Gelb Henry Gelbe Partei</displayLineText>
             </displayLineInfo>
             <displayLineInfo>
               <language>rm</language>
-              <displayLineText>2 Gelb Henry</displayLineText>
+              <displayLineText>2 Gelb Henry Gelbe Partei</displayLineText>
             </displayLineInfo>
           </displayCandidateLine1>
           <displayCandidateLine2>
@@ -3228,24 +3210,6 @@
               <displayLineText>29.11.1954, Wil</displayLineText>
             </displayLineInfo>
           </displayCandidateLine2>
-          <displayCandidateLine4>
-            <displayLineInfo>
-              <language>de</language>
-              <displayLineText>Gelbe Partei</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>fr</language>
-              <displayLineText>Gelbe Partei</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>it</language>
-              <displayLineText>Gelbe Partei</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>rm</language>
-              <displayLineText>Gelbe Partei</displayLineText>
-            </displayLineInfo>
-          </displayCandidateLine4>
         </candidate>
         <list>
           <listIdentification>ca127938-5e2f-372f-8a4e-a0cb1da35b3b</listIdentification>
@@ -3378,22 +3342,22 @@
               <ballotQuestionInfo>
                 <language>de</language>
                 <ballotQuestionTitle>Erster Vorschlag</ballotQuestionTitle>
-                <ballotQuestion>Wollen Sie den ersten Vorschlag annehmen?</ballotQuestion>
+                <ballotQuestion>Wollen Sie den ersten «**Vorschlag**» annehmen?</ballotQuestion>
               </ballotQuestionInfo>
               <ballotQuestionInfo>
                 <language>fr</language>
                 <ballotQuestionTitle>Première Proposition</ballotQuestionTitle>
-                <ballotQuestion>Acceptez-vous la première proposition ?</ballotQuestion>
+                <ballotQuestion>Acceptez-vous la première «**proposition**» ?</ballotQuestion>
               </ballotQuestionInfo>
               <ballotQuestionInfo>
                 <language>it</language>
                 <ballotQuestionTitle>Prima Proposta</ballotQuestionTitle>
-                <ballotQuestion>accettate la prima proposta ?</ballotQuestion>
+                <ballotQuestion>accettate la prima «**proposta**» ?</ballotQuestion>
               </ballotQuestionInfo>
               <ballotQuestionInfo>
                 <language>rm</language>
                 <ballotQuestionTitle>Emprima Proposta</ballotQuestionTitle>
-                <ballotQuestion>acceptar l’emprima proposta ?</ballotQuestion>
+                <ballotQuestion>acceptar l’emprima «**proposta**» ?</ballotQuestion>
               </ballotQuestionInfo>
             </ballotQuestion>
             <answer>
@@ -3589,22 +3553,22 @@
                 <ballotQuestionInfo>
                   <language>de</language>
                   <ballotQuestionTitle>Gegenvorschlag</ballotQuestionTitle>
-                  <ballotQuestion>Wollen Sie den Gegenvorschlag annehmen?</ballotQuestion>
+                  <ballotQuestion>Wollen Sie den **«Gegenvorschlag»** annehmen?</ballotQuestion>
                 </ballotQuestionInfo>
                 <ballotQuestionInfo>
                   <language>fr</language>
                   <ballotQuestionTitle>Contre Proposition</ballotQuestionTitle>
-                  <ballotQuestion>Acceptez-vous la contre proposition ?</ballotQuestion>
+                  <ballotQuestion>Acceptez-vous la **«contre proposition»** ?</ballotQuestion>
                 </ballotQuestionInfo>
                 <ballotQuestionInfo>
                   <language>it</language>
                   <ballotQuestionTitle>Contra Proposta</ballotQuestionTitle>
-                  <ballotQuestion>Accettare la contra proposta ?</ballotQuestion>
+                  <ballotQuestion>Accettare la **«contra proposta»** ?</ballotQuestion>
                 </ballotQuestionInfo>
                 <ballotQuestionInfo>
                   <language>rm</language>
                   <ballotQuestionTitle>Cuntra Proposta</ballotQuestionTitle>
-                  <ballotQuestion>Acceptar la cuntra proposta ?</ballotQuestion>
+                  <ballotQuestion>Acceptar la **«cuntra proposta»** ?</ballotQuestion>
                 </ballotQuestionInfo>
               </ballotQuestion>
               <answer>
@@ -3681,22 +3645,22 @@
                 <ballotQuestionInfo>
                   <language>de</language>
                   <ballotQuestionTitle>Bei Gleichstand</ballotQuestionTitle>
-                  <ballotQuestion>Bei Gleichstand: Wollen Sie den Vorschlag oder den Gegenvorschlag annehmen?</ballotQuestion>
+                  <ballotQuestion>Bei *Gleichstand*: Wollen Sie den «**Vorschlag**» oder den **«Gegenvorschlag»** annehmen?</ballotQuestion>
                 </ballotQuestionInfo>
                 <ballotQuestionInfo>
                   <language>fr</language>
                   <ballotQuestionTitle>En cas d'égalité</ballotQuestionTitle>
-                  <ballotQuestion>En cas d'égalité : voulez-vous accepter la proposition ou la contre-proposition ?</ballotQuestion>
+                  <ballotQuestion>En cas d'*égalité* : voulez-vous accepter «**la proposition**» ou la **«contre-proposition»** ?</ballotQuestion>
                 </ballotQuestionInfo>
                 <ballotQuestionInfo>
                   <language>it</language>
                   <ballotQuestionTitle>In caso di parità di voti</ballotQuestionTitle>
-                  <ballotQuestion>In caso di parità di voti: volete accettare la proposta o la controproposta?</ballotQuestion>
+                  <ballotQuestion>In caso di *parità di voti*: volete accettare la «**proposta**» o la **«controproposta»**?</ballotQuestion>
                 </ballotQuestionInfo>
                 <ballotQuestionInfo>
                   <language>rm</language>
                   <ballotQuestionTitle>En connex cun l’egualitad</ballotQuestionTitle>
-                  <ballotQuestion>En connex cun l’egualitad: vulais Vus acceptar la proposta u la cuntraproposta?</ballotQuestion>
+                  <ballotQuestion>En connex cun l’*egualitad*: vulais Vus acceptar la «**proposta**» u la **«cuntraproposta»**?</ballotQuestion>
                 </ballotQuestionInfo>
               </ballotQuestion>
               <answer>
@@ -5454,5 +5418,5 @@
       </person>
     </voter>
   </register>
-  <signature>pR8HgP38mhMn7SX22dRooCDiEEmGAX2INXcEhS9Sv3gopk7U/Iniuii+6rKfFaPDhAnBKoiw55R7/IegopuVXHYMfG2Vp9iw3P8UjhDp4obbKwKkIam0Z2AaMjBwtRlPFcSyjZllu78XhdO3nXKDLtDOsIBXatveogZ/lQ9kqajHmcMJlImooa4dUqRkkgQ1efqg2H3Cch4ihrKfAG8zt9LspB4JKWJSLfi859tG6w3nHbe41khHdvbR4vzxi3Rh/H6rc05WCRg3QoxZMxJS1XHuNeBPcwFXnnlaAmv76/zeLvJ39mAf2sTq06sp83bGR6kZWQbFxZyRJjViuyYFoRtsU9z7F6N6w/dyjc538CgLM2oOEfmMKZOvn6on335zD15Rj7Zf57D3z/U6/Y7e/FSU/A6ebjafFgfbb2lplc0rgg8kW2hh4wDV8nICsA5NxNI3Nnz3C9iQlMJyOh2zOd0mTJ1dQAvAsuXJefnqZmgZGcxVViEsnHsopRev0M+0</signature>
+  <signature>ehxdpCtSpds67TInVQGxGMinMCgQ0CyAiTkoFduXDHPIPB7KupLuzDIzBGzPlmFRm7m/+dApbydpDQC+/GeNH4+t5P86E+g06l5aiZtyf9T62dwXvYd98OAhnHt/cn+3z7wXvrdEq+EpOawmNR8r5nCmgxSTjbgI8tAXe2n5v6nJ1xofB7atND0oYb6wIl0y9a6G6ZdIM7/ekUOsdDPESYk4NV/MdlSJr6XVQXAJuTTtZKH4HdGqujUjLeml1jCR+wAjWF7/cE0iPatmKEcCO1jecbXL7Y1m48wF354keLjKPbgvlhNDFFAqHixkeDWyDECunxXEdVCGE+LTIlyXXaOwfhbazYCRtBxNZgZaRWxDWzQiP4zt5I5RDSX42bp3NnQ3SYHdZsIPczfbkkCr87it44Ci3ZLEJryJUCX0bigZv2wHKAaeTi6q7t5p9k87qaIuhT2CabVMjbUJm+6HsHOjpbPbQff3+dMK7lFNAiqhylrwEGGJCM8AIE44TAQ3</signature>
 </configuration>
