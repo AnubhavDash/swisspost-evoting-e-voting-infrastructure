@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<configuration xmlns="http://www.evoting.ch/xmlns/config/5">
+<configuration xmlns="http://www.evoting.ch/xmlns/config/6">
   <header>
-    <fileDate>2024-01-10T07:47:43.364+01:00</fileDate>
+    <fileDate>2024-02-02T16:20:43.070+01:00</fileDate>
     <voterTotal>43</voterTotal>
   </header>
   <contest>
@@ -105,7 +105,7 @@
           <electionPosition>1</electionPosition>
           <numberOfMandates>6</numberOfMandates>
           <writeInsAllowed>false</writeInsAllowed>
-          <candidateAccumulation>1</candidateAccumulation>
+          <candidateAccumulation>2</candidateAccumulation>
           <minimalCandidateSelectionInList>1</minimalCandidateSelectionInList>
         </election>
         <candidate>
@@ -2648,6 +2648,54 @@
             <positionOnList>2</positionOnList>
             <candidateReferenceOnPosition>10.02</candidateReferenceOnPosition>
             <candidateIdentification>ff671047-7e0f-4198-974f-0041a55f1c70</candidateIdentification>
+            <candidateTextOnPosition>
+              <candidateTextInfo>
+                <language>de</language>
+                <candidateText>01.01.1975, ?</candidateText>
+              </candidateTextInfo>
+              <candidateTextInfo>
+                <language>fr</language>
+                <candidateText>01.01.1975, ?</candidateText>
+              </candidateTextInfo>
+              <candidateTextInfo>
+                <language>it</language>
+                <candidateText>01.01.1975, ?</candidateText>
+              </candidateTextInfo>
+              <candidateTextInfo>
+                <language>rm</language>
+                <candidateText>01.01.1975, ?</candidateText>
+              </candidateTextInfo>
+            </candidateTextOnPosition>
+          </candidatePosition>
+          <candidatePosition>
+            <candidateListIdentification>45364b88-caa2-375d-9d28-90ece22d18a9</candidateListIdentification>
+            <positionOnList>3</positionOnList>
+            <candidateReferenceOnPosition>10.02</candidateReferenceOnPosition>
+            <candidateIdentification>ff671047-7e0f-4198-974f-0041a55f1c70</candidateIdentification>
+            <candidateTextOnPosition>
+              <candidateTextInfo>
+                <language>de</language>
+                <candidateText>01.01.1975, ?</candidateText>
+              </candidateTextInfo>
+              <candidateTextInfo>
+                <language>fr</language>
+                <candidateText>01.01.1975, ?</candidateText>
+              </candidateTextInfo>
+              <candidateTextInfo>
+                <language>it</language>
+                <candidateText>01.01.1975, ?</candidateText>
+              </candidateTextInfo>
+              <candidateTextInfo>
+                <language>rm</language>
+                <candidateText>01.01.1975, ?</candidateText>
+              </candidateTextInfo>
+            </candidateTextOnPosition>
+          </candidatePosition>
+          <candidatePosition>
+            <candidateListIdentification>8f1a8aa8-a7fb-349e-aadc-a326e95765b9</candidateListIdentification>
+            <positionOnList>4</positionOnList>
+            <candidateReferenceOnPosition>10.01</candidateReferenceOnPosition>
+            <candidateIdentification>e5b16bd6-815b-4e02-8e9e-04064a19b6d0</candidateIdentification>
             <candidateTextOnPosition>
               <candidateTextInfo>
                 <language>de</language>
@@ -5418,5 +5466,5 @@
       </person>
     </voter>
   </register>
-  <signature>ehxdpCtSpds67TInVQGxGMinMCgQ0CyAiTkoFduXDHPIPB7KupLuzDIzBGzPlmFRm7m/+dApbydpDQC+/GeNH4+t5P86E+g06l5aiZtyf9T62dwXvYd98OAhnHt/cn+3z7wXvrdEq+EpOawmNR8r5nCmgxSTjbgI8tAXe2n5v6nJ1xofB7atND0oYb6wIl0y9a6G6ZdIM7/ekUOsdDPESYk4NV/MdlSJr6XVQXAJuTTtZKH4HdGqujUjLeml1jCR+wAjWF7/cE0iPatmKEcCO1jecbXL7Y1m48wF354keLjKPbgvlhNDFFAqHixkeDWyDECunxXEdVCGE+LTIlyXXaOwfhbazYCRtBxNZgZaRWxDWzQiP4zt5I5RDSX42bp3NnQ3SYHdZsIPczfbkkCr87it44Ci3ZLEJryJUCX0bigZv2wHKAaeTi6q7t5p9k87qaIuhT2CabVMjbUJm+6HsHOjpbPbQff3+dMK7lFNAiqhylrwEGGJCM8AIE44TAQ3</signature>
+  <signature>ugPEXPwzF2wvCxFJs6b0NCP/OD7IskB8PoM5DhoNUvXqG7XwjMjAORM6C3kWb1qB/RYCoIbU4D5z9S8xT6RzvRWSCaaVW+DgzKTCfdwQB9bLs0awYZ4F71o49mF3hEUzpppYktrmJkR79OYxH3AyCkj1hQ68ff9KKVEbwZi/sSM/gvDhzi2KEBtrAwZOOCflemB1STYavi/CINUiagEe2qLNMRohx9+ZU/GPSx4FDwygZqJVGe9Ns1Px9fAGI5vSd4qzDz/fams9LMSM/os1YpryY60UVowxFXgGR1Q+25TjpaLfJVJcStBpJ7NNC4NHsliGV6hzG6QK4QsVwuMJuLpGlDjdYO+/Vk5V8Vj5R7N/Nof+emol0UfCowJlenhTXlmj9rYALpyVi4e+QBmZfGU6Km4Pjd7fDZyPc5i3fFqsYOmBGST/nr87pGJ0elmm4NZCfR5Faqp66GImsO0q0DHjvwQy99gf7CTzylqLQcIvso87fH1LcxSPoQ8Bvfow</signature>
 </configuration>
