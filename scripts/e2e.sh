@@ -52,7 +52,7 @@ fi
 current_dir=$(pwd)
 
 export EVOTING_INFRASTRUCTURE_HOME=$current_dir/evoting-e2e-dev
-export DOCKER_REGISTRY=registry.gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev/
+export DOCKER_REGISTRY=registry.gitlab.com/swisspost-evoting/e-voting/evoting-e2e-dev
 export EVOTING_HOME=$current_dir/e-voting
 
 echo "Creating and running docker containers for an end-to-end test. Please wait..."
