@@ -56,7 +56,12 @@ prepare_multiple_sdm() {
 
   echo "Creating secure-data-manager files and directories. Please wait..."
   mkdir -p secure-data-manager-$evoting_version
+  cp -r e-voting/secure-data-manager/secure-data-manager-frontend secure-data-manager-$evoting_version/
+  npm ci --prefix secure-data-manager-$evoting_version/secure-data-manager-frontend
+
   mkdir -p $SDM_LOCAL_PATH/sdmConfig
+  mkdir -p C:/tmp/sdm-output
+
 
   cp evoting-e2e-dev/docker-compose/testdata/secure-data-manager-setup/sdmConfig/database_password.properties $SDM_LOCAL_PATH/sdmConfig/database_password.properties
 
@@ -71,12 +76,23 @@ prepare_multiple_sdm() {
   cp -R ./secure-data-manager-package-$evoting_version ./secure-data-manager-$evoting_version/TallySDM
   mv ./secure-data-manager-package-$evoting_version ./secure-data-manager-$evoting_version/OnlineSDM
 
+  cp evoting-e2e-dev/scripts/start-sdm-online.bat secure-data-manager-$evoting_version/OnlineSDM/
+  cp evoting-e2e-dev/scripts/start-sdm-setup.bat secure-data-manager-$evoting_version/SetupSDM/
+  cp evoting-e2e-dev/scripts/start-sdm-tally.bat secure-data-manager-$evoting_version/TallySDM/
+
   echo "Configuring specific secure-data-manager instances properties. Please wait..."
   sed -i 's/role.isSetup=false/role.isSetup=true/g' ./secure-data-manager-$evoting_version/SetupSDM/application.properties
   sed -i 's/role.isTally=false/role.isTally=true/g' ./secure-data-manager-$evoting_version/TallySDM/application.properties
 
+  printf "\nverifier.export.zip.password=LongPassword_VerifierExport1" >>./secure-data-manager-$evoting_version/SetupSDM/application.properties
+  printf "\nverifier.export.zip.password=LongPassword_VerifierExport1" >>./secure-data-manager-$evoting_version/TallySDM/application.properties
+
   printf "\nvoter.portal.enabled=false" >>./secure-data-manager-$evoting_version/SetupSDM/application.properties
   printf "\nvoter.portal.enabled=false" >>./secure-data-manager-$evoting_version/TallySDM/application.properties
+
+  printf "\nsdm.output.folder.path=C://tmp//sdm-output" >>./secure-data-manager-$evoting_version/SetupSDM/application.properties
+  printf "\nsdm.output.folder.path=C://tmp//sdm-output" >>./secure-data-manager-$evoting_version/TallySDM/application.properties
+  printf "\nsdm.output.folder.path=C://tmp//sdm-output" >>./secure-data-manager-$evoting_version/OnlineSDM/application.properties
 
   echo "Adding configuration files to setup secure-data-manager. Please wait..."
   mkdir ./secure-data-manager-$evoting_version/SetupSDM/sdm/input
