@@ -14,7 +14,7 @@ services:
         builder_image: debian:bookworm-slim
         DOCKER_REGISTRY: ${DOCKER_REGISTRY}
         FLYWAY_URL: https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/10.6.0/flyway-commandline-10.6.0-linux-x64.tar.gz
-    image: ev/postgres:${EVOTING_VERSION}
+    image: e-voting/postgres:${PROJECT_VERSION}
     container_name: postgres
     hostname: postgres
     security_opt:
@@ -23,9 +23,9 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD", "/usr/local/bin/check_db_health.sh"]
       interval: 10s
-      timeout: 5s
+      timeout: 30s
       retries: 10
     networks:
       - area-database
