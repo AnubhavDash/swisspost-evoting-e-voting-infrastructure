@@ -20,12 +20,20 @@ The following table indicates the versions of the e-voting system that can be us
 | [1.3.1.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.3.1.0)   |
 | [1.3.2.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.3.2.1)   |
 | [1.3.3.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.3.3.0)   |
+| [1.3.4.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.3.4.0)   |
+| [1.4.0.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.0.1)   |
 
 ## Prerequisites
 
 - **Windows**
 
   The e-voting end-to-end environment requires to be run from a Windows machine since the Secure Data Manager components are only available for Windows.
+  <br>
+
+- **Node**
+
+  The e-voting end-to-end test environment requires Node. Therefore, you need to install [Node version 18.19.0](https://nodejs.org/en/blog/release/v18.19.0) on the
+  machine that will run the end-to-end.
   <br>
 
 - **Built e-voting system**
