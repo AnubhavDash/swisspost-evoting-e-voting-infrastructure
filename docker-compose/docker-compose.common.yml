@@ -1,10 +1,3 @@
-#
-# Copyright 2021 by Swiss Post, Information Technology Services
-#
-#
-
-version: "2.4"
-
 services:
 
   jaeger:
@@ -19,9 +12,6 @@ services:
       - "14250:14250"
     environment:
       COLLECTOR_ZIPKIN_HOST_PORT: 9411
-    networks:
-      - area-voter-portal
-      - area-control-component
 
   voting-server:
     depends_on:
@@ -46,7 +36,7 @@ services:
         '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250' '-Dotel.metrics.exporter=none'
       TZ: Europe/Zurich
       SERVER_PORT: 8016
-      SPRING_ARTEMIS_BROKER_URL: tcp://message-broker-1:61616
+      SPRING_ARTEMIS_BROKER_URL: (tcp://message-broker-1:61616,tcp://message-broker-2:61616)?ha=true&retryInterval=100&retryIntervalMultiplier=1.0&reconnectAttempts=-1&failoverAttempts=1000
       SPRING_ARTEMIS_USER: artemis
       SPRING_ARTEMIS_PASSWORD: artemis
       SPRING_DATASOURCE_USERNAME: voting_server
@@ -54,10 +44,6 @@ services:
       SPRING_OUTPUT_ANSI_ENABLED: always
       DIRECT_TRUST_KEYSTORE_LOCATION: /home/evote/keystore/signing_keystore_voting_server.p12
       DIRECT_TRUST_KEYSTORE_PASSWORD_LOCATION: /home/evote/keystore/signing_pw_voting_server.txt
-    networks:
-      - area-voter-portal
-      - area-database
-      - area-message-broker
     ports:
       - "6016:6016"
       - "8016:8016"
@@ -81,9 +67,6 @@ services:
       - no-new-privileges
     environment:
       TZ: Europe/Zurich
-    networks:
-      - area-frontend
-      - area-voter-portal
     ports:
       - "7000:7000"
     volumes:
@@ -93,13 +76,14 @@ services:
 
   message-broker-1:
     build:
-      context: ${EVOTING_HOME}/message-broker
+      context: ${EVOTING_HOME}/message-broker/node0
+      dockerfile: ${EVOTING_HOME}/message-broker/Dockerfile
       args:
         DOCKER_REGISTRY: ${DOCKER_REGISTRY}
         EVOTING_VERSION: ${EVOTING_VERSION}
     image: e-voting/message-broker:${PROJECT_VERSION}
     healthcheck:
-      test: /var/lib/artemis-instance/bin/artemis check node --user=artemis --password=artemis | grep success
+      test: /var/lib/artemis-instance/bin/artemis check node --user=artemis --password=artemis --url tcp://message-broker-1:61616 | grep success
       interval: 30s
       timeout: 30s
       retries: 3
@@ -109,12 +93,37 @@ services:
       - no-new-privileges
     environment:
       TZ: Europe/Zurich
+    volumes:
+      - ./testdata/message-broker/node0/:/var/lib/artemis-instance/etc-override:rw
     ports:
       - "61616:61616"
       - "8161:8161"
-    networks:
-      - area-control-component
-      - area-message-broker
+    oom_kill_disable: true
+
+  message-broker-2:
+    build:
+      context: ${EVOTING_HOME}/message-broker/node1
+      dockerfile: ${EVOTING_HOME}/message-broker/Dockerfile
+      args:
+        DOCKER_REGISTRY: ${DOCKER_REGISTRY}
+        EVOTING_VERSION: ${EVOTING_VERSION}
+    image: e-voting/message-broker:${PROJECT_VERSION}
+    healthcheck:
+      test: /var/lib/artemis-instance/bin/artemis check node --user=artemis --password=artemis --url tcp://message-broker-2:61616 | grep success
+      interval: 30s
+      timeout: 30s
+      retries: 3
+    container_name: message-broker-2
+    hostname: message-broker-2
+    security_opt:
+      - no-new-privileges
+    environment:
+      TZ: Europe/Zurich
+    volumes:
+      - ./testdata/message-broker/node1/:/var/lib/artemis-instance/etc-override:rw
+    ports:
+      - "61617:61616"
+      - "8162:8161"
     oom_kill_disable: true
 
   control-component-1:
@@ -139,7 +148,7 @@ services:
         '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=control-component-1' '-Dotel.metrics.exporter=none' 
         '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250'
       SERVER_PORT: 8025
-      SPRING_ARTEMIS_BROKER_URL: tcp://message-broker-1:61616
+      SPRING_ARTEMIS_BROKER_URL: (tcp://message-broker-1:61616,tcp://message-broker-2:61616)?ha=true&retryInterval=100&retryIntervalMultiplier=1.0&reconnectAttempts=-1&failoverAttempts=1000
       SPRING_ARTEMIS_USER: artemis
       SPRING_ARTEMIS_PASSWORD: artemis
       SPRING_DATASOURCE_USERNAME: control_component_1
@@ -148,9 +157,6 @@ services:
       NODEID: 1
       DIRECT_TRUST_KEYSTORE_LOCATION: /home/evote/keystore/signing_keystore_control_component_1.p12
       DIRECT_TRUST_KEYSTORE_PASSWORD_LOCATION: /home/evote/keystore/signing_pw_control_component_1.txt
-    networks:
-      - area-control-component
-      - area-database
     ports:
       - "6025:6025"
       - "8025:8025"
@@ -182,7 +188,7 @@ services:
         '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=control-component-2' '-Dotel.metrics.exporter=none' 
         '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250'
       SERVER_PORT: 8025
-      SPRING_ARTEMIS_BROKER_URL: tcp://message-broker-1:61616
+      SPRING_ARTEMIS_BROKER_URL: (tcp://message-broker-1:61616,tcp://message-broker-2:61616)?ha=true&retryInterval=100&retryIntervalMultiplier=1.0&reconnectAttempts=-1&failoverAttempts=1000
       SPRING_ARTEMIS_USER: artemis
       SPRING_ARTEMIS_PASSWORD: artemis
       SPRING_DATASOURCE_USERNAME: control_component_2
@@ -191,9 +197,6 @@ services:
       NODEID: 2
       DIRECT_TRUST_KEYSTORE_LOCATION: /home/evote/keystore/signing_keystore_control_component_2.p12
       DIRECT_TRUST_KEYSTORE_PASSWORD_LOCATION: /home/evote/keystore/signing_pw_control_component_2.txt
-    networks:
-      - area-control-component
-      - area-database
     ports:
       - "6026:6025"
       - "8026:8025"
@@ -225,7 +228,7 @@ services:
         '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=control-component-3' '-Dotel.metrics.exporter=none' 
         '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250'
       SERVER_PORT: 8025
-      SPRING_ARTEMIS_BROKER_URL: tcp://message-broker-1:61616
+      SPRING_ARTEMIS_BROKER_URL: (tcp://message-broker-1:61616,tcp://message-broker-2:61616)?ha=true&retryInterval=100&retryIntervalMultiplier=1.0&reconnectAttempts=-1&failoverAttempts=1000
       SPRING_ARTEMIS_USER: artemis
       SPRING_ARTEMIS_PASSWORD: artemis
       SPRING_DATASOURCE_USERNAME: control_component_3
@@ -234,9 +237,6 @@ services:
       NODEID: 3
       DIRECT_TRUST_KEYSTORE_LOCATION: /home/evote/keystore/signing_keystore_control_component_3.p12
       DIRECT_TRUST_KEYSTORE_PASSWORD_LOCATION: /home/evote/keystore/signing_pw_control_component_3.txt
-    networks:
-      - area-control-component
-      - area-database
     ports:
       - "6027:6025"
       - "8027:8025"
@@ -268,7 +268,7 @@ services:
         '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=control-component-4' '-Dotel.metrics.exporter=none' 
         '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250'
       SERVER_PORT: 8025
-      SPRING_ARTEMIS_BROKER_URL: tcp://message-broker-1:61616
+      SPRING_ARTEMIS_BROKER_URL: (tcp://message-broker-1:61616,tcp://message-broker-2:61616)?ha=true&retryInterval=100&retryIntervalMultiplier=1.0&reconnectAttempts=-1&failoverAttempts=1000
       SPRING_ARTEMIS_USER: artemis
       SPRING_ARTEMIS_PASSWORD: artemis
       SPRING_DATASOURCE_USERNAME: control_component_4
@@ -277,9 +277,6 @@ services:
       NODEID: 4
       DIRECT_TRUST_KEYSTORE_LOCATION: /home/evote/keystore/signing_keystore_control_component_4.p12
       DIRECT_TRUST_KEYSTORE_PASSWORD_LOCATION: /home/evote/keystore/signing_pw_control_component_4.txt
-    networks:
-      - area-control-component
-      - area-database
     ports:
       - "6028:6025"
       - "8028:8025"
@@ -290,19 +287,7 @@ services:
     oom_kill_disable: true
 
 networks:
-  area-database:
+  default:
     driver: bridge
     internal: false
-  area-control-component:
-    driver: bridge
-    internal: true
-  area-frontend:
-    driver: bridge
-    internal: false
-  area-voter-portal:
-    driver: bridge
-    internal: false
-  area-message-broker:
-    driver: bridge
-    internal: false
-
+    name: area-e-voting
