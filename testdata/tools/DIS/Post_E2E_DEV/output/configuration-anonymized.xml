@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <configuration xmlns="http://www.evoting.ch/xmlns/config/6">
   <header>
-    <fileDate>2024-02-02T16:20:43.070+01:00</fileDate>
+    <fileDate>2024-03-11T17:33:34.451+01:00</fileDate>
     <voterTotal>43</voterTotal>
   </header>
   <contest>
@@ -3885,31 +3885,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 1</officialName>
-        <firstName>Testurne 1 Leer</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>AM</residenceCountryId>
-        <municipality>
-          <municipalityId>1111</municipalityId>
-          <municipalityName>Testingen</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 1 Leer</firstName>
-          <lastName>Nachname 1</lastName>
-          <street>Strasse</street>
-          <houseNumber>1</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AM</country>
-          <countryNameShort>Armenia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>OVERSEA</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>200001</voterIdentification>
@@ -3922,31 +3897,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSRESIDENT</voterType>
-      <person>
-        <officialName>Nachname 1</officialName>
-        <firstName>Testurne 2 Voll</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>CH</residenceCountryId>
-        <municipality>
-          <municipalityId>1111</municipalityId>
-          <municipalityName>Testingen</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 2 Voll</firstName>
-          <lastName>Nachname 1</lastName>
-          <street>Strasse</street>
-          <houseNumber>2</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AM</country>
-          <countryNameShort>Armenia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>SWITZERLAND</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>200002</voterIdentification>
@@ -3959,31 +3909,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSRESIDENT</voterType>
-      <person>
-        <officialName>Nachname 2</officialName>
-        <firstName>Testurne 2 Voll</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>CH</residenceCountryId>
-        <municipality>
-          <municipalityId>1111</municipalityId>
-          <municipalityName>Testingen</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 2 Voll</firstName>
-          <lastName>Nachname 2</lastName>
-          <street>Strasse</street>
-          <houseNumber>2</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AM</country>
-          <countryNameShort>Armenia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>SWITZERLAND</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>200003</voterIdentification>
@@ -3996,31 +3921,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSRESIDENT</voterType>
-      <person>
-        <officialName>Nachname 3</officialName>
-        <firstName>Testurne 2 Voll</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>CH</residenceCountryId>
-        <municipality>
-          <municipalityId>1111</municipalityId>
-          <municipalityName>Testingen</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 2 Voll</firstName>
-          <lastName>Nachname 3</lastName>
-          <street>Strasse</street>
-          <houseNumber>3</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AM</country>
-          <countryNameShort>Armenia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>SWITZERLAND</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>200004</voterIdentification>
@@ -4033,31 +3933,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSRESIDENT</voterType>
-      <person>
-        <officialName>Nachname 4</officialName>
-        <firstName>Testurne 2 Voll</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>CH</residenceCountryId>
-        <municipality>
-          <municipalityId>1111</municipalityId>
-          <municipalityName>Testingen</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 2 Voll</firstName>
-          <lastName>Nachname 4</lastName>
-          <street>Strasse</street>
-          <houseNumber>4</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AM</country>
-          <countryNameShort>Armenia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>SWITZERLAND</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>200005</voterIdentification>
@@ -4070,31 +3945,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSRESIDENT</voterType>
-      <person>
-        <officialName>Nachname 5</officialName>
-        <firstName>Testurne 2 Voll</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>CH</residenceCountryId>
-        <municipality>
-          <municipalityId>1111</municipalityId>
-          <municipalityName>Testingen</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 2 Voll</firstName>
-          <lastName>Nachname 5</lastName>
-          <street>Strasse</street>
-          <houseNumber>5</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AM</country>
-          <countryNameShort>Armenia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>SWITZERLAND</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>300001</voterIdentification>
@@ -4107,31 +3957,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSRESIDENT</voterType>
-      <person>
-        <officialName>Nachname 1</officialName>
-        <firstName>Testurne 3 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>CH</residenceCountryId>
-        <municipality>
-          <municipalityId>3333</municipalityId>
-          <municipalityName>Testhagen</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 3 Unspezifisch</firstName>
-          <lastName>Nachname 1</lastName>
-          <street>Strasse</street>
-          <houseNumber>1</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AD</country>
-          <countryNameShort>Andorra</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>SWITZERLAND</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>300002</voterIdentification>
@@ -4144,31 +3969,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSRESIDENT</voterType>
-      <person>
-        <officialName>Nachname 2</officialName>
-        <firstName>Testurne 3 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>CH</residenceCountryId>
-        <municipality>
-          <municipalityId>3333</municipalityId>
-          <municipalityName>Testhagen</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 3 Unspezifisch</firstName>
-          <lastName>Nachname 2</lastName>
-          <street>Strasse</street>
-          <houseNumber>2</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AD</country>
-          <countryNameShort>Andorra</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>SWITZERLAND</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>300003</voterIdentification>
@@ -4181,31 +3981,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSRESIDENT</voterType>
-      <person>
-        <officialName>Nachname 3</officialName>
-        <firstName>Testurne 3 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>CH</residenceCountryId>
-        <municipality>
-          <municipalityId>3333</municipalityId>
-          <municipalityName>Testhagen</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 3 Unspezifisch</firstName>
-          <lastName>Nachname 3</lastName>
-          <street>Strasse</street>
-          <houseNumber>3</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AD</country>
-          <countryNameShort>Andorra</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>SWITZERLAND</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>300004</voterIdentification>
@@ -4218,31 +3993,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSRESIDENT</voterType>
-      <person>
-        <officialName>Nachname 4</officialName>
-        <firstName>Testurne 3 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>CH</residenceCountryId>
-        <municipality>
-          <municipalityId>3333</municipalityId>
-          <municipalityName>Testhagen</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 3 Unspezifisch</firstName>
-          <lastName>Nachname 4</lastName>
-          <street>Strasse</street>
-          <houseNumber>4</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AD</country>
-          <countryNameShort>Andorra</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>SWITZERLAND</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>300005</voterIdentification>
@@ -4255,31 +4005,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSRESIDENT</voterType>
-      <person>
-        <officialName>Nachname 5</officialName>
-        <firstName>Testurne 3 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>CH</residenceCountryId>
-        <municipality>
-          <municipalityId>3333</municipalityId>
-          <municipalityName>Testhagen</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 3 Unspezifisch</firstName>
-          <lastName>Nachname 5</lastName>
-          <street>Strasse</street>
-          <houseNumber>5</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AD</country>
-          <countryNameShort>Andorra</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>SWITZERLAND</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400001</voterIdentification>
@@ -4292,31 +4017,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 1</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>AD</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 1</lastName>
-          <street>Strasse</street>
-          <houseNumber>11</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AD</country>
-          <countryNameShort>Andorra</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400002</voterIdentification>
@@ -4329,31 +4029,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 2</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>AD</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 2</lastName>
-          <street>Strasse</street>
-          <houseNumber>12</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AD</country>
-          <countryNameShort>Andorra</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400003</voterIdentification>
@@ -4366,31 +4041,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 3</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>AD</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 3</lastName>
-          <street>Strasse</street>
-          <houseNumber>13</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AD</country>
-          <countryNameShort>Andorra</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400004</voterIdentification>
@@ -4403,31 +4053,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 4</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>AD</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 4</lastName>
-          <street>Strasse</street>
-          <houseNumber>14</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AD</country>
-          <countryNameShort>Andorra</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400005</voterIdentification>
@@ -4440,31 +4065,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 5</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>AD</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 5</lastName>
-          <street>Strasse</street>
-          <houseNumber>15</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AD</country>
-          <countryNameShort>Andorra</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400006</voterIdentification>
@@ -4477,31 +4077,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 6</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>AD</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 6</lastName>
-          <street>Strasse</street>
-          <houseNumber>16</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AD</country>
-          <countryNameShort>Andorra</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400007</voterIdentification>
@@ -4514,31 +4089,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 7</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>AD</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 7</lastName>
-          <street>Strasse</street>
-          <houseNumber>17</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AD</country>
-          <countryNameShort>Andorra</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400008</voterIdentification>
@@ -4551,31 +4101,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 8</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>AD</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 8</lastName>
-          <street>Strasse</street>
-          <houseNumber>18</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AD</country>
-          <countryNameShort>Andorra</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400009</voterIdentification>
@@ -4588,31 +4113,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 9</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>AD</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 9</lastName>
-          <street>Strasse</street>
-          <houseNumber>19</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AD</country>
-          <countryNameShort>Andorra</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400010</voterIdentification>
@@ -4625,31 +4125,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 10</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>AD</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 10</lastName>
-          <street>Strasse</street>
-          <houseNumber>20</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>AD</country>
-          <countryNameShort>Andorra</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400011</voterIdentification>
@@ -4662,31 +4137,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 11</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 11</lastName>
-          <street>Strasse</street>
-          <houseNumber>1</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400012</voterIdentification>
@@ -4699,31 +4149,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 12</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 12</lastName>
-          <street>Strasse</street>
-          <houseNumber>2</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400013</voterIdentification>
@@ -4736,31 +4161,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 13</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 13</lastName>
-          <street>Strasse</street>
-          <houseNumber>3</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400014</voterIdentification>
@@ -4773,31 +4173,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 14</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 14</lastName>
-          <street>Strasse</street>
-          <houseNumber>4</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400015</voterIdentification>
@@ -4810,31 +4185,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 15</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 15</lastName>
-          <street>Strasse</street>
-          <houseNumber>5</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400016</voterIdentification>
@@ -4847,31 +4197,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 16</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 16</lastName>
-          <street>Strasse</street>
-          <houseNumber>6</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400017</voterIdentification>
@@ -4884,31 +4209,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 17</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 17</lastName>
-          <street>Strasse</street>
-          <houseNumber>7</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400018</voterIdentification>
@@ -4921,31 +4221,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 18</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 18</lastName>
-          <street>Strasse</street>
-          <houseNumber>8</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400019</voterIdentification>
@@ -4958,31 +4233,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 19</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 19</lastName>
-          <street>Strasse</street>
-          <houseNumber>9</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400020</voterIdentification>
@@ -4995,31 +4245,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 20</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 20</lastName>
-          <street>Strasse</street>
-          <houseNumber>10</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400021</voterIdentification>
@@ -5032,31 +4257,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 21</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 21</lastName>
-          <street>Strasse</street>
-          <houseNumber>11</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400022</voterIdentification>
@@ -5069,31 +4269,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 22</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 22</lastName>
-          <street>Strasse</street>
-          <houseNumber>12</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400023</voterIdentification>
@@ -5106,31 +4281,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 23</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 23</lastName>
-          <street>Strasse</street>
-          <houseNumber>13</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400024</voterIdentification>
@@ -5143,31 +4293,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 24</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 24</lastName>
-          <street>Strasse</street>
-          <houseNumber>14</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400025</voterIdentification>
@@ -5180,31 +4305,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 25</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 25</lastName>
-          <street>Strasse</street>
-          <houseNumber>15</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400026</voterIdentification>
@@ -5217,31 +4317,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 26</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 26</lastName>
-          <street>Strasse</street>
-          <houseNumber>16</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400027</voterIdentification>
@@ -5254,31 +4329,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 27</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 27</lastName>
-          <street>Strasse</street>
-          <houseNumber>17</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400028</voterIdentification>
@@ -5291,31 +4341,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 28</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 28</lastName>
-          <street>Strasse</street>
-          <houseNumber>18</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400029</voterIdentification>
@@ -5328,31 +4353,6 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 29</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 29</lastName>
-          <street>Strasse</street>
-          <houseNumber>19</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400030</voterIdentification>
@@ -5365,31 +4365,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 30</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>BY</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 30</lastName>
-          <street>Strasse</street>
-          <houseNumber>20</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>BY</country>
-          <countryNameShort>Belorussia</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>EUROPE</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400031</voterIdentification>
@@ -5402,31 +4377,6 @@
       </extendedAuthenticationKeys>
       <sex>MALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 31</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>1</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>DZ</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>2</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 31</lastName>
-          <street>Strasse</street>
-          <houseNumber>1</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>DZ</country>
-          <countryNameShort>Algeria</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>OVERSEA</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
     <voter>
       <voterIdentification>400032</voterIdentification>
@@ -5439,32 +4389,7 @@
       </extendedAuthenticationKeys>
       <sex>FEMALE</sex>
       <voterType>SWISSABROAD</voterType>
-      <person>
-        <officialName>Nachname 32</officialName>
-        <firstName>Testurne 4 Unspezifisch</firstName>
-        <sex>2</sex>
-        <dateOfBirth>1944-06-01</dateOfBirth>
-        <languageOfCorrespondance>de</languageOfCorrespondance>
-        <residenceCountryId>DZ</residenceCountryId>
-        <municipality>
-          <municipalityId>4444</municipalityId>
-          <municipalityName>Teststadt</municipalityName>
-        </municipality>
-        <physicalAddress>
-          <mrMrs>1</mrMrs>
-          <firstName>Testurne 4 Unspezifisch</firstName>
-          <lastName>Nachname 32</lastName>
-          <street>Strasse</street>
-          <houseNumber>2</houseNumber>
-          <zipCode>1111</zipCode>
-          <town>Testingen</town>
-          <country>DZ</country>
-          <countryNameShort>Algeria</countryNameShort>
-          <belowNameLine>Adresszeile 1</belowNameLine>
-          <frankingArea>OVERSEA</frankingArea>
-        </physicalAddress>
-      </person>
     </voter>
   </register>
-  <signature>ugPEXPwzF2wvCxFJs6b0NCP/OD7IskB8PoM5DhoNUvXqG7XwjMjAORM6C3kWb1qB/RYCoIbU4D5z9S8xT6RzvRWSCaaVW+DgzKTCfdwQB9bLs0awYZ4F71o49mF3hEUzpppYktrmJkR79OYxH3AyCkj1hQ68ff9KKVEbwZi/sSM/gvDhzi2KEBtrAwZOOCflemB1STYavi/CINUiagEe2qLNMRohx9+ZU/GPSx4FDwygZqJVGe9Ns1Px9fAGI5vSd4qzDz/fams9LMSM/os1YpryY60UVowxFXgGR1Q+25TjpaLfJVJcStBpJ7NNC4NHsliGV6hzG6QK4QsVwuMJuLpGlDjdYO+/Vk5V8Vj5R7N/Nof+emol0UfCowJlenhTXlmj9rYALpyVi4e+QBmZfGU6Km4Pjd7fDZyPc5i3fFqsYOmBGST/nr87pGJ0elmm4NZCfR5Faqp66GImsO0q0DHjvwQy99gf7CTzylqLQcIvso87fH1LcxSPoQ8Bvfow</signature>
+  <signature>ctgAK+cygZ89QJ/4XGccw4fl4Yc1MCdsywfJuR5AIs/+SnozxB8USh7UJvl64fxuZ6ks+86tRGazABP+Az/0hEmSxihadlYpGe5b2goqo/TSQzC+Z683sHV1O4B8RGjFYt93xIVpsvs4mYiyktz7ma8IanZk0nNhihhgF0Da07Tv4PmhUqAuzd7IQEYTaTz7RXebOHkH4pG4fA2HbSHeUMlBw0Ni51zx5LOO0riX/bHf4ffnmaqibbOdt88VZegQoNp1gy/R29L6mNrSi01WQnDZ3xxzeFJCG1eSb0MoLoDwNSizC63pqKmQbjhsQbqxDpmkhvSqW5EnvY4VH4rYIaONyjZeivJwUwnLEPbE9k/PnZTAlESCFFR3bHnawEKsRCtwynH0u6IRuTW2iMuupl+UE3tfx8WOsqbWBWNCL9/0WSrvdiJLTcScRmU3ZqW+1La0FG/BhZiI0egBA4KIOYAb9McWlIE7QS8hWJjpQP5xYa+s4SHP63YNr0LvQ1dh</signature>
 </configuration>
