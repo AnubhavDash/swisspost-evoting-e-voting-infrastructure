@@ -96,7 +96,7 @@ prepare_multiple_sdm() {
 
   echo "Adding configuration files to setup secure-data-manager. Please wait..."
   mkdir ./secure-data-manager-$evoting_version/SetupSDM/sdm/input
-  cp -R evoting-e2e-dev/docker-compose/testdata/tools/DIS/Post_E2E_DEV/output/batch/configuration-anonymized.xml ./secure-data-manager-$evoting_version/SetupSDM/sdm/input/configuration-anonymized.xml
+  cp -R evoting-e2e-dev/docker-compose/testdata/tools/DIS/Post_E2E_DEV/output/configuration-anonymized.xml ./secure-data-manager-$evoting_version/SetupSDM/sdm/input/configuration-anonymized.xml
 
   echo "Adding keystores to setup and tally instances. Please wait..."
   cp -R evoting-e2e-dev/docker-compose/testdata/secure-data-manager-setup/direct-trust/. ./secure-data-manager-$evoting_version/SetupSDM/sdm/direct-trust
