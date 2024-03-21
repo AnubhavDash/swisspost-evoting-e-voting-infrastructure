@@ -34,20 +34,28 @@
         "value": "OUTPUT_PATH_TO_REPLACE"
       },
       {
+        "key": "sdm.output.print.folder.path",
+        "value": "OUTPUT_PRINT_PATH_TO_REPLACE"
+      },
+      {
+        "key": "sdm.output.verifier.folder.path",
+        "value": "OUTPUT_VERIFIER_PATH_TO_REPLACE"
+      },
+      {
         "key": "import.export.zip.password",
-        "value": "LongPassword_DataExchange1"
+        "value": "LongPassword_Encryption1"
       },
       {
         "key": "verifier.export.zip.password",
-        "value": "LongPassword_VerifierExport1"
+        "value": "LongPassword_Encryption1"
       },
       {
         "key": "database.password",
-        "value": "mpo58sKni03Ad"
+        "value": "LongPassword_Encryption1"
       },
       {
         "key": "choiceCodeGenerationChunkSize",
-        "value": "3"
+        "value": "20"
       },
       {
         "key": "direct.trust.keystore.location.config",
@@ -95,19 +103,15 @@
       },
       {
         "key": "import.export.zip.password",
-        "value": "LongPassword_DataExchange1"
+        "value": "LongPassword_Encryption1"
       },
       {
         "key": "verifier.export.zip.password",
-        "value": "LongPassword_VerifierExport1"
+        "value": "LongPassword_Encryption1"
       },
       {
         "key": "database.password",
-        "value": "mpo58sKni03Ad"
-      },
-      {
-        "key": "choiceCodeGenerationChunkSize",
-        "value": "3"
+        "value": "LongPassword_Encryption1"
       }
     ]
   },
@@ -146,20 +150,20 @@
         "value": "OUTPUT_PATH_TO_REPLACE"
       },
       {
+        "key": "sdm.output.verifier.folder.path",
+        "value": "OUTPUT_VERIFIER_PATH_TO_REPLACE"
+      },
+      {
         "key": "import.export.zip.password",
-        "value": "LongPassword_DataExchange1"
+        "value": "LongPassword_Encryption1"
       },
       {
         "key": "verifier.export.zip.password",
-        "value": "LongPassword_VerifierExport1"
+        "value": "LongPassword_Encryption1"
       },
       {
         "key": "database.password",
-        "value": "mpo58sKni03Ad"
-      },
-      {
-        "key": "choiceCodeGenerationChunkSize",
-        "value": "3"
+        "value": "LongPassword_Encryption1"
       },
       {
         "key": "direct.trust.keystore.location.tally",
