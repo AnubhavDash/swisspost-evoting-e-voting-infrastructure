@@ -69,7 +69,7 @@ prepare_multiple_sdm() {
   printf "\nrole.isSetup=false" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nrole.isTally=false" >>$SDM_LOCAL_PATH/../application.properties
   printf "\nimport.export.zip.password=LongPassword_ImportExport1" >>$SDM_LOCAL_PATH/../application.properties
-  printf "\nchoiceCodeGenerationChunkSize=3" >>$SDM_LOCAL_PATH/../application.properties
+  printf "\nchoiceCodeGenerationChunkSize=20" >>$SDM_LOCAL_PATH/../application.properties
 
   echo "Creating setup, online and tally secure-data-manager. Please wait..."
   cp -R ./secure-data-manager-package-$evoting_version ./secure-data-manager-$evoting_version/SetupSDM
