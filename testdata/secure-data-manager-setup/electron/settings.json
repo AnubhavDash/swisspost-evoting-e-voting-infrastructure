@@ -1,10 +1,13 @@
 [
   {
     "id": 0,
-    "alias": "E2E SDM Setup",
     "mode": "SETUP",
     "defaultWorkspace": false,
     "properties": [
+      {
+        "key": "sdm.election.event.seed",
+        "value": "NE_20231124_TT05"
+      },
       {
         "key": "sdm.workspace",
         "value": "SETUP_WORKSPACE_TO_REPLACE"
