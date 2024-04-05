@@ -1,0 +1,65 @@
+[
+  {
+    "id": 0,
+    "mode": "TALLY",
+    "defaultWorkspace": false,
+    "properties": [
+      {
+        "key": "sdm.election.event.seed",
+        "value": "NE_20231124_TT05"
+      },
+      {
+        "key": "sdm.workspace",
+        "value": "TALLY_WORKSPACE_TO_REPLACE"
+      },
+      {
+        "key": "voter.portal.enabled",
+        "value": "false"
+      },
+      {
+        "key": "voter.portal.host",
+        "value": "http://dummy"
+      },
+      {
+        "key": "role.isSetup",
+        "value": "false"
+      },
+      {
+        "key": "role.isTally",
+        "value": "true"
+      },
+      {
+        "key": "server.port",
+        "value": "8091"
+      },
+      {
+        "key": "sdm.output.folder.path",
+        "value": "OUTPUT_PATH_TO_REPLACE"
+      },
+      {
+        "key": "sdm.output.verifier.folder.path",
+        "value": "OUTPUT_VERIFIER_PATH_TO_REPLACE"
+      },
+      {
+        "key": "import.export.zip.password",
+        "value": "LongPassword_Encryption1"
+      },
+      {
+        "key": "verifier.export.zip.password",
+        "value": "LongPassword_Encryption1"
+      },
+      {
+        "key": "database.password",
+        "value": "LongPassword_Encryption1"
+      },
+      {
+        "key": "direct.trust.keystore.location.tally",
+        "value": "DIRECT_TRUST_TALLY_PATH_TO_REPLACE"
+      },
+      {
+        "key": "direct.trust.keystore.password.location.tally",
+        "value": "DIRECT_TRUST_PWD_TALLY_PATH_TO_REPLACE"
+      }
+    ]
+  }
+]
