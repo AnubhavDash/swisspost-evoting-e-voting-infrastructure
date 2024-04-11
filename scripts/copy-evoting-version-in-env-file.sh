@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Copyright 2021 by Swiss Post, Information Technology Services
+# Copyright 2024 by Swiss Post, Information Technology Services
 #
 #
 
@@ -18,9 +18,9 @@ getEvotingVersion3Digits() {
 }
 
 set_evoting_version() {
-  PROJECT_VERSION=$(mvn help:evaluate ${OPTIONAL_SETTINGS} -Dexpression=project.version -q -DforceStdout -f $EVOTING_HOME/pom.xml)
+  export PROJECT_VERSION=$(grep -m 1 '<version>' ${EVOTING_HOME}/pom.xml | sed 's/.*<version>\(.*\)<\/version>.*/\1/')
   sed -i -r "s/^(PROJECT_VERSION=).*/\1${PROJECT_VERSION}/" "$EVOTING_INFRASTRUCTURE_HOME/docker-compose/.env"
-  EVOTING_VERSION=$(getEvotingVersion3Digits "$PROJECT_VERSION")
+  export EVOTING_VERSION=$(getEvotingVersion3Digits "$PROJECT_VERSION")
   sed -i -r "s/^(EVOTING_VERSION=).*/\1${EVOTING_VERSION}/" "$EVOTING_INFRASTRUCTURE_HOME/docker-compose/.env"
 
 }

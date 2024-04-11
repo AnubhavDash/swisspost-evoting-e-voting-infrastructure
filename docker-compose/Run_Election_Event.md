@@ -2,7 +2,7 @@
 
 **The Secure Data Manager must be installed on a Windows machine. An installation on Linux or macOS is currently not supported.**\
 **In order to facilitate the testing in a local development environment this guide simplifies certain configurations.**\
-**All keys, certificates and passwords provided are pregenerated for the purpose of these tests only.**\
+**All keys, certificates and passwords provided are pre-generated for the purpose of these tests only.**\
 **Make sure the system is ready using the ```docker ps``` command to check that all docker containers are healthy.**
 
 **Placeholders:**
