@@ -27,8 +27,12 @@ log() {
 # Prepare target directory (exist or create, is empty)
 if [ -d "$DIR" ]
 then
-	log "$DIR already exists. Consider removing it before retrying. Exiting."
-	exit 1
+	if [ "$(ls -A "$DIR")" ]; then
+     log "$DIR already exists and is not empty. Consider removing it or emptying it before retrying. Exiting."
+     exit 1
+	else
+    log "$DIR exists and is empty."
+	fi
 else
   mkdir -p "$DIR"
 	log "Directory $DIR created."
