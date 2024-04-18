@@ -38,7 +38,7 @@ while [[ $# -gt 0 ]]; do
       echo "WARNING: This script only works if docker and docker compose is installed on the machine running it."
       exit 0
       ;;
-    -*)
+    *)
       echo "Unknown option $1"
       exit 1
       ;;
@@ -65,6 +65,4 @@ export DATA_INTEGRATION_SERVICE_HOME=$current_dir/${data_integration_service}
 export EVOTING_HOME=$current_dir/${e_voting}
 export VERIFIER_HOME=$current_dir/${verifier}
 
-cd ${evoting_e2e_dev}
-./scripts/prepare-e2e.sh
-cd ..
+$EVOTING_INFRASTRUCTURE_HOME/scripts/prepare-e2e.sh
