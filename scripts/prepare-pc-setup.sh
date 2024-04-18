@@ -3,31 +3,12 @@
 # (c) Copyright 2024 Swiss Post Ltd.
 #
 #
-# Script to create the setup PC to test the end-to-end process in a situation closer to production.
-# The script will initiate the needed folders for executing:
-# - the setup Secure Data Manager.
-# - the Data Integration Service.
-#
-# Usage:
-# - ./prepare-pc-setup.sh <path_to_target_directory>
-#
-# Pre-requisites:
-# - The EVOTING_HOME environment variable must be set.
-# - The DATA_INTEGRATION_SERVICE_HOME environment variable must be set.
-# - The EVOTING_INFRASTRUCTURE_HOME environment variable must be set.
-#
 
 # Exit if any line failed
 set -e
 
-DIR=$(cygpath.exe --mixed -a "$1")
-EV_HOME=$(cygpath.exe --mixed -a "$EVOTING_HOME")
-DIS_HOME=$(cygpath.exe --mixed -a "$DATA_INTEGRATION_SERVICE_HOME")
-
 # Global variables.
 PC_NAME="PC-SETUP"
-PC_SETUP="$DIR/$PC_NAME"
-SEED="_EE_"$(jq -r '.[0].properties[] | select(.key == "sdm.election.event.seed") | .value' "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-setup/electron/settings.json")
 
 # Secure Data Manager folders.
 DIRECT_TRUST_SETUP="direct-trust-setup"
@@ -43,26 +24,82 @@ DATA_INTEGRATION_SERVICE="data-integration-service"
 DIS_INPUT="DIS-input"
 DIS_OUTPUT="DIS-output"
 
+DEBUG_CONFIG=''
+DIR=''
+SECURE_DATA_MANAGER_PACKAGE=''
+DATA_INTEGRATION_SERVICE_PACKAGE=''
+SEED=''
+SETTINGS_JSON=''
+SDM_DIRECT_TRUST_KEYSTORE=''
+SDM_DIRECT_TRUST_PASSWORD=''
+DIS_DIRECT_TRUST_KEYSTORE=''
+DIS_DIRECT_TRUST_PASSWORD=''
+ECH_INPUT=''
+STOP_DOCKER=false
+CREATE_SHORTCUTS=false
+SKIP_UNZIP_SDM=false
+SKIP_DELETE_UNZIP_SDM=false
+
 # Function to echo with current timestamp.
 log() {
     echo "[$(date +"%T")] $1"
 }
 
-prepare_secure_data_manager() {
-  # Validate the Secure Data Manager package is present
-  if compgen -G "$EV_HOME/secure-data-manager/secure-data-manager-packaging/target/secure-data-manager-package-*.zip" > /dev/null; then
-    log "Secure Data Manager package found."
-  else
-    log "WARN: Impossible to find the packaged Secure Data Manager. Please run the Secure Data Manager packaging to be able to install the Secure Data Manager in ${PC_NAME}. Ignoring."
-    exit 0
+check_mandatory_options() {
+  if [ -z "$DEBUG_CONFIG" ]; then
+      log "--debug-config [FILE] option is expected. See --help for more information."
+      exit 1
   fi
 
+  if [ -z "$DIR" ]; then
+      log "--path [DIRECTORY] option is expected. See --help for more information."
+      exit 1
+  fi
+
+  if [ -z "$SECURE_DATA_MANAGER_PACKAGE" ]; then
+      log "--secure-data-manager [FILE] option is expected. See --help for more information."
+      exit 1
+  fi
+
+  if [ -z "$SEED" ]; then
+      log "--seed [STRING] option is expected. See --help for more information."
+      exit 1
+  fi
+
+  if [ -z "$SETTINGS_JSON" ]; then
+      log "--settings [FILE] option is expected. See --help for more information."
+      exit 1
+  fi
+
+  if [ -z "$SDM_DIRECT_TRUST_KEYSTORE" ]; then
+      log "--direct-trust-keystore [FILE] option is expected. See --help for more information."
+      exit 1
+  fi
+
+  if [ -z "$SDM_DIRECT_TRUST_PASSWORD" ]; then
+      log "--direct-trust-password [FILE] option is expected. See --help for more information."
+      exit 1
+  fi
+}
+
+prepare_secure_data_manager() {
   # Unzip sdm
   DIR_SDM="$DIR/$SDM"
-  mkdir "$DIR_SDM"
-  log "Starting extraction of Secure Data Manager. This may take a while."
-  unzip -o "$EV_HOME/secure-data-manager/secure-data-manager-packaging/target/secure-data-manager-package-*" -d "$DIR_SDM" > /dev/null
-  log "Extraction finished."
+  if [ "$SKIP_UNZIP_SDM" = false ] ; then
+    # Validate the Secure Data Manager package is present
+    if compgen -G "$SECURE_DATA_MANAGER_PACKAGE" > /dev/null; then
+      log "Secure Data Manager package found with version $(basename $SECURE_DATA_MANAGER_PACKAGE | sed 's/secure-data-manager-package-\(.*\)\.zip/\1/')."
+    else
+      log "WARN: Impossible to find the packaged Secure Data Manager. Please run the Secure Data Manager packaging to be able to install the Secure Data Manager in ${PC_NAME}. Ignoring."
+      exit 0
+    fi
+
+    mkdir "$DIR_SDM"
+    log "Starting extraction of Secure Data Manager. This may take a while."
+    unzip -o "$SECURE_DATA_MANAGER_PACKAGE" -d "$DIR_SDM" > /dev/null
+  fi
+
+  log "Configuring Secure Data Manager..."
 
   PC_SETUP_SDM_WORKSPACE="$PC_SETUP_SEED/$SDM_WORKSPACE"
   mkdir -p "$PC_SETUP_SDM_WORKSPACE"
@@ -78,12 +115,15 @@ prepare_secure_data_manager() {
 
   PC_SETUP_DIRECT_TRUST_SETUP="$PC_SETUP/$DIRECT_TRUST_SETUP"
   mkdir -p "$PC_SETUP_DIRECT_TRUST_SETUP"
-  cp -R "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-setup/direct-trust/." "$PC_SETUP_DIRECT_TRUST_SETUP"
+
+  cp "$SDM_DIRECT_TRUST_KEYSTORE" "$PC_SETUP_DIRECT_TRUST_SETUP"
+  cp "$SDM_DIRECT_TRUST_PASSWORD" "$PC_SETUP_DIRECT_TRUST_SETUP"
 
   PC_SETUP_SDM="$PC_SETUP/$SDM"
   cp -R "$DIR_SDM" "$PC_SETUP"
 
-  cp -R "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-setup/electron/." "$PC_SETUP_SDM/resources/app/electron"
+  cp "$DEBUG_CONFIG" "$PC_SETUP_SDM/resources/app/electron"
+  cp "$SETTINGS_JSON" "$PC_SETUP_SDM/resources/app/electron"
 
   PC_SETUP_SETTINGS_FILE="$PC_SETUP_SDM/resources/app/electron/settings.json"
   sed -i "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_SDM_OUTPUT\"#" "$PC_SETUP_SETTINGS_FILE"
@@ -95,20 +135,35 @@ prepare_secure_data_manager() {
   sed -i "s#\"value\": \"DIRECT_TRUST_SETUP_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_DIRECT_TRUST_SETUP_PATH\"#" "$PC_SETUP_SETTINGS_FILE"
   sed -i "s#\"value\": \"DIRECT_TRUST_PWD_SETUP_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_DIRECT_TRUST_PWD_SETUP_PATH\"#" "$PC_SETUP_SETTINGS_FILE"
 
-  log "Removing originally extracted Secure Data Manager package..."
-  rm -rf "$DIR_SDM"
+  if [ "$SKIP_DELETE_UNZIP_SDM" = false ] ; then
+    log "Removing originally extracted Secure Data Manager package..."
+    rm -rf "$DIR_SDM"
+  fi
 
-  # Stop Secure Data Manager dockerized instance if exist.
-  log "Stopping Docker Secure Data Manager setup container..."
-  docker stop secure-data-manager-setup > /dev/null 2>&1
+  if [ "$STOP_DOCKER" = true ] ; then
+    # Stop Secure Data Manager dockerized instance if exist.
+    log "Stopping Docker Secure Data Manager setup container..."
+    docker stop secure-data-manager-setup > /dev/null 2>&1 || true
+  fi
 
-  log "You can now run $PC_SETUP_SDM/SecureDataManager.exe application."
+  if [ "$CREATE_SHORTCUTS" = true ] ; then
+    log "Creating Secure Data Manager shortcut..."
+    # Create the symbolic link
+    SYMBOLIC_LINK="$DIR/$PC_NAME - Secure Data Manager"
+
+    # Create the symbolic link using PowerShell
+    powershell -Command "New-Item -ItemType SymbolicLink -Path \"$SYMBOLIC_LINK\" -Target \"$PC_SETUP_SDM/SecureDataManager.exe\""
+
+    log "You can now run $SYMBOLIC_LINK."
+  else
+    log "You can now run $PC_SETUP_SDM/SecureDataManager.exe."
+  fi
 }
 
 prepare_data_integration_service() {
   # Validate the Data Integration Service assembly is present
-  if compgen -G "$DIS_HOME/target/data-integration-service-*.zip" > /dev/null; then
-    log "Data Integration Service assembly found."
+  if compgen -G "$DATA_INTEGRATION_SERVICE_PACKAGE" > /dev/null; then
+    log "Data Integration Service assembly found with version $(basename $DATA_INTEGRATION_SERVICE_PACKAGE | sed 's/data-integration-service-\(.*\)\.zip/\1/')."
   else
     log "WARN: Impossible to find the assembled Data Integration Service. Please run the Data Integration Service assembly to be able to install the Data Integration Service in ${PC_NAME}. Ignoring."
     exit 0
@@ -119,8 +174,9 @@ prepare_data_integration_service() {
   mkdir "$DIR_DIS"
 
   log "Starting extraction of Data Integration Service. This may take a while."
-  unzip -o "$DIS_HOME/target/data-integration-service-*.zip" -d "$DIR_DIS" > /dev/null
-  log "Extraction finished."
+  unzip -o "$DATA_INTEGRATION_SERVICE_PACKAGE" -d "$DIR_DIS" > /dev/null
+
+  log "Configuring Data Integration Service..."
 
   PC_SETUP_DIS_INPUT="$PC_SETUP/$SEED/$DIS_INPUT"
   mkdir -p "$PC_SETUP_DIS_INPUT"
@@ -130,12 +186,16 @@ prepare_data_integration_service() {
 
   PC_SETUP_DIRECT_TRUST_CANTON="$PC_SETUP/$DIRECT_TRUST_CANTON"
   mkdir -p "$PC_SETUP_DIRECT_TRUST_CANTON"
-  cp -R "$EVOTING_INFRASTRUCTURE_HOME/testdata/canton/direct-trust/." "$PC_SETUP_DIRECT_TRUST_CANTON"
+
+  cp "$DIS_DIRECT_TRUST_KEYSTORE" "$PC_SETUP_DIRECT_TRUST_CANTON"
+  cp "$DIS_DIRECT_TRUST_PASSWORD" "$PC_SETUP_DIRECT_TRUST_CANTON"
 
   PC_SETUP_DATA_INTEGRATION_SERVICE="$PC_SETUP/$DATA_INTEGRATION_SERVICE"
   cp -R "$DIR_DIS" "$PC_SETUP"
 
-  cp -R "$EVOTING_INFRASTRUCTURE_HOME/testdata/tools/DIS/Post_E2E_DEV/input/." "$PC_SETUP_DIS_INPUT"
+  if [ -n "$ECH_INPUT" ]; then
+    cp -R "$ECH_INPUT/." "$PC_SETUP_DIS_INPUT"
+  fi
 
   PC_SETUP_DIRECT_TRUST_CANTON_PATH="$PC_SETUP_DIRECT_TRUST_CANTON/signing_keystore_canton.p12"
   PC_SETUP_DIRECT_TRUST_CANTON_PWD_PATH="$PC_SETUP_DIRECT_TRUST_CANTON/signing_pw_canton.txt"
@@ -148,19 +208,140 @@ prepare_data_integration_service() {
     echo "bypass.checkConsistency.dates=true"
   } >> "$PC_SETUP_DATA_INTEGRATION_SERVICE"/application.properties
 
+  RUN_DATA_INTEGRATION_SERVICE_BAT="run-data-integration-service.bat"
+
   {
-    echo "java -jar $(ls $PC_SETUP_DATA_INTEGRATION_SERVICE/data-integration-service-*.jar)"
-  } >> "$PC_SETUP_DATA_INTEGRATION_SERVICE"/run-data-integration-service.bat
+    echo "$PC_SETUP_DATA_INTEGRATION_SERVICE/embedded-jre/bin/java.exe -jar $(ls $PC_SETUP_DATA_INTEGRATION_SERVICE/data-integration-service-*.jar) --spring.config.location=$PC_SETUP_DATA_INTEGRATION_SERVICE/application.properties"
+  } >> "$PC_SETUP_DATA_INTEGRATION_SERVICE/$RUN_DATA_INTEGRATION_SERVICE_BAT"
 
   log "Removing originally extracted Data Integration Service assembly..."
   rm -rf "$DIR_DIS"
 
-  log "You can now run $PC_SETUP_DATA_INTEGRATION_SERVICE/${DATA_INTEGRATION_SERVICE}.jar application."
+  if [ "$CREATE_SHORTCUTS" = true ] ; then
+    log "Creating Data Integration Service shortcut..."
+    SYMBOLIC_LINK="$DIR/$PC_NAME - Data Integration Service"
+
+    # Create the symbolic link using PowerShell
+    powershell -Command "New-Item -ItemType SymbolicLink -Path \"$SYMBOLIC_LINK\" -Target \"$PC_SETUP_DATA_INTEGRATION_SERVICE/$RUN_DATA_INTEGRATION_SERVICE_BAT\""
+
+    log "You can now run $SYMBOLIC_LINK."
+  else
+    log "You can now run $PC_SETUP_DATA_INTEGRATION_SERVICE/$RUN_DATA_INTEGRATION_SERVICE_BAT file."
+  fi
 }
 
 ############
 ### Main ###
 ############
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --debug-config)
+      DEBUG_CONFIG="$2"
+      shift
+      shift
+      ;;
+    --path)
+      DIR=$(cygpath.exe --mixed -a "$2")
+      shift
+      shift
+      ;;
+    --secure-data-manager)
+      SECURE_DATA_MANAGER_PACKAGE="$2"
+      shift
+      shift
+      ;;
+    --data-integration-service)
+      DATA_INTEGRATION_SERVICE_PACKAGE="$2"
+      shift
+      shift
+      ;;
+    --seed)
+      SEED="$2"
+      shift
+      shift
+      ;;
+    --settings)
+      SETTINGS_JSON="$2"
+      shift
+      shift
+      ;;
+    --secure-data-manager-direct-trust-keystore)
+      SDM_DIRECT_TRUST_KEYSTORE="$2"
+      shift
+      shift
+      ;;
+    --secure-data-manager-direct-trust-password)
+      SDM_DIRECT_TRUST_PASSWORD="$2"
+      shift
+      shift
+      ;;
+    --data-integration-service-direct-trust-keystore)
+      DIS_DIRECT_TRUST_KEYSTORE="$2"
+      shift
+      shift
+      ;;
+    --data-integration-service-direct-trust-password)
+      DIS_DIRECT_TRUST_PASSWORD="$2"
+      shift
+      shift
+      ;;
+    --stop-docker)
+      STOP_DOCKER=true
+      shift
+      ;;
+    --copy-input-ech)
+      ECH_INPUT="$2"
+      shift
+      shift
+      ;;
+    --create-shortcuts)
+      CREATE_SHORTCUTS=true
+      shift
+      ;;
+    --skip-unzip-sdm)
+      SKIP_UNZIP_SDM=true
+      shift
+      ;;
+    --skip-delete-unzip-sdm)
+      SKIP_DELETE_UNZIP_SDM=true
+      shift
+      ;;
+    -h|--help)
+      echo "Usage: prepare-pc-setup.sh [OPTIONS]"
+      echo "Prepare the setup PC. The script will initiate the needed folders for executing:"
+      echo -e '\t - the Secure Data Manager'
+      echo -e '\t - the Data Integration Service'
+      echo
+      echo "Options:"
+      echo -e '--debug-config [FILE] \t\t\t\t\t Provide the path to the debug configuration file to be used in the Secure Data Manager.'
+      echo -e '--path [DIRECTORY] \t\t\t\t\t Provide the path to the target directory where the PC will be created.'
+      echo -e '--secure-data-manager [FILE] \t\t\t\t Provide the path to the Secure Data Manager package file to be installed.'
+      echo -e '--data-integration-service [FILE] \t\t\t Provide the path to the Data Integration Service package file to be installed.'
+      echo -e '--seed [STRING] \t\t\t\t\t Provide the seed string.'
+      echo -e '--settings [FILE] \t\t\t\t\t Provide the path to the settings file to be used in the Secure Data Manager.'
+      echo -e '--secure-data-manager-direct-trust-keystore [FILE] \t Provide the path to the direct trust keystore file to be used in the Secure Data Manager.'
+      echo -e '--secure-data-manager-direct-trust-password [FILE] \t Provide the path to the direct trust password file to be used in the Secure Data Manager.'
+      echo -e '--data-integration-service-direct-trust-keystore [FILE]\t Provide the path to the direct trust keystore file to be used in the Data Integration Service.'
+      echo -e '--data-integration-service-direct-trust-password [FILE]\t Provide the path to the direct trust password file to be used in the Data Integration Service.'
+      echo -e '--copy-input-ech [DIRECTORY] \t\t\t\t Optional: provide the path to the ECH input directory to be copied to the Data Integration Service input directory.'
+      echo -e '--stop-docker \t\t\t\t\t\t Optional: stop the Docker Secure Data Manager setup container.'
+      echo -e '--create-shortcuts \t\t Optional: create shortcuts for the applications in provided path directory.'
+      echo -e '--skip-unzip-sdm \t\t Optional: skip the unzip of the Secure Data Manager package.'
+      echo -e '--skip-delete-unzip-sdm \t Optional: skip the deletion of the unzipped Secure Data Manager package.'
+      echo
+      exit 0
+      ;;
+    *)
+      log "Unknown option $1"
+      exit 1
+      ;;
+  esac
+done
+
+check_mandatory_options
+
+PC_SETUP="$DIR/$PC_NAME"
 
 # Prepare target directory (exist or create, is empty)
 if [ -d "$DIR" ]

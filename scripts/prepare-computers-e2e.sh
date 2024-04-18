@@ -2,34 +2,107 @@
 #
 # (c) Copyright 2024 Swiss Post Ltd.
 #
-
-# Script to setup the different computers needed for an end to end test.
-#
-# Usage:
-# - ./prepare-computers-e2e.sh <path_to_target_directory>
-#
-# Pre-requisites:
-# - The EVOTING_HOME environment variable must be set.
-# - The DATA_INTEGRATION_SERVICE_HOME environment variable must be set.
-# - The VERIFIER_HOME environment variable must be set.
-# - The EVOTING_INFRASTRUCTURE_HOME environment variable must be set.
 #
 
 set -o errexit
 
-DIR=$(cygpath.exe --mixed -a "$1")
+DIR=''
 
 # Function to echo with current timestamp.
 log() {
     echo "[$(date +"%T")] $1"
 }
 
+check_mandatory_options() {
+
+  if [ -z "$DIR" ]; then
+      log "--path [DIRECTORY] option is expected. See --help for more information."
+      exit 1
+  fi
+
+  if [ -z "$EVOTING_HOME" ]; then
+      log "EVOTING_HOME environment variable is required. See --help for more information."
+      exit 1
+  fi
+
+  if [ -z "$DATA_INTEGRATION_SERVICE_HOME" ]; then
+      log "DATA_INTEGRATION_SERVICE_HOME environment variable is required. See --help for more information."
+      exit 1
+  fi
+
+  if [ -z "$VERIFIER_HOME" ]; then
+      log "VERIFIER_HOME environment variable is required. See --help for more information."
+      exit 1
+  fi
+
+  if [ -z "$EVOTING_INFRASTRUCTURE_HOME" ]; then
+      log "EVOTING_INFRASTRUCTURE_HOME environment variable is required. See --help for more information."
+      exit 1
+  fi
+}
+
+# Function to open explorer in the target directory.
+open_explorer() {
+  (CURRENT_DIR=$(pwd)
+  cd "${DIR}"
+  explorer .
+  cd "${CURRENT_DIR}") &
+}
+
+# Function to prompt the user for deletion
+prompt_for_deletion() {
+    read -p "[$(date +"%T")] $DIR already exists and is not empty. Do you want to delete it? [y/n]: " response
+    case "$response" in
+        [yY]|[yY][eE][sS])
+            log "Deleting $DIR..."
+            rm -rf "$DIR"
+            ;;
+        *)
+            log "Exiting without deleting $DIR. Consider removing it before retrying"
+            exit 1
+            ;;
+    esac
+}
+
+############
+### Main ###
+############
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --path)
+      DIR=$(cygpath.exe --mixed -a "$2")
+      shift
+      shift
+      ;;
+    -h|--help)
+      echo "Usage: prepare-computers-e2e.sh [OPTIONS]"
+      echo "Setup the different computers needed for an end to end test."
+      echo "Pre-requisites:"
+      echo -e "- The EVOTING_HOME environment variable must be set."
+      echo -e "- The DATA_INTEGRATION_SERVICE_HOME environment variable must be set."
+      echo -e "- The VERIFIER_HOME environment variable must be set."
+      echo -e "- The EVOTING_INFRASTRUCTURE_HOME environment variable must be set."
+      echo
+      echo "Options:"
+      echo -e '--path [DIRECTORY] \t Provide the path to the target directory where the PCs will be created.'
+      echo
+      exit 0
+      ;;
+    *)
+      log "Unknown option $1"
+      exit 1
+      ;;
+  esac
+done
+
+check_mandatory_options
+
 # Prepare target directory (exist or create, is empty)
 if [ -d "$DIR" ]
 then
 	if [ "$(ls -A "$DIR")" ]; then
-     log "$DIR already exists and is not empty. Consider removing it or emptying it before retrying. Exiting."
-     exit 1
+     prompt_for_deletion
 	else
     log "$DIR exists and is empty."
 	fi
@@ -40,9 +113,53 @@ fi
 
 log "Preparing computers to perform an end-to-end. Please wait..."
 
-${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-online.sh "${DIR}"
-${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-setup.sh "${DIR}"
-${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-tally.sh "${DIR}"
-${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-verifier.sh "${DIR}"
+${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-online.sh \
+--path "${DIR}" \
+--debug-config "${EVOTING_INFRASTRUCTURE_HOME}/testdata/secure-data-manager-online/electron/debug-config.json" \
+--secure-data-manager "$(cygpath.exe --mixed -a $EVOTING_HOME)/secure-data-manager/secure-data-manager-packaging/target/secure-data-manager-package-*.zip" \
+--seed "_EE_$(grep -A1 '"key": "sdm\.election\.event\.seed"' "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-online/electron/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
+--settings "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-online/electron/settings.json" \
+--stop-docker \
+--create-shortcuts \
+--skip-delete-unzip-sdm
+
+${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-setup.sh \
+--path "${DIR}" \
+--debug-config "${EVOTING_INFRASTRUCTURE_HOME}/testdata/secure-data-manager-setup/electron/debug-config.json" \
+--secure-data-manager "$(cygpath.exe --mixed -a $EVOTING_HOME)/secure-data-manager/secure-data-manager-packaging/target/secure-data-manager-package-*.zip" \
+--data-integration-service "$(cygpath.exe --mixed -a $DATA_INTEGRATION_SERVICE_HOME)/target/data-integration-service-*.zip" \
+--seed "_EE_$(grep -A1 '"key": "sdm\.election\.event\.seed"' "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-setup/electron/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
+--settings "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-setup/electron/settings.json" \
+--secure-data-manager-direct-trust-keystore "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-setup/direct-trust/signing_keystore_sdm_config.p12" \
+--secure-data-manager-direct-trust-password "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-setup/direct-trust/signing_pw_sdm_config.txt" \
+--data-integration-service-direct-trust-keystore "$EVOTING_INFRASTRUCTURE_HOME/testdata/canton/direct-trust/signing_keystore_canton.p12" \
+--data-integration-service-direct-trust-password "$EVOTING_INFRASTRUCTURE_HOME/testdata/canton/direct-trust/signing_pw_canton.txt" \
+--copy-input-ech "$EVOTING_INFRASTRUCTURE_HOME/testdata/tools/DIS/Post_E2E_DEV/input" \
+--stop-docker \
+--create-shortcuts \
+--skip-unzip-sdm \
+--skip-delete-unzip-sdm
+
+${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-tally.sh \
+--path "${DIR}" \
+--debug-config "${EVOTING_INFRASTRUCTURE_HOME}/testdata/secure-data-manager-tally/electron/debug-config.json" \
+--secure-data-manager "$(cygpath.exe --mixed -a $EVOTING_HOME)/secure-data-manager/secure-data-manager-packaging/target/secure-data-manager-package-*.zip" \
+--seed "_EE_$(grep -A1 '"key": "sdm\.election\.event\.seed"' "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-tally/electron/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
+--settings "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-tally/electron/settings.json" \
+--direct-trust-keystore "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-tally/direct-trust/signing_keystore_sdm_tally.p12" \
+--direct-trust-password "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-tally/direct-trust/signing_pw_sdm_tally.txt" \
+--stop-docker \
+--create-shortcuts \
+--skip-unzip-sdm
+
+${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-verifier.sh \
+--path "${DIR}" \
+--verifier "$(cygpath.exe --mixed -a "$VERIFIER_HOME")/verifier-assembly/target/verifier-assembly-*.zip" \
+--decryption-password "$(grep -A1 '"key": "verifier\.export\.zip.password"' "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-tally/electron/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
+--direct-trust-keystore "$EVOTING_INFRASTRUCTURE_HOME/testdata/verifier/direct-trust/signing_keystore_verifier.p12" \
+--direct-trust-password "$EVOTING_INFRASTRUCTURE_HOME/testdata/verifier/direct-trust/signing_pw_verifier.txt" \
+--create-shortcuts
 
 log "Computers are now ready to perform an end-to-end test. Please find it under $DIR."
+
+open_explorer

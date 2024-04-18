@@ -18,6 +18,8 @@ log() {
 reset_test_data() {
   rm -rf "${EVOTING_INFRASTRUCTURE_HOME}"/docker-compose/testdata
   cp -r "${EVOTING_INFRASTRUCTURE_HOME}"/testdata "${EVOTING_INFRASTRUCTURE_HOME}"/docker-compose/testdata
+  mkdir -p "$EVOTING_INFRASTRUCTURE_HOME"/docker-compose/testdata/message-broker
+  find "$EVOTING_HOME/message-broker/" -type d -name "node*" -exec cp -r {}  "$EVOTING_INFRASTRUCTURE_HOME"/docker-compose/testdata/message-broker \;
 }
 
 rebuild_service_images() {
@@ -41,10 +43,11 @@ rebuild_service_images
 log "Stopping all services if running. Please wait..."
 docker compose ${composeFileOptions} stop
 log "Creating and starting all services. Please wait..."
-docker compose ${composeFileOptions} up -d --force-recreate 2>/dev/null
+docker compose ${composeFileOptions} up -d --force-recreate
 
-COMPUTERS_ROOT="${EVOTING_INFRASTRUCTURE_HOME}"/../COMPUTERS
-${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-computers-e2e.sh "${COMPUTERS_ROOT}"
+COMPUTERS='computers'
+log "Preparing $COMPUTERS folder. Please wait..."
+${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-computers-e2e.sh --path "${COMPUTERS}"
 
 log "End-to-end environment of e-voting ready!"
 

@@ -3,453 +3,278 @@
 **The Secure Data Manager must be installed on a Windows machine. An installation on Linux or macOS is currently not supported.**\
 **In order to facilitate the testing in a local development environment this guide simplifies certain configurations.**\
 **All keys, certificates and passwords provided are pre-generated for the purpose of these tests only.**\
+**In real Election Events the transfers between the air-gapped machines are performed with USB Sticks.**\
 **Make sure the system is ready using the ```docker ps``` command to check that all docker containers are healthy.**
 
 **Placeholders:**
 
-- INSTANCE: SetupSDM | OnlineSDM | TallySDM
-- N: Number 1..2
+- SEED: Seed folder name (e.g. `_EE_20231124_TT05`)
 
-## Instances of the SDM
+## Pre-requisites
 
-Running an Election Event requires three separate instances of the Secure Data Manager (SDM), normally deployed on different machines.\
-To facilitate testing, this guide describes how to run a test when all three instances of the SDM are deployed on a single machine:
+Read the main [README](../README.md) file to understand the prerequisites and the folder structure.
 
-- ```C:/tmp/secure-data-manager-<version>/SetupSDM```
-- ```C:/tmp/secure-data-manager-<version>/OnlineSDM```
-- ```C:/tmp/secure-data-manager-<version>/TallySDM```
+## Computers
 
-### One instance of the SDM is deployed on a machine connected to the internet:
+Running an Election Event requires at least four separate computers. To facilitate testing, this guide describes how to run a test when all four
+computers are simulated on a single machine:
 
-- Online SDM: Instance of the SDM which connects to the voter-portal.
+- ```C:/tmp/computers/PC-ONLINE```
+- ```C:/tmp/computers/PC-SETUP```
+- ```C:/tmp/computers/PC-TALLY```
+- ```C:/tmp/computers/PC-VERIFIER```
 
-![Online SDM](../.gitlab/media/online-sdm.png)
+### Data Integration Service
 
-### Two instances of the SDM are deployed on airgapped machines:
+The Data Integration Service consumes the eCH files and generates the configuration files for the Election Event. It is installed inside
+the `PC-SETUP`.
 
-- **Setup SDM**: Instance of the SDM which generates the Election Event configuration.
+### Verifier
 
-![Setup SDM](../.gitlab/media/setup-sdm.png)
+The Verifier verifies the Election Event data. It is installed inside the `PC-VERIFIER`.
 
-- **Tally SDM**: Instance of the SDM which performs the offline mixing and decryption after an Election Event.
+### Secure Data Manager (SDM)
 
-![Tally SDM](../.gitlab/media/tally-sdm.png)
+#### One instance of the SDM is deployed on a computer connected to the internet:
+
+- **Online SDM**: Connects to the voter-portal. It is installed on the `PC-ONLINE`.
+
+#### Two instances of the SDM are deployed on airgapped computers:
+
+- **Setup SDM**: Generates the Election Event configuration. It is installed on the `PC-SETUP`.
+- **Tally SDM**: Performs the offline mixing and decryption after an Election Event. It is installed on the `PC-TALLY`.
+
+### Shortcuts
+
+Upon the following sentences execute the given action:
+
+- Launch the Setup SDM:
+    - Click on the shortcut file `PC-SETUP - Secure Data Manager` located at: `C:/tmp/computers/`.
+    - Select the only existing election event (e.g. `NE_20231124_TT05 [SETUP]`) and click on `Select`.
+    - Click on `Start SDM` (checking the configuration is not needed as it has been set for you).
+    - Wait until the UI is completely loaded. The Setup SDM has a *red* header.
+- Launch the Online SDM:
+    - Click on the shortcut file `PC-ONLINE - Secure Data Manager` located at: `C:/tmp/computers/`.
+    - Select the only existing election event (e.g. `NE_20231124_TT05 [ONLINE]`) and click on `Select`.
+    - Click on `Start SDM` (checking the configuration is not needed as it has been set for you).
+    - Wait until the UI is completely loaded. The Online SDM has a *blue* header.
+    - Check that there is a stable connection to the Voting Server (green mark on top right of the UI).
+- Launch the Tally SDM:
+    - Click on the shortcut file `PC-TALLY - Secure Data Manager` located at: `C:/tmp/computers/`.
+    - Select the only existing election event (e.g. `NE_20231124_TT05 [TALLY]`) and click on `Select`.
+    - Click on `Start SDM` (checking the configuration is not needed as it has been set for you).
+    - Wait until the UI is completely loaded. The Tally SDM has a *green* header.
+- Launch the Verifier:
+    - Click on the shortcut file `PC-VERIFIER - Verifier` located at: `C:/tmp/computers/`.
+    - Wait until the UI is completely loaded.
 
 ---
 
 ## Day 1 - Setting up the election event
 
-### Setup SDM - Upload Preconfiguration File
-
-![Setup SDM](../.gitlab/media/setup-sdm.png)
+### Data Integration Service - Process input eCH files.
 
 **Workflow**
 
-1. Launch the Setup SDM by running the file `start-sdm-setup.bat` located at: `C:/tmp/secure-data-manager-<version>/SetupSDM/`, and then navigating to the following URL in a browser: `http://localhost:4200/` .
-2. Check the SDM is in the step **Upload**.
-3. Find the file `configuration-anonymized.xml` in the directory `C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/input`.
-4. Drag the file to the box **Click or drag file to this area to import**. Or click on the box and select the file `configuration-anonymized.xml`.
-5. Verify the correct file has been imported by reading the preview.
-6. Click **Upload** to upload the preconfiguration file.
-7. Wait for the process to finish successfully.
-8. Click **Next**.
+1. Run the Data Integration Service by executing the shortcut file `PC-SETUP - Data Integration Service` located at: `C:/tmp/computers/`.
+2. Once executed, two files will be created in `C:/tmp/computers/PC-SETUP/<SEED>/DIS-output`:
+    - `configuration.xml`: This file is *not* used in the next steps.
+    - `configuration-anonymized.xml`: This file is used in the next steps.
 
----
-
-### Setup SDM - Preconfiguration of Election Event
+### Setup SDM - Preconfiguration of the event
 
 **Workflow**
 
-1. Check the SDM is in the step **Preconfigure**.
-2. Insert a value for the encryption parameter seed:
-   + The seed must respect the policy shown below the box.
-   + We suggest the seed value `NE_20231124_TT04`.
-3. Verify the expected event is being preconfigured by reading the event summary.
-4. Click **Preconfigure** to preconfigure the event.
-5. Wait for process to finish successfully.
-6. Click **Next**.
+1. Launch the Setup SDM.
+2. Click on **Upload file**
+3. Select the `configuration-anonymized.xml` file in the directory `C:/tmp/computers/PC-SETUP/<SEED>/DIS-output`.
+4. The UI displays the details of the E2E election event. Check the box **I confirm that all the information is correct.** at the bottom of the page
+   and scroll up.
+5. Click on **Preconfigure**, wait for the process to finish successfully and click on **Next**.
+6. Click on **Precompute**, wait for the process to finish successfully and click on **Next**.
+7. Click on **Export** and wait for the process to finish successfully.
+8. Close the Setup SDM.
 
----
-
-### Setup SDM - Precomputation of Voting Cards
-
-**Workflow**
-
-1. Check the SDM is in the step **Precompute**.
-2. Click **Precompute** to precompute the voting cards.
-3. Wait for process to finish successfully.
-4. Click **Next**.
-
----
-
-### Setup SDM - Export Election Event [1]
-
-**Workflow**
-
-1. Check the SDM is in the step **Export [1]**.
-2. Verify the export info:
-   + the target folder, e.g. `C:/tmp/sdm-output`
-   + the export filename, e.g. `export-[1]-Post_E2E_DEV-<yyyyMMdd_HHmm>.sdm`
-3. Click **Export** to export the election event.
-4. Wait for process to finish successfully.
-5. Click **Next**.
-6. Close the Setup SDM backend window.
-
----
-
-### Online SDM - Import Election Event [1]
-
-In real Election Events the export and transfer between the air-gapped machines are performed with USB Sticks.
-
-![Online SDM](../.gitlab/media/online-sdm.png)
+### Online SDM - Encryption Keys request and Voting Cards computation
 
 **Workflow:**
 
-1. Launch the Online SDM by running the file `start-sdm-online.bat` located at: `C:/tmp/secure-data-manager-<version>/OnlineSDM/`, and then navigating to the following URL in a browser: `http://localhost:4202/` .
-2. Check the SDM is in the step **Import [1]**.
-3. Find the previously exported file (e.g. `C:/tmp/export-[1]-Post_E2E_DEV-20240220_1605.sdm`).
-4. Drag the file to the box **Click or drag file to this area to import**. Or click on the box and select the previously exported file.
-5. Click **Import** to import the election event.
-6. Wait for process to finish successfully.
-7. Click **Next**.
+1. Launch the Online SDM.
+2. Click on **Import** and select the previously exported file (`export-[1]-Post_E2E_DEV-*.sdm`) in `C:/tmp/computers/PC-SETUP/<SEED>/SDM-Output`.
+3. Wait for the process to finish successfully and click on **Next**.
+4. Click on **Request**, wait for the process to finish successfully and then click on **Next**.
+5. Click on **Compute**, wait for the process to finish successfully and then click on **Next**.
+6. Click on **Download**, wait for the process to finish successfully and then click on **Next**.
+7. Click on **Export** and wait for the process to finish successfully.
+8. Close the Online SDM.
 
----
-
-### Online SDM - Request Encryption Keys of the Control Components
-
-This function provides the public keys of the control components.
-These keys are crucial for verifiability and privacy protection in the cryptographic protocol.
+### Setup SDM - Generation of Voting Cards and print file
 
 **Workflow:**
 
-1. Check the SDM is in the step **Request CC keys**.
-2. Click **Request** to request the encryption keys of the Control Components.
-3. Wait for process to finish successfully.
-4. Click **Next**.
+1. Launch the Setup SDM.
+2. Click on **Import** and select the previously exported file (`export-[2]-Post_E2E_DEV-*.sdm`) in `C:/tmp/computers/PC-ONLINE/<SEED>/SDM-Output`.
+3. Wait for the process to finish successfully and click on **Next**.
+4. Click on **Generate**, wait for the process to finish successfully and then click on **Next**.
+5. Click on **Generate**, wait for the process to finish successfully and then click on **Next**.
+6. Click on **Export** and wait for the process to finish successfully.
+7. Close the Setup SDM.
 
----
+### Online SDM - Upload at the end of Day 1
 
-### Online SDM - Computation Voting Cards
-
-**Workflow:**
-
-1. Check the SDM is in the step **Compute**.
-2. Click **Compute** to compute the voting cards.
-3. Wait for process to finish successfully. This step takes time.
-4. Click **Next**.
-
----
-
-### Online SDM - Download Voting Cards
-
-**Workflow:**
-
-1. Check the SDM is in the step **Download**.
-2. Click **Download** to download the voting cards.
-3. Wait for process to finish successfully.
-4. Click **Next**.
-
----
-
-### Online SDM - Export Election Event [2]
-
-**Workflow:**
-
-1. Check the SDM is in the step **Export [2]**.
-2. Verify the export info:
-   + the target folder, e.g. `C:/tmp/sdm-output`
-   + the export filename, e.g. `export-[2]-Post_E2E_DEV-<yyyyMMdd_HHmm>.sdm`
-3. Click **Export** to export the election event.
-4. Wait for process to finish successfully.
-5. Click **Next**.
-6. Close the Online SDM backend window.
-
----
-
-### Setup SDM - Import Election Event [2]
-
-![Setup SDM](../.gitlab/media/setup-sdm.png)
-
-**Workflow:**
-
-1. Launch the Setup SDM by running the file `start-sdm-setup.bat` located at: `C:/tmp/secure-data-manager-<version>/SetupSDM/`, and then navigating to the following URL in a browser: `http://localhost:4200/` .
-2. Check the SDM is in the step **Import [2]**.
-3. Find the previously exported file (e.g. `C:/tmp/export-[2]-Post_E2E_DEV-20240220_1630.sdm`).
-4. Drag the file to the box **Click or drag file to this area to import**. Or click on the box and select the previously exported file.
-5. Click **Import** to import the election event.
-6. Wait for process to finish successfully.
-7. Click **Next**.
-
----
-
-### Setup SDM - Generation of Voting Cards
-
-**Workflow:**
-
-1. Check the SDM is in the step **Generate**.
-2. Click **Generate** to generate the voting cards.
-3. Wait for process to finish successfully.
-4. Click **Next**.
-
----
-
-### Setup SDM - Generation of the Print File
-
-**Workflow:**
-
-1. Check the SDM is in the step **Print File**.
-2. Click **Generate** to generate the print file.
-3. Wait for process to finish successfully.
-4. Verify the print file is present:
-   + the target folder, e.g. `C:/tmp/sdm-output`
-   + the filename, e.g. `evoting-print_Post_E2E_DEV.xml`
-5. Click **Next**.
-
----
-
-### Setup SDM - Export Election Event [3]
-
-**Workflow:**
-
-1. Check the SDM is in the step **Export [3]**.
-2. Verify the export info:
-   + the target folder, e.g. `C:/tmp/sdm-output`
-   + the export filename, e.g. `export-[3]-Post_E2E_DEV-<yyyyMMdd_HHmm>.sdm`
-3. Click **Export** to export the election event.
-4. Wait for process to finish successfully.
-5. Click **Next**.
-6. Close the Setup SDM backend window.
-
----
-
-### Online SDM - Import Election Event [3]
-
-![Online SDM](../.gitlab/media/online-sdm.png)
-
-1. Launch the Online SDM by running the file `start-sdm-online.bat` located at: `C:/tmp/secure-data-manager-<version>/OnlineSDM/`, and then navigating to the following URL in a browser: `http://localhost:4202/` .
-2. Check the SDM is in the step **Import [3]**.
-3. Find the previously exported file (e.g. `C:/tmp/export-[3]-Post_E2E_DEV-20240220_1638.sdm`).
-4. Drag the file to the box **Click or drag file to this area to import**. Or click on the box and select the previously exported file.
-5. Click **Import** to import the election event.
-6. Wait for process to finish successfully.
-7. Click **Next**.
-
----
-
-### Online SDM - Upload Configuration 1
-
-**Workflow:**
-
-1. Check the SDM is in the step **Upload Configuration 1**.
-2. Click **Upload** to upload the Day 1 configuration.
-3. Wait for process to finish successfully.
-4. Click **Next**.
-5. Close the Online SDM backend window.
+1. Launch the Online SDM.
+2. Click on **Import** and select the previously exported file (`export-[3]-Post_E2E_DEV-*.sdm`) in `C:/tmp/computers/PC-SETUP/<SEED>/SDM-Output`.
+3. Wait for the process to finish successfully and click on **Next**.
+4. Click on **Upload** and wait for the process to finish successfully.
+5. Close the Online SDM.
 
 ---
 
 ## Day 2 - Release of the election event
 
-### Setup SDM - Constitution of the Electoral Board
+### Setup SDM - Constitution of the Electoral Board and Verifier data collection
 
 **Workflow:**
 
-1. Check the SDM is in the step **Electoral Board**.
-2. Choose a password for the Electoral Board member 1:
-   + The Electoral Board passwords must respect the policy shown below the boxes.
-   + We suggest the password `Password_EB1_Password_EB1`.
-3. Enter the chosen password in the **Choose password** and **Confirm password** boxes.
-4. Click **Set password**.
-5. Repeat the same steps 2, 3 and 4 for the Electoral Board member 2. We suggest the password `Password_EB2_Password_EB2`.
-6. Verify all passwords are set.
-7. Click **Constitute** to constitute the Electoral Board.
-8. Wait for process to finish successfully.
-9. Click **Next**.
+1. Launch the Setup SDM.
+2. Choose and confirm the password for the first Electoral Board member:
+    + We suggest the password `Password_EB1_Password_EB1`, for the purpose of this test.
+    + Click on **Set Password**.
+3. Choose and confirm the password for the second Electoral Board member:
+    + We suggest the password `Password_EB2_Password_EB2`, for the purpose of this test.
+    + Click on **Set Password**.
+4. Click on **Constitute**, wait for the process to finish successfully and then click on **Next**.
+5. Click on **Collect**, wait for the process to finish successfully and then click on **Next**.
+6. Click on **Export** and wait for the process to finish successfully.
+7. Close the Setup SDM.
 
----
-
-### Setup SDM - Collecting Setup Data for the Verifier
+### Verifier - Verification of the election event data
 
 **Workflow:**
 
-1. Check the SDM is in the step **Verifier (Setup)**.
-2. Verify the dataset info:
-   + the target folder, e.g. `C:/tmp/sdm-output`
-   + the filenames, e.g. `dataset-CONTEXT-<EEID>.zip` and `dataset-SETUP-<EEID>.zip`
-3. Click **Collect** to collect the context and setup data for the Verifier.
-4. Wait for process to finish successfully.
-5. Click **Next**.
+1. Launch the Verifier.
+2. Select the `Setup Mode`
+3. Click on **Upload Context Dataset** and select the file `dataset-context-*.zip` in `C:/tmp/computers/PC-SETUP/<SEED>/Verifier-Output`.
+4. Wait for the process to finish successfully.
+5. Click on **Upload Setup Dataset** and select the file `dataset-setup-*.zip` in `C:/tmp/computers/PC-SETUP/<SEED>/Verifier-Output`.
+6. Wait for the process to finish successfully.
+7. Click on **Verify** and wait for all verifications to be in `Success` tab.
+8. Close the Verifier.
 
----
-
-### Setup SDM - Export Election Event [4]
-
-**Workflow:**
-
-1. Check the SDM is in the step **Export [4]**.
-2. Verify the export info:
-   + the target folder, e.g. `C:/tmp/sdm-output`
-   + the export filename, e.g. `export-[4]-Post_E2E_DEV-<yyyyMMdd_HHmm>.sdm`
-3. Click **Export** to export the election event.
-4. Wait for process to finish successfully.
-5. Close the Setup SDM backend window.
-
----
-
-### Online SDM - Import Election Event [4]
-
-![Online SDM](../.gitlab/media/online-sdm.png)
+### Online SDM - Upload at the end of Day 2
 
 **Workflow:**
 
-1. Launch the Online SDM by running the file `start-sdm-online.bat` located at: `C:/tmp/secure-data-manager-<version>/OnlineSDM/`, and then navigating to the following URL in a browser: `http://localhost:4202/` .
-2. Check the SDM is in the step **Import [4]**.
-3. Find the previously exported file (e.g. `C:/tmp/export-[4]-Post_E2E_DEV-20240220_1707.sdm`).
-4. Drag the file to the box **Click or drag file to this area to import**. Or click on the box and select the previously exported file.
-5. Click **Import** to import the election event.
-6. Wait for process to finish successfully.
-7. Click **Next**.
+1. Launch the Online SDM.
+2. Click on **Import** and select the previously exported file (`export-[4]-Post_E2E_DEV-*.sdm`) in `C:/tmp/computers/PC-SETUP/<SEED>/SDM-Output`.
+3. Wait for the process to finish successfully and click on **Next**.
+4. Click on **Upload**, wait for the process to finish successfully and click on **Next**.
+5. Close the Online SDM.
 
 ---
 
-### Online SDM - Upload Configuration 2
-
-**Workflow:**
-
-1. Check the SDM is in the step **Upload Configuration 2**.
-2. Click **Upload** to upload the Day 2 configuration.
-3. Wait for process to finish successfully.
-4. Click **Next**.
-5. Close the Online SDM backend window.
-
----
-
-## Voter-portal
+## Voting phase - Submit Votes from the browser
 
 Voting is done from a WEB browser.
 
-### Voter-portal - Submit Votes from the browser
+### Voting cards
+
+To submit a vote, you need to enter the following voting card information:
+
++ Date of birth: `01.06.1944` (same for all voters of the provided test data).
++ Start Voting Key: `initialization code` (e.g. fxyugfs7x3gvnyg36poevv4e)
++ Ballot Casting Key: `confirmation code` (e.g. 558570817)
++ Vote Cast Return Code: `finalization code` (e.g. 50383416)
+
+All voting cards are stored in ```C:/tmp/computers/PC-SETUP/<SEED>/Print-Output/evoting-print_Post_E2E_DEV.xml```. Each voting card is stored in a
+tag `<votingCard>...</votingCard>`. For each voting card, the last 3 pieces of information required to submit a vote can be found inside the tag:
+
+```xml
+
+<votingCard>
+	...
+	<startVotingKey>fxyugfs7x3gvnyg36poevv4e</startVotingKey> <!-- contains the initialization code -->
+	<ballotCastingKey>558570817</ballotCastingKey> <!-- contains confirmation code -->
+	<voteCastReturnCode>50383416</voteCastReturnCode> <!-- contains finalization code -->
+	...
+</votingCard>
+```
 
 **Workflow:**
 
 The Election Event ID `<EEID>` is a hex number, e.g. ```89366520BD5AE183DD6B28AA81D25448```.
-The current `<EEID>` corresponds to the folder name in ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/config```.
+The current `<EEID>` corresponds to the folder name in ```C:/tmp/computers/PC-SETUP/_EE_NE_20231124_TT05/SDM-workspace``` that is
+not `configuration`, `database` and `logs`.
 
 1. Open the following URL in your browser: `http://localhost:7000/vote/#/legal-terms/<EEID>`.
-2. Acknowledge the **Legal Terms** and click **Next**.
+2. Acknowledge the two **Legal Terms** and click on **Next**.
 3. In order to authenticate yourself as a voter, enter:
-    + the `{Start Voting Key}`.
-    + the **Date of birth** ```01.06.1944``` (for all voters as a test value).
-    + then click **Start**.
-4. Make your selection and click **Next**.
-5. Review your choice and click **Seal ballot**.
-6. Confirm your choice with your `{Ballot Casting Key}`
-7. Verify the displayed `{Vote Cast Return Code}`.
-8. Click **Quit**.
-
-The information in points 1 to 8 in ```{}``` are described below:
-
-+ Start Voting Key: Initializing (e.g. fxyugfs7x3gvnyg36poevv4e)
-+ Ballot Casting Key: Confirmation (e.g. 558570817)
-+ Vote Cast Return Code: Finalization (e.g. 50383416)
-
-For each voting card, the first 3 values can be found in the output folder ```C:/tmp/evoting-print_Post_E2E_DEV.xml``` 
-right below each ```<votingCard>``` tag: \
-\
-![img.png](../.gitlab/media/evoting-print_Post_E2E_DEV.png)
+    + the `initialization code`.
+    + the date of birth (`01.06.1944`).
+4. Click on **Start**.
+5. Make your selection and click on **Next**.
+6. Review your selection, click on **Seal ballot**, click on **Yes, seal vote** and wait for the process to finish successfully.
+7. Confirm your selection and enter your `confirmation code`.
+8. Click on **Cast vote** and wait for the process to finish successfully.
+9. Verify that the displayed `finalization code` matches yours.
+10. Click on **Quit**.
+11. Repeat the process for another voting card or close the browser when you want to proceed.
 
 ---
 
 ## Day 3 - Closing of the election event
 
-![Online SDM](../.gitlab/media/online-sdm.png)
-
 ### Online SDM - Mixing and Downloading Ballot Box(es)
 
 **Workflow:**
 
-1. Launch the Online SDM by running the file `start-sdm-online.bat` located at: `C:/tmp/secure-data-manager-<version>/OnlineSDM/`, and then navigating to the following URL in a browser: `http://localhost:4202/` .
-2. Check the SDM is in the step **Mix & Download**.
-3. Select all the ballot boxes using the checkbox.
-4. Click **Mix and Download Ballot Boxes** to mix and download the ballot boxes.
-5. Click **Confirm** to start the mixing and downloading process.
-6. Wait for process to finish successfully.
-7. Click **Export** to export the election event.
-8. Verify the export file is present:
-   + the target folder, e.g. `C:/tmp/sdm-output`
-   + the export filename, e.g. `export-[5]-Post_E2E_DEV-<yyyyMMdd_HHmm>.sdm`
-9. Close the Online SDM backend window.
+1. Launch the Online SDM.
+2. Select all the ballot boxes using the table checkbox.
+3. Click **Mix and Download Ballot Boxes** to mix and download the ballot boxes.
+4. Click **Confirm** to start the mixing and downloading process and wait for the process to finish successfully.
+5. Click **Export**, wait for the process to finish successfully and click on **Close**.
+6. Close the Online SDM.
 
 ---
 
-### Tally SDM - Import Election Event [5]
-
-![Tally SDM](../.gitlab/media/tally-sdm.png)
+### Tally SDM - Decryption of the Ballot Boxes and Verifier data collection
 
 **Workflow:**
 
-1. Launch the Tally SDM by running the file `start-sdm-tally.bat` located at: `C:/tmp/secure-data-manager-<version>/TallySDM/`, and then navigating to the following URL in a browser: `http://localhost:4201/` .
-2. Check the SDM is in the step **Import [5]**.
-3. Find the previously exported file (e.g. `C:/tmp/export-[5]-Post_E2E_DEV-20240220_1807.sdm`).
-4. Drag the file to the box **Click or drag file to this area to import**. Or click on the box and select the previously exported file.
-5. Click **Import** to import the election event.
-6. Wait for process to finish successfully.
-7. Click **Next**.
+1. Launch the Tally SDM.
+2. Click on **Import** and select the previously exported file (`export-[5]-Post_E2E_DEV-*.sdm`) in `C:/tmp/computers/PC-ONLINE/<SEED>/SDM-Output`.
+3. Wait for the process to finish successfully and click on **Next**.
+4. Select all the ballot boxes using the table checkbox.
+5. Click on **Decrypt Ballot Boxes** and click on **Confirm**.
+6. Enter the password for the first Electoral Board member and click on **Validate**.
+    + The suggested password was `Password_EB1_Password_EB1`, for the purpose of this test.
+7. Enter the password for the second Electoral Board member and click on **Validate**.
+    + The suggested password was `Password_EB2_Password_EB2`, for the purpose of this test.
+8. Click on **Decrypt**, wait for the process to finish successfully and click on **Next**.
+9. Click **Collect** and wait for the process to finish successfully.
+10. Close the Tally SDM.
+
+### Verifier - Verification of the decrypted election event data
+
+**Workflow:**
+
+1. Launch the Verifier.
+2. Select the `Tally Mode`
+3. Click on **Upload Context Dataset** and select the file `dataset-context-*.zip` in `C:/tmp/computers/PC-SETUP/<SEED>/Verifier-Output`.
+4. Wait for the process to finish successfully.
+5. Click on **Upload Tally Dataset** and select the file `dataset-tally-*.zip` in `C:/tmp/computers/PC-TALLY/<SEED>/Verifier-Output`.
+6. Wait for the process to finish successfully.
+7. Click on **Verify** and wait for all verifications to be in `Success` tab.
+8. Close the Verifier.
 
 ---
 
-### Tally SDM - Decryption Ballot Boxes
+## Data deletion
+
+To re-run an Election Event a cleanup of the previous Election Event is needed.
 
 **Workflow:**
 
-1. Check the SDM is in the step **Decrypt**.
-2. Select all the ballot boxes using the checkbox.
-3. Click **Decrypt Ballot Boxes** to decrypt the ballot boxes.
-4. Click **Confirm** to start the decrypting process.
-5. Enter the password for the Electoral Board member 1 and click **Validate**.
-   + The suggested password was `Password_EB1_Password_EB1`.
-6. Enter the password for the Electoral Board member 2 and click **Validate**.
-   + The suggested password was `Password_EB2_Password_EB2`.
-7. Click **Next**.
-8. Wait for process to finish successfully. This process takes time.
-9. Click **Tally** to collect the tally files.
-10. Verify the tally files are present:
-    + the target folder, e.g. `C:/tmp/sdm-output`
-    + the filenames, e.g. `eCH-0110_Post_E2E_DEV.xml`, `eCH-0222_Post_E2E_DEV.xml` and `evoting-decrypt_Post_E2E_DEV.xml`
-11. Click **Next**.
-
-The results of the Election Event can be found in the tally files. The list of prime numbers corresponding to the chosen voting options can be found in the file `tallyComponentVotesPayload.json` under
-```C:/tmp/secure-data-manager-<version>/TallySDM/sdm/config/<EEID>/ONLINE/electionInformation/ballots/<ballotID>/ballotBoxes/<ballotBoxID>```
-
-
----
-
-### Tally SDM - Collecting Tally Data for the Verifier
-
-**Workflow:**
-
-1. Check the SDM is in the step **Verifier (Tally)**.
-2. Verify the dataset info:
-   + the target folder, e.g. `C:/tmp/sdm-output`
-   + the filenames, e.g. `dataset-TALLY-<EEID>.zip`
-3. Click **Collect** to collect the context and setup data for the Verifier.
-4. Wait for process to finish successfully.
-5. Close the Tally SDM backend window.
-
----
-
-## Day 4 - Data deletion
-
-### Cleanup
-
-In order to re-run the Election Event a cleanup of the previous Election Event is needed.
-
-**Workflow:**
-
-1. For each SDM instance `<INSTANCE>` (SetupSDM, OnlineSDM, TallySDM) delete following files and directories:
-   + ```C:/tmp/secure-data-manager-<version>/<INSTANCE>/sdm/config/*.*```
-   + ```C:/tmp/secure-data-manager-<version>/<INSTANCE>/sdm/logs```
-   + ```C:/tmp/secure-data-manager-<version>/<INSTANCE>/sdm/sdmConfig/elections_config.json```
-   + ```C:/tmp/secure-data-manager-<version>/<INSTANCE>/sdm/sdmDB```
-2. For the SetupSDM rename the following file to `configuration-anonymized.xml`:
-   + ```C:/tmp/secure-data-manager-<version>/SetupSDM/sdm/input/<EEID>-configuration-anonymized.xml```
+1. Execute the command `C:/tmp/evoting-e2e-dev/scripts/prepare-computers-e2e.sh --path C:/tmp/computers`.
+2. When prompted for the deletion of `C:/tmp/computers`, answer `y` to confirm the deletion.
+3. Go to Day 1 and start the process again.
