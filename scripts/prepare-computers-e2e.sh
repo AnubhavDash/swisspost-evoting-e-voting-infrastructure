@@ -16,7 +16,7 @@ log() {
 check_mandatory_options() {
 
   if [ -z "$DIR" ]; then
-      log "--path [DIRECTORY] option is expected. See --help for more information."
+      log "Either the --path [DIRECTORY] option is expected or the EVOTING_COMPUTERS_HOME environment variable is required. See --help for more information."
       exit 1
   fi
 
@@ -67,7 +67,14 @@ prompt_for_deletion() {
 ############
 ### Main ###
 ############
-
+if [ -z "$1" ]; then
+  if[ -z "$EVOTING_COMPUTERS_HOME" ]; then
+    log "EVOTING_COMPUTERS_HOME environment variable is required since --path option has not been provided. See --help for more information."
+    exit 1
+  fi
+  log "No --path provided. Using the EVOTING_COMPUTERS_HOME environment variable as target directory."
+  DIR=$EVOTING_COMPUTERS_HOME
+fi
 while [[ $# -gt 0 ]]; do
   case $1 in
     --path)
@@ -83,6 +90,7 @@ while [[ $# -gt 0 ]]; do
       echo -e "- The DATA_INTEGRATION_SERVICE_HOME environment variable must be set."
       echo -e "- The VERIFIER_HOME environment variable must be set."
       echo -e "- The EVOTING_INFRASTRUCTURE_HOME environment variable must be set."
+      echo -e "- The EVOTING_COMPUTERS_HOME environment variable can optionally be set and is required in case the --path option is not provided."
       echo
       echo "Options:"
       echo -e '--path [DIRECTORY] \t Provide the path to the target directory where the PCs will be created.'
