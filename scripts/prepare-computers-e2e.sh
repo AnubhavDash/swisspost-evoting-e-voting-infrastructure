@@ -68,7 +68,7 @@ prompt_for_deletion() {
 ### Main ###
 ############
 if [ -z "$1" ]; then
-  if[ -z "$EVOTING_COMPUTERS_HOME" ]; then
+  if [ -z "$EVOTING_COMPUTERS_HOME" ]; then
     log "EVOTING_COMPUTERS_HOME environment variable is required since --path option has not been provided. See --help for more information."
     exit 1
   fi
