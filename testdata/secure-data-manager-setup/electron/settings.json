@@ -61,11 +61,11 @@
         "value": "20"
       },
       {
-        "key": "direct.trust.keystore.location.config",
+        "key": "direct.trust.keystore.location",
         "value": "DIRECT_TRUST_SETUP_PATH_TO_REPLACE"
       },
       {
-        "key": "direct.trust.keystore.password.location.config",
+        "key": "direct.trust.keystore.password.location",
         "value": "DIRECT_TRUST_PWD_SETUP_PATH_TO_REPLACE"
       }
     ]
