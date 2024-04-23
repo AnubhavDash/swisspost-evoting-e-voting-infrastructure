@@ -19,45 +19,68 @@ DIRECT_TRUST_KEYSTORE=''
 DIRECT_TRUST_PASSWORD=''
 CREATE_SHORTCUTS=false
 
-# Function to echo with current timestamp.
-log() {
-    echo "[$(date +"%T")] $1"
-}
+source "${EVOTING_INFRASTRUCTURE_HOME}"/scripts/utils.sh
 
 check_mandatory_options() {
   if [ -z "$DIR" ]; then
-      log "--path [DIRECTORY] option is expected. See --help for more information."
+      error "--path [DIRECTORY] option is expected. See --help for more information."
       exit 1
   fi
 
   if [ -z "$VERIFIER_PACKAGE" ]; then
-      log "--verifier [FILE] option is expected. See --help for more information."
+      error "--verifier [FILE] option is expected. See --help for more information."
       exit 1
   fi
 
   if [ -z "$DECRYPTION_PASSWORD" ]; then
-      log "--decryption-password [STRING] option is expected. See --help for more information."
+      error "--decryption-password [STRING] option is expected. See --help for more information."
       exit 1
   fi
 
   if [ -z "$DIRECT_TRUST_KEYSTORE" ]; then
-      log "--direct-trust-keystore [FILE] option is expected. See --help for more information."
+      error "--direct-trust-keystore [FILE] option is expected. See --help for more information."
       exit 1
   fi
 
   if [ -z "$DIRECT_TRUST_PASSWORD" ]; then
-      log "--direct-trust-password [FILE] option is expected. See --help for more information."
+      error "--direct-trust-password [FILE] option is expected. See --help for more information."
       exit 1
   fi
+}
+
+create_verifier_shortcut() {
+  if [ "$CREATE_SHORTCUTS" = true ] ; then
+    # Check if running on Windows
+    if [[ "$(uname -s)" == "MINGW"* ]]; then
+      # Check if running with administrative privileges
+      if net session > /dev/null 2>&1; then
+        info "Creating Verifier shortcut..."
+
+        # Create the symbolic link
+        SYMBOLIC_LINK="$DIR/$PC_NAME - Verifier"
+
+        # Create the symbolic link using PowerShell
+        powershell -Command "New-Item -ItemType SymbolicLink -Path \"$SYMBOLIC_LINK\" -Target \"$PC_VERIFIER_VERIFIER/Verifier.exe\"" > /dev/null 2>&1;
+
+        info "You can now run $SYMBOLIC_LINK."
+        return
+      else
+        warn "This script does not seem to be running with administrative privileges. Shortcut will NOT be created."
+      fi
+    else
+      warn "This script does not seem to be running on Windows. Shortcut will NOT be created."
+    fi
+  fi
+  info "You can now run $PC_VERIFIER_VERIFIER/Verifier.exe."
 }
 
 prepare_verifier() {
 
   # Validate the Verifier assembly is present
   if compgen -G "$VERIFIER_PACKAGE" > /dev/null; then
-    log "Verifier assembly found with version $(basename $VERIFIER_PACKAGE | sed 's/verifier-assembly-\(.*\)\.zip/\1/')."
+    info "Verifier assembly found with version $(basename $VERIFIER_PACKAGE | sed 's/verifier-assembly-\(.*\)\.zip/\1/')."
   else
-    log "WARN: Impossible to find the assembled Verifier. Please run the Verifier assembly to be able to install the Verifier in ${PC_NAME}. Ignoring."
+    warn "Impossible to find the assembled Verifier. Please run the Verifier assembly to be able to install the Verifier in ${PC_NAME}. Ignoring."
     exit 0
   fi
 
@@ -65,10 +88,10 @@ prepare_verifier() {
   DIR_VERIFIER="$DIR/$VERIFIER"
   mkdir "$DIR_VERIFIER"
 
-  log "Starting extraction of Verifier. This may take a while."
+  info "Starting extraction of Verifier. This may take a while."
   unzip -o "$VERIFIER_PACKAGE" -d "$DIR_VERIFIER" > /dev/null
 
-  log "Configuring Verifier..."
+  info "Configuring Verifier..."
 
   PC_VERIFIER_WORKSPACE="$PC_VERIFIER/$WORKSPACE"
   mkdir -p "$PC_VERIFIER_WORKSPACE"
@@ -89,20 +112,10 @@ prepare_verifier() {
   sed -i "s|./direct-trust/public_keys_keystore_verifier\.p12|${PC_VERIFIER_DIRECT_TRUST_PATH}|g" "$PC_VERIFIER_APPLICATION_PROPERTIES_FILE"
   sed -i "s|./direct-trust/public_keys_keystore_verifier_pw\.txt|${PC_VERIFIER_DIRECT_TRUST_PWD_PATH}|g" "$PC_VERIFIER_APPLICATION_PROPERTIES_FILE"
 
-  log "Removing originally extracted Verifier assembly..."
+  info "Removing originally extracted Verifier assembly..."
   rm -rf "$DIR_VERIFIER"
 
-  if [ "$CREATE_SHORTCUTS" = true ] ; then
-    log "Creating Verifier shortcut..."
-    SYMBOLIC_LINK="$DIR/$PC_NAME - Verifier"
-
-    # Create the symbolic link using PowerShell
-    powershell -Command "New-Item -ItemType SymbolicLink -Path \"$SYMBOLIC_LINK\" -Target \"$PC_VERIFIER_VERIFIER/Verifier.exe\""
-
-    log "You can now run $SYMBOLIC_LINK."
-  else
-    log "You can now run $PC_VERIFIER_VERIFIER/Verifier.exe."
-  fi
+  create_verifier_shortcut
 }
 
 ############
@@ -156,7 +169,7 @@ while [[ $# -gt 0 ]]; do
       exit 0
       ;;
     *)
-      log "Unknown option $1"
+      error "Unknown option $1"
       exit 1
       ;;
   esac
@@ -170,19 +183,19 @@ PC_VERIFIER="$DIR/$PC_NAME"
 if [ -d "$DIR" ]
 then
 	if [ -d "$PC_VERIFIER" ]; then
-    log "$PC_VERIFIER already exists. Consider removing it before retrying. Exiting."
+    error "$PC_VERIFIER already exists. Consider removing it before retrying. Exiting."
     exit 1
 	fi
 else
   mkdir -p "$DIR"
-	log "Directory $DIR created."
+	info "Directory $DIR created."
 fi
 
 ############
 ### Main ###
 ############
 
-log "Creating $PC_VERIFIER..."
+info "Creating $PC_VERIFIER..."
 mkdir "$PC_VERIFIER"
 
 prepare_verifier

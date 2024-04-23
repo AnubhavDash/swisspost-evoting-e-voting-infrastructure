@@ -11,9 +11,18 @@ verifier="verifier"
 data_integration_service="data-integration-service"
 evoting_e2e_dev="evoting-e2e-dev"
 
-# Function to echo with current timestamp.
-log() {
-    echo "[$(date +"%T")] $1"
+# Define color codes
+RED='\033[0;31m'
+BLUE='\033[0;34m'
+GREY='\033[0;90m'
+RESET='\033[0m'  # Reset text formatting
+
+info() {
+    echo -e "${GREY}$(date +"%T")${RESET} [${BLUE}INFO${RESET}] $1"
+}
+
+error() {
+    echo -e "${RED}$(date +"%T") [ERROR] $1${RESET}"
 }
 
 while [[ $# -gt 0 ]]; do
@@ -39,7 +48,7 @@ while [[ $# -gt 0 ]]; do
       exit 0
       ;;
     *)
-      echo "Unknown option $1"
+      error "Unknown option $1"
       exit 1
       ;;
   esac
@@ -47,14 +56,14 @@ done
 
 if [[ ! -d "${e_voting}" ]] || [[ ! -d "${evoting_e2e_dev}" ]]; then
   if [ ! -f "${archive_name}" ]; then
-    log "Missing ${archive_name}!"
+    error "Missing ${archive_name}!"
     exit 1
   fi
-  log "Opening ${archive_name} archive. Please wait..."
+  info "Opening ${archive_name} archive. Please wait..."
   tar -xf ${archive_name}
-  log "Archive successfully opened."
+  info "Archive successfully opened."
 else
-  log "Folders ${e_voting} and ${evoting_e2e_dev} are already present."
+  info "Folders ${e_voting} and ${evoting_e2e_dev} are already present."
 fi
 
 current_dir=$(pwd)

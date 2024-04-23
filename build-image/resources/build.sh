@@ -13,7 +13,7 @@ repository_base_url="https://gitlab.com/swisspost-evoting/"
 export_dir="/home/baseuser/data"
 
 # Function to echo with current timestamp.
-log() {
+info() {
     echo "[$(date +"%T")] $1"
 }
 
@@ -68,7 +68,7 @@ while [[ $# -gt 0 ]]; do
       exit 0
       ;;
     -*)
-      log "Unknown option $1"
+      info "Unknown option $1"
       exit 1
       ;;
   esac
@@ -82,7 +82,7 @@ clean
 # Turn off detached head advice.
 git config --global advice.detachedHead false
 
-log "Cloning repositories. Please wait..."
+info "Cloning repositories. Please wait..."
 
 # Get into e-voting and get associated internal projects versions
 if [ $evoting_version != "master" ]; then
@@ -129,13 +129,13 @@ find . \
 # The command avoids also the transfer progress logging and makes maven outputs quiet.
 maven_options="clean install -DskipTests -T 1.5C --no-transfer-progress -q $mvn_settings"
 for module in "crypto-primitives" "crypto-primitives-ts" "e-voting-libraries" "e-voting" "verifier" "data-integration-service"; do
-    log "Building $module. Please wait..."
+    info "Building $module. Please wait..."
     mvn $maven_options -f "$module"
-    log "$module successfully built!"
+    info "$module successfully built!"
 done
 
 hash_filename="hashes_256.txt"
-log "Creating $hash_filename file. Please wait..."
+info "Creating $hash_filename file. Please wait..."
 find_file_selection=" -not -path "*/.m2/*" -not -path "*/archive-tmp/*" -a
 (
 -name "control-component-runnable*.jar"
@@ -169,16 +169,16 @@ export_default_folders="e-voting/ $hash_filename verifier/ data-integration-serv
 
 # Check if compatible end-to-end is available and clone it if so.
 if [ -n "$evoting_e2e_dev_tagInfo" ]; then
-  log "A compatible version of the end-to-end is available. Cloning, please wait..."
+  info "A compatible version of the end-to-end is available. Cloning, please wait..."
   git clone -b infrastructure-$evoting_e2e_dev_version ${repository_base_url}e-voting/evoting-e2e-dev.git
   export_default_folders="${export_default_folders} evoting-e2e-dev/"
   mv evoting-e2e-dev/scripts/e2e.sh ${export_dir}
 else
-  log "WARN: A compatible version of end-to-end is not available. Skipping the clone of the end-to-end."
+  info "WARN: A compatible version of end-to-end is not available. Skipping the clone of the end-to-end."
 fi
 
 # Archive result of builds, computed hashes and (if available) end-to-end into a build.tar.gz file.
-log "Creating the archive of builds and hashes into build.tar.gz. Please wait..."
+info "Creating the archive of builds and hashes into build.tar.gz. Please wait..."
 
 if [ $fullexport == "true" ]; then
   tar czfh build.tar.gz $export_default_folders crypto-primitives/ crypto-primitives-ts/ e-voting-libraries/
@@ -186,8 +186,8 @@ else
   tar czfh build.tar.gz $export_default_folders
 fi
 
-log "Moving the archive build.tar.gz to ${export_dir}. Please wait..."
+info "Moving the archive build.tar.gz to ${export_dir}. Please wait..."
 
 mv build.tar.gz ${export_dir}
 
-log "Creation of the archive build.tar.gz complete! Please find it in ${export_dir}."
+info "Creation of the archive build.tar.gz complete! Please find it in ${export_dir}."
