@@ -86,7 +86,7 @@ then
 	if [ "$(ls -A "$DIR")" ]; then
      prompt_for_deletion
 	else
-    info "$DIR exists and is empty."
+    info "Directory exists and is empty."
 	fi
 else
   mkdir -p "$DIR"
