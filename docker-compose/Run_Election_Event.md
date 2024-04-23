@@ -50,22 +50,30 @@ Upon the following sentences execute the given action:
 
 - Launch the Setup SDM:
     - Click on the shortcut file `PC-SETUP - Secure Data Manager` located at: `C:/tmp/computers/`.
+        - In case you did not run the `e2e.sh` script as an administrator, the shortcut does not exist. Therefore, click on the
+          file `SecureDataManager.exe` located at: `C:/tmp/computers/PC-SETUP/secure-data-manager`.
     - Select the only existing election event (e.g. `NE_20231124_TT05 [SETUP]`) and click on `Select`.
     - Click on `Start SDM` (checking the configuration is not needed as it has been set for you).
     - Wait until the UI is completely loaded. The Setup SDM has a *red* header.
 - Launch the Online SDM:
     - Click on the shortcut file `PC-ONLINE - Secure Data Manager` located at: `C:/tmp/computers/`.
+        - In case you did not run the script `e2e.sh` as an administrator, the shortcut does not exist. Therefore, click on the
+          file `SecureDataManager.exe` located at: `C:/tmp/computers/PC-ONLINE/secure-data-manager`.
     - Select the only existing election event (e.g. `NE_20231124_TT05 [ONLINE]`) and click on `Select`.
     - Click on `Start SDM` (checking the configuration is not needed as it has been set for you).
     - Wait until the UI is completely loaded. The Online SDM has a *blue* header.
     - Check that there is a stable connection to the Voting Server (green mark on top right of the UI).
 - Launch the Tally SDM:
     - Click on the shortcut file `PC-TALLY - Secure Data Manager` located at: `C:/tmp/computers/`.
+        - In case you did not run the script `e2e.sh` as an administrator, the shortcut does not exist. Therefore, click on the
+          file `SecureDataManager.exe` located at: `C:/tmp/computers/PC-TALLY/secure-data-manager`.
     - Select the only existing election event (e.g. `NE_20231124_TT05 [TALLY]`) and click on `Select`.
     - Click on `Start SDM` (checking the configuration is not needed as it has been set for you).
     - Wait until the UI is completely loaded. The Tally SDM has a *green* header.
 - Launch the Verifier:
     - Click on the shortcut file `PC-VERIFIER - Verifier` located at: `C:/tmp/computers/`.
+        - In case you did not run the script `e2e.sh` as an administrator, the shortcut does not exist. Therefore, click on the
+          file `Verifier.exe` located at: `C:/tmp/computers/PC-VERIFIER/verifier`.
     - Wait until the UI is completely loaded.
 
 ---
@@ -77,6 +85,8 @@ Upon the following sentences execute the given action:
 **Workflow**
 
 1. Run the Data Integration Service by executing the shortcut file `PC-SETUP - Data Integration Service` located at: `C:/tmp/computers/`.
+    - In case you did not run the script `e2e.sh` as an administrator, the shortcut does not exist. Therefore, click on the
+      file `run-data-integration-service.bat` located at: `C:/tmp/computers/PC-SETUP/data-integration-service`.
 2. Once executed, two files will be created in `C:/tmp/computers/PC-SETUP/<SEED>/DIS-output`:
     - `configuration.xml`: This file is *not* used in the next steps.
     - `configuration-anonymized.xml`: This file is used in the next steps.
@@ -275,6 +285,7 @@ To re-run an Election Event a cleanup of the previous Election Event is needed.
 
 **Workflow:**
 
-1. Execute the command `C:/tmp/evoting-e2e-dev/scripts/prepare-computers-e2e.sh --path C:/tmp/computers`.
+1. Execute the command `C:/tmp/evoting-e2e-dev/scripts/prepare-computers-e2e.sh --path C:/tmp/computers` in an administrator command prompt otherwise
+   the script will not be able to create the shortcuts.
 2. When prompted for the deletion of `C:/tmp/computers`, answer `y` to confirm the deletion.
 3. Go to Day 1 and start the process again.

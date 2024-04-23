@@ -27,7 +27,8 @@ The following table indicates the versions of the e-voting system that can be us
 
 - **Windows**
 
-  The e-voting end-to-end environment requires to be run from a Windows machine since the Secure Data Manager components are only available for Windows.
+  The e-voting end-to-end environment requires to be run from a Windows machine since the Secure Data Manager components are only available for
+  Windows.
   <br>
 
 - **Built e-voting system**
@@ -38,7 +39,8 @@ The following table indicates the versions of the e-voting system that can be us
 
 - **Folder structure**
 
-  Once you followed the [building guide](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/blob/master/BUILDING.md) of e-voting, you should have
+  Once you followed the [building guide](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/blob/master/BUILDING.md) of e-voting, you should
+  have
   a folder with the following structure:
 
   ```
@@ -69,7 +71,7 @@ The following table indicates the versions of the e-voting system that can be us
 
 - **Have a Unix shell**
 
-  To easily configure the e-voting end-to-end environment, various Linux commands are useful. Therefore you need to have a Unix shell available on the
+  To easily configure the e-voting end-to-end environment, various Linux commands are useful. Therefore, you need to have a Unix shell available on the
   machine. You can, for example, use the [portable Git-bash](https://git-scm.com/download/win).
   <br>
 
@@ -82,7 +84,9 @@ The following table indicates the versions of the e-voting system that can be us
 
 ## Build, configure and start all services
 
-Once you fulfill all prerequisites, you can run the `e2e.sh` script in a Unix shell:
+Once you fulfill all prerequisites, you can run the `e2e.sh` script in an administrative Unix shell. If you don't want to run the script in an
+administrative shell, you can also run the script as a normal user. In this case, the script will not create shortcuts for easy access to the
+different services.
 
 ```sh
 ./e2e.sh

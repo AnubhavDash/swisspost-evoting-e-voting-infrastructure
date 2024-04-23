@@ -8,60 +8,34 @@ set -o errexit
 
 DIR=''
 
-# Function to echo with current timestamp.
-log() {
-    echo "[$(date +"%T")] $1"
-}
+source "${EVOTING_INFRASTRUCTURE_HOME}"/scripts/utils.sh
 
 check_mandatory_options() {
 
   if [ -z "$DIR" ]; then
-      log "Either the --path [DIRECTORY] option is expected or the EVOTING_COMPUTERS_HOME environment variable is required. See --help for more information."
+      error "Either the --path [DIRECTORY] option is expected or the EVOTING_COMPUTERS_HOME environment variable is required. See --help for more information."
       exit 1
   fi
 
   if [ -z "$EVOTING_HOME" ]; then
-      log "EVOTING_HOME environment variable is required. See --help for more information."
+      error "EVOTING_HOME environment variable is required. See --help for more information."
       exit 1
   fi
 
   if [ -z "$DATA_INTEGRATION_SERVICE_HOME" ]; then
-      log "DATA_INTEGRATION_SERVICE_HOME environment variable is required. See --help for more information."
+      error "DATA_INTEGRATION_SERVICE_HOME environment variable is required. See --help for more information."
       exit 1
   fi
 
   if [ -z "$VERIFIER_HOME" ]; then
-      log "VERIFIER_HOME environment variable is required. See --help for more information."
+      error "VERIFIER_HOME environment variable is required. See --help for more information."
       exit 1
   fi
 
   if [ -z "$EVOTING_INFRASTRUCTURE_HOME" ]; then
-      log "EVOTING_INFRASTRUCTURE_HOME environment variable is required. See --help for more information."
+      error "EVOTING_INFRASTRUCTURE_HOME environment variable is required. See --help for more information."
       exit 1
   fi
-}
-
-# Function to open explorer in the target directory.
-open_explorer() {
-  (CURRENT_DIR=$(pwd)
-  cd "${DIR}"
-  explorer .
-  cd "${CURRENT_DIR}") &
-}
-
-# Function to prompt the user for deletion
-prompt_for_deletion() {
-    read -p "[$(date +"%T")] $DIR already exists and is not empty. Do you want to delete it? [y/n]: " response
-    case "$response" in
-        [yY]|[yY][eE][sS])
-            log "Deleting $DIR..."
-            rm -rf "$DIR"
-            ;;
-        *)
-            log "Exiting without deleting $DIR. Consider removing it before retrying"
-            exit 1
-            ;;
-    esac
 }
 
 ############
@@ -69,10 +43,10 @@ prompt_for_deletion() {
 ############
 if [ -z "$1" ]; then
   if [ -z "$EVOTING_COMPUTERS_HOME" ]; then
-    log "EVOTING_COMPUTERS_HOME environment variable is required since --path option has not been provided. See --help for more information."
+    error "EVOTING_COMPUTERS_HOME environment variable is required since --path option has not been provided. See --help for more information."
     exit 1
   fi
-  log "No --path provided. Using the EVOTING_COMPUTERS_HOME environment variable as target directory."
+  warn "No --path provided. Using the EVOTING_COMPUTERS_HOME environment variable as target directory."
   DIR=$EVOTING_COMPUTERS_HOME
 fi
 while [[ $# -gt 0 ]]; do
@@ -98,7 +72,7 @@ while [[ $# -gt 0 ]]; do
       exit 0
       ;;
     *)
-      log "Unknown option $1"
+      info "Unknown option $1"
       exit 1
       ;;
   esac
@@ -112,14 +86,14 @@ then
 	if [ "$(ls -A "$DIR")" ]; then
      prompt_for_deletion
 	else
-    log "$DIR exists and is empty."
+    info "$DIR exists and is empty."
 	fi
 else
   mkdir -p "$DIR"
-	log "Directory $DIR created."
+	info "Directory $DIR created."
 fi
 
-log "Preparing computers to perform an end-to-end. Please wait..."
+info "Preparing computers to perform an end-to-end. Please wait..."
 
 ${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-online.sh \
 --path "${DIR}" \
@@ -168,6 +142,6 @@ ${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-verifier.sh \
 --direct-trust-password "$EVOTING_INFRASTRUCTURE_HOME/testdata/verifier/direct-trust/signing_pw_verifier.txt" \
 --create-shortcuts
 
-log "Computers are now ready to perform an end-to-end test. Please find it under $DIR."
+info "Computers are now ready to perform an end-to-end test."
 
 open_explorer
