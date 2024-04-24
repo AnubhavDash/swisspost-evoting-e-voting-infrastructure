@@ -156,6 +156,7 @@ prepare_secure_data_manager() {
     docker stop secure-data-manager-tally > /dev/null 2>&1 || true
   fi
 
+  create_secure_data_manager_shortcut
 }
 
 ############
