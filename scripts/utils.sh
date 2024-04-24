@@ -35,7 +35,7 @@ prompt_for_deletion() {
     read -p "$DIR already exists and is not empty. Do you want to delete it? [y/n]: " response
     case "$response" in
         [yY]|[yY][eE][sS])
-            log "Deleting content..."
+            info "Deleting content..."
             rm -rf "$DIR"
             ;;
         *)
