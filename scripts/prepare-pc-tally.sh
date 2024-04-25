@@ -14,7 +14,6 @@ PC_NAME="PC-TALLY"
 DIRECT_TRUST_TALLY="direct-trust-tally"
 SDM="secure-data-manager"
 SDM_WORKSPACE="SDM-workspace"
-SDM_OUTPUT="SDM-Output"
 VERIFIER_OUTPUT="VERIFIER-Output"
 
 DEBUG_CONFIG=''
@@ -117,9 +116,6 @@ prepare_secure_data_manager() {
   PC_TALLY_WORKSPACE="$PC_TALLY_SEED/$SDM_WORKSPACE"
   mkdir -p "$PC_TALLY_WORKSPACE"
 
-  PC_TALLY_OUTPUT="$PC_TALLY_SEED/$SDM_OUTPUT"
-  mkdir -p "$PC_TALLY_OUTPUT"
-
   PC_TALLY_VERIFIER_OUTPUT="$PC_TALLY_SEED/$VERIFIER_OUTPUT"
   mkdir -p "$PC_TALLY_VERIFIER_OUTPUT"
 
@@ -136,7 +132,6 @@ prepare_secure_data_manager() {
   cp "$SETTINGS_JSON" "$PC_TALLY_SDM/resources/app/electron"
 
   PC_TALLY_SETTINGS_FILE="$PC_TALLY_SDM/resources/app/electron/settings.json"
-  sed -i "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$PC_TALLY_OUTPUT\"#" "$PC_TALLY_SETTINGS_FILE"
   sed -i "s#\"value\": \"OUTPUT_PRINT_PATH_TO_REPLACE\"#\"value\": \"$PC_TALLY_PRINT_OUTPUT\"#" "$PC_TALLY_SETTINGS_FILE"
   sed -i "s#\"value\": \"OUTPUT_VERIFIER_PATH_TO_REPLACE\"#\"value\": \"$PC_TALLY_VERIFIER_OUTPUT\"#" "$PC_TALLY_SETTINGS_FILE"
   sed -i "s#\"value\": \"TALLY_WORKSPACE_TO_REPLACE\"#\"value\": \"$PC_TALLY_WORKSPACE\"#" "$PC_TALLY_SETTINGS_FILE"
