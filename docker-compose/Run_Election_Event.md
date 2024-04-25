@@ -255,7 +255,7 @@ not `configuration`, `database` and `logs`.
 2. Click on **Import** and select the previously exported file (`export-[5]-Post_E2E_DEV-*.sdm`) in `C:/tmp/computers/PC-ONLINE/<SEED>/SDM-Output`.
 3. Wait for the process to finish successfully and click on **Next**.
 4. Select all the ballot boxes using the table checkbox.
-5. Click on **Decrypt Ballot Boxes** and click on **Confirm**.
+5. Click on **Decrypt Ballot Boxes**.
 6. Enter the password for the first Electoral Board member and click on **Validate**.
     + The suggested password was `Password_EB1_Password_EB1`, for the purpose of this test.
 7. Enter the password for the second Electoral Board member and click on **Validate**.
