@@ -33,10 +33,6 @@
         "value": "8091"
       },
       {
-        "key": "sdm.output.folder.path",
-        "value": "OUTPUT_PATH_TO_REPLACE"
-      },
-      {
         "key": "sdm.output.verifier.folder.path",
         "value": "OUTPUT_VERIFIER_PATH_TO_REPLACE"
       },
