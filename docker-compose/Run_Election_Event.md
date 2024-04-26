@@ -178,8 +178,9 @@ Upon the following sentences execute the given action:
 1. Launch the Online SDM.
 2. Click on **Import** and select the previously exported file (`export-[4]-Post_E2E_DEV-*.sdm`) in `C:/tmp/computers/PC-SETUP/<SEED>/SDM-Output`.
 3. Wait for the process to finish successfully and click on **Next**.
-4. Click on **Upload**, wait for the process to finish successfully and click on **Next**.
-5. Close the Online SDM.
+4. Click on **Upload** and wait for the process to finish successfully.
+5. Click on **Copy URL** to save the Voter Portal URL for the next steps and click on **Next**.
+6. Close the Online SDM.
 
 ---
 
@@ -212,11 +213,7 @@ tag `<votingCard>...</votingCard>`. For each voting card, the last 3 pieces of i
 
 **Workflow:**
 
-The Election Event ID `<EEID>` is a hex number, e.g. ```89366520BD5AE183DD6B28AA81D25448```.
-The current `<EEID>` corresponds to the folder name in ```C:/tmp/computers/PC-SETUP/_EE_NE_20231124_TT05/SDM-workspace``` that is
-not `configuration`, `database` and `logs`.
-
-1. Open the following URL in your browser: `http://localhost:7000/vote/#/legal-terms/<EEID>`.
+1. Paste the previously copied URL in your browser: (e.g. `http://localhost:7000/vote/#/legal-terms/D1D66900C976B2738FE7883C9A29F816`).
 2. Acknowledge the two **Legal Terms** and click on **Next**.
 3. In order to authenticate yourself as a voter, enter:
     + the `initialization code`.
