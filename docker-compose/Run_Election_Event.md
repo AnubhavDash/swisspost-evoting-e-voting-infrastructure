@@ -3,7 +3,7 @@
 **The Secure Data Manager must be installed on a Windows machine. An installation on Linux or macOS is currently not supported.**\
 **In order to facilitate the testing in a local development environment this guide simplifies certain configurations.**\
 **All keys, certificates and passwords provided are pre-generated for the purpose of these tests only.**\
-**In real Election Events the transfers between the air-gapped machines are performed with USB Sticks.**\
+**In real election events the transfers between the air-gapped machines are performed with USB Sticks.**\
 **Make sure the system is ready using the ```docker ps``` command to check that all docker containers are healthy.**
 
 **Placeholders:**
@@ -42,7 +42,7 @@ The Verifier verifies the Election Event data. It is installed inside the `PC-VE
 #### Two instances of the SDM are deployed on airgapped computers:
 
 - **Setup SDM**: Generates the Election Event configuration. It is installed on the `PC-SETUP`.
-- **Tally SDM**: Performs the offline mixing and decryption after an Election Event. It is installed on the `PC-TALLY`.
+- **Tally SDM**: Performs the final mixing and decrypting and processes the decrypted votes. It is installed on the `PC-TALLY`.
 
 ### Shortcuts
 
@@ -169,7 +169,8 @@ Upon the following sentences execute the given action:
 5. Click on **Upload Setup Dataset** and select the file `dataset-setup-*.zip` in `C:/tmp/computers/PC-SETUP/<SEED>/Verifier-Output`.
 6. Wait for the process to finish successfully.
 7. Click on **Verify** and wait for all verifications to be in `Success` tab.
-8. Close the Verifier.
+8. Manually check that all information displayed in **print mode** is correct.
+9. Close the Verifier.
 
 ### Online SDM - Upload at the end of Day 2
 
@@ -272,7 +273,8 @@ tag `<votingCard>...</votingCard>`. For each voting card, the last 3 pieces of i
 5. Click on **Upload Tally Dataset** and select the file `dataset-tally-*.zip` in `C:/tmp/computers/PC-TALLY/<SEED>/Verifier-Output`.
 6. Wait for the process to finish successfully.
 7. Click on **Verify** and wait for all verifications to be in `Success` tab.
-8. Close the Verifier.
+8. Manually check that all information displayed in **print mode** is correct.
+9. Close the Verifier.
 
 ---
 

@@ -107,7 +107,7 @@ docker ps
 ### Extra Information: Additional manual configuration of the Secure Data Manager (ONLINE mode) when running the docker services on a different machine
 
 In the case you want to execute the services on a different machine for any specific reasons, let's say on a `DOCKER_SERVER_INSTANCE`, it will be
-necessary to modify the `Voting Portal URL` default setting for the ONLINE mode. When running the Secure Data Manager launcher and selecting the
+necessary to modify the `Voter Portal URL` default setting for the ONLINE mode. When running the Secure Data Manager launcher and selecting the
 ONLINE mode, replace the default configuration of the setting from `localhost` with the IP address of the alternate machine:
 
 ```sh
