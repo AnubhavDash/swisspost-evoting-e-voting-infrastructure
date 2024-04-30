@@ -116,7 +116,7 @@ ${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-setup.sh \
 --secure-data-manager-direct-trust-password "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-setup/direct-trust/signing_pw_sdm_config.txt" \
 --data-integration-service-direct-trust-keystore "$EVOTING_INFRASTRUCTURE_HOME/testdata/canton/direct-trust/signing_keystore_canton.p12" \
 --data-integration-service-direct-trust-password "$EVOTING_INFRASTRUCTURE_HOME/testdata/canton/direct-trust/signing_pw_canton.txt" \
---copy-input-ech "$EVOTING_INFRASTRUCTURE_HOME/testdata/tools/DIS/Post_E2E_DEV/input" \
+--copy-dis-data "$EVOTING_INFRASTRUCTURE_HOME/testdata/tools/DIS/Post_E2E_DEV" \
 --stop-docker \
 --create-shortcuts \
 --skip-unzip-sdm \

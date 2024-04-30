@@ -37,6 +37,10 @@
         "value": "OUTPUT_PATH_TO_REPLACE"
       },
       {
+        "key": "sdm.external.configuration.folder.path",
+        "value": "EXTERNAL_CONFIGURATION_PATH_TO_REPLACE"
+      },
+      {
         "key": "sdm.output.print.folder.path",
         "value": "OUTPUT_PRINT_PATH_TO_REPLACE"
       },

@@ -34,7 +34,7 @@ SDM_DIRECT_TRUST_KEYSTORE=''
 SDM_DIRECT_TRUST_PASSWORD=''
 DIS_DIRECT_TRUST_KEYSTORE=''
 DIS_DIRECT_TRUST_PASSWORD=''
-ECH_INPUT=''
+DIS_ELECTION_DATA_FOLDER=''
 STOP_DOCKER=false
 CREATE_SHORTCUTS=false
 SKIP_UNZIP_SDM=false
@@ -77,6 +77,11 @@ check_mandatory_options() {
       error "--direct-trust-password [FILE] option is expected. See --help for more information."
       exit 1
   fi
+
+    if [ -z "$DIS_ELECTION_DATA_FOLDER" ]; then
+        error "--copy-dis-data [DIRECTORY] option is expected. See --help for more information."
+        exit 1
+    fi
 }
 
 create_secure_data_manager_shortcut() {
@@ -145,11 +150,16 @@ prepare_secure_data_manager() {
   PC_SETUP_SDM="$PC_SETUP/$SDM"
   cp -R "$DIR_SDM" "$PC_SETUP"
 
+  PC_SETUP_DIS_OUTPUT="$PC_SETUP_SEED/$DIS_OUTPUT"
+  mkdir -p "$PC_SETUP_DIS_OUTPUT"
+  cp -R "$DIS_ELECTION_DATA_FOLDER/output/." "$PC_SETUP_DIS_OUTPUT"
+
   cp "$DEBUG_CONFIG" "$PC_SETUP_SDM/resources/app/electron"
   cp "$SETTINGS_JSON" "$PC_SETUP_SDM/resources/app/electron"
 
   PC_SETUP_SETTINGS_FILE="$PC_SETUP_SDM/resources/app/electron/settings.json"
   sed -i "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_SDM_OUTPUT\"#" "$PC_SETUP_SETTINGS_FILE"
+  sed -i "s#\"value\": \"EXTERNAL_CONFIGURATION_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_DIS_OUTPUT\"#" "$PC_SETUP_SETTINGS_FILE"
   sed -i "s#\"value\": \"OUTPUT_PRINT_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_PRINT_OUTPUT\"#" "$PC_SETUP_SETTINGS_FILE"
   sed -i "s#\"value\": \"OUTPUT_VERIFIER_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_VERIFIER_OUTPUT\"#" "$PC_SETUP_SETTINGS_FILE"
   sed -i "s#\"value\": \"SETUP_WORKSPACE_TO_REPLACE\"#\"value\": \"$PC_SETUP_SDM_WORKSPACE\"#" "$PC_SETUP_SETTINGS_FILE"
@@ -216,9 +226,7 @@ prepare_data_integration_service() {
 
   PC_SETUP_DIS_INPUT="$PC_SETUP/$SEED/$DIS_INPUT"
   mkdir -p "$PC_SETUP_DIS_INPUT"
-
-  PC_SETUP_DIS_OUTPUT="$PC_SETUP/$SEED/$DIS_OUTPUT"
-  mkdir -p "$PC_SETUP_DIS_OUTPUT"
+  cp -R "$DIS_ELECTION_DATA_FOLDER/input/." "$PC_SETUP_DIS_INPUT"
 
   PC_SETUP_DIRECT_TRUST_CANTON="$PC_SETUP/$DIRECT_TRUST_CANTON"
   mkdir -p "$PC_SETUP_DIRECT_TRUST_CANTON"
@@ -228,10 +236,6 @@ prepare_data_integration_service() {
 
   PC_SETUP_DATA_INTEGRATION_SERVICE="$PC_SETUP/$DATA_INTEGRATION_SERVICE"
   cp -R "$DIR_DIS" "$PC_SETUP"
-
-  if [ -n "$ECH_INPUT" ]; then
-    cp -R "$ECH_INPUT/." "$PC_SETUP_DIS_INPUT"
-  fi
 
   PC_SETUP_DIRECT_TRUST_CANTON_PATH="$PC_SETUP_DIRECT_TRUST_CANTON/signing_keystore_canton.p12"
   PC_SETUP_DIRECT_TRUST_CANTON_PWD_PATH="$PC_SETUP_DIRECT_TRUST_CANTON/signing_pw_canton.txt"
@@ -316,8 +320,8 @@ while [[ $# -gt 0 ]]; do
       STOP_DOCKER=true
       shift
       ;;
-    --copy-input-ech)
-      ECH_INPUT="$2"
+    --copy-dis-data)
+      DIS_ELECTION_DATA_FOLDER="$2"
       shift
       shift
       ;;
@@ -350,11 +354,11 @@ while [[ $# -gt 0 ]]; do
       echo -e '--secure-data-manager-direct-trust-password [FILE] \t Provide the path to the direct trust password file to be used in the Secure Data Manager.'
       echo -e '--data-integration-service-direct-trust-keystore [FILE]\t Provide the path to the direct trust keystore file to be used in the Data Integration Service.'
       echo -e '--data-integration-service-direct-trust-password [FILE]\t Provide the path to the direct trust password file to be used in the Data Integration Service.'
-      echo -e '--copy-input-ech [DIRECTORY] \t\t\t\t Optional: provide the path to the ECH input directory to be copied to the Data Integration Service input directory.'
+      echo -e '--copy-dis-data [DIRECTORY] \t\t\t\t Provide the path to the DIS election event directory to be copied to the Data Integration Service input/output directories.'
       echo -e '--stop-docker \t\t\t\t\t\t Optional: stop the Docker Secure Data Manager setup container.'
-      echo -e '--create-shortcuts \t\t Optional: create shortcuts for the applications in provided path directory.'
-      echo -e '--skip-unzip-sdm \t\t Optional: skip the unzip of the Secure Data Manager package.'
-      echo -e '--skip-delete-unzip-sdm \t Optional: skip the deletion of the unzipped Secure Data Manager package.'
+      echo -e '--create-shortcuts \t\t\t\t\t Optional: create shortcuts for the applications in provided path directory.'
+      echo -e '--skip-unzip-sdm \t\t\t\t\t Optional: skip the unzip of the Secure Data Manager package.'
+      echo -e '--skip-delete-unzip-sdm \t\t\t\t Optional: skip the deletion of the unzipped Secure Data Manager package.'
       echo
       exit 0
       ;;

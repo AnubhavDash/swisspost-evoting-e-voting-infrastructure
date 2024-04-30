@@ -96,14 +96,12 @@ Upon the following sentences execute the given action:
 **Workflow**
 
 1. Launch the Setup SDM.
-2. Click on **Upload file**
-3. Select the `configuration-anonymized.xml` file in the directory `C:/tmp/computers/PC-SETUP/<SEED>/DIS-output`.
-4. The UI displays the details of the E2E election event. Check the box **I confirm that all the information is correct.** at the bottom of the page
+2. The UI displays the details of the E2E election event. Check the box **I confirm that all the information is correct.** at the bottom of the page
    and scroll up.
-5. Click on **Preconfigure**, wait for the process to finish successfully and click on **Next**.
-6. Click on **Precompute**, wait for the process to finish successfully and click on **Next**.
-7. Click on **Export** and wait for the process to finish successfully.
-8. Close the Setup SDM.
+3. Click on **Preconfigure**, wait for the process to finish successfully and click on **Next**.
+4. Click on **Precompute**, wait for the process to finish successfully and click on **Next**.
+5. Click on **Export** and wait for the process to finish successfully.
+6. Close the Setup SDM.
 
 ### Online SDM - Encryption Keys request and Voting Cards computation
 
