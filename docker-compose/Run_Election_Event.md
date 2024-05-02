@@ -96,8 +96,7 @@ Upon the following sentences execute the given action:
 **Workflow**
 
 1. Launch the Setup SDM.
-2. The UI displays the details of the E2E election event. Check the box **I confirm that all the information is correct.** at the bottom of the page
-   and scroll up.
+2. The UI displays the details of the E2E election event. Check the box **I confirm that all the information is correct.** at the bottom of the page.
 3. Click on **Preconfigure**, wait for the process to finish successfully and click on **Next**.
 4. Click on **Precompute**, wait for the process to finish successfully and click on **Next**.
 5. Click on **Export** and wait for the process to finish successfully.
