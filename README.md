@@ -22,18 +22,14 @@ The following table indicates the versions of the e-voting system that can be us
 | [1.3.3.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.3.3.0)   |
 | [1.3.4.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.3.4.0)   |
 | [1.4.0.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.0.1)   |
+| [1.4.2.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.2.0)   |
 
 ## Prerequisites
 
 - **Windows**
 
-  The e-voting end-to-end environment requires to be run from a Windows machine since the Secure Data Manager components are only available for Windows.
-  <br>
-
-- **Node**
-
-  The e-voting end-to-end test environment requires Node. Therefore, you need to install [Node version 18.19.0](https://nodejs.org/en/blog/release/v18.19.0) on the
-  machine that will run the end-to-end.
+  The e-voting end-to-end environment requires to be run from a Windows machine since the Secure Data Manager components are only available for
+  Windows.
   <br>
 
 - **Built e-voting system**
@@ -44,7 +40,8 @@ The following table indicates the versions of the e-voting system that can be us
 
 - **Folder structure**
 
-  Once you followed the [building guide](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/blob/master/BUILDING.md) of e-voting, you should have
+  Once you followed the [building guide](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/blob/master/BUILDING.md) of e-voting, you should
+  have
   a folder with the following structure:
 
   ```
@@ -58,6 +55,8 @@ The following table indicates the versions of the e-voting system that can be us
   ```
   <DIRECTORY>
   │   e-voting/ (built)
+  |   verifier/ (built)
+  |   data-integration-service/ (built)
   │   evoting-e2e-dev/
   │   e2e.sh (initially located in evoting-e2e-dev/scripts/)
   ```
@@ -73,27 +72,29 @@ The following table indicates the versions of the e-voting system that can be us
 
 - **Have a Unix shell**
 
-  To easily configure the e-voting end-to-end environment, various Linux commands are useful. Therefore you need to have a Unix shell available on the
+  To easily configure the e-voting end-to-end environment, various Linux commands are useful. Therefore, you need to have a Unix shell available on the
   machine. You can, for example, use the [portable Git-bash](https://git-scm.com/download/win).
   <br>
 
 - **Memory requirements**
 
   Please take into consideration that running the entire E-voting system, which comprises multiple components, on a single machine can be quite
-  memory-intensive. To ensure smooth operation, we recommend configuring Docker with a minimum of 30 GB of RAM. Moreover, the execution of Secure
-  Data Manager instances requires an additional minimum of 20GB of RAM.  
+  memory-intensive. To ensure smooth operation, we recommend configuring Docker with a minimum of 30 GB of RAM. Moreover, the execution of the Secure
+  Data Manager requires an additional minimum of 20GB of RAM.  
   <br>
 
 ## Build, configure and start all services
 
-Once you fulfill all prerequisites, you can run the `e2e.sh` script in a Unix shell:
+Once you fulfill all prerequisites, you can run the `e2e.sh` script in an administrative Unix shell. If you don't want to run the script in an
+administrative shell, you can also run the script as a normal user. In this case, the script will not create shortcuts for easy access to the
+different services.
 
 ```sh
 ./e2e.sh
 ```
 
 This script builds and deploys all services of the e-voting system. It also creates, in the folder containing the e2e.sh script, a
-folder `secure-data-manager-<VERSION>` containing the multiple preconfigured Secure Data Manager instances.
+folder `secure-data-manager` containing the preconfigured Secure Data Manager instance.
 
 Moreover, once the script has built and deployed all e-voting services, it starts to listen to the output logs of the Docker containers.
 
@@ -104,15 +105,14 @@ command:
 docker ps
 ```
 
-### Extra Information: Additional manual configuration of the Secure Data Manager instances when running the docker services on a different machine
+### Extra Information: Additional manual configuration of the Secure Data Manager (ONLINE mode) when running the docker services on a different machine
 
 In the case you want to execute the services on a different machine for any specific reasons, let's say on a `DOCKER_SERVER_INSTANCE`, it will be
-necessary to modify the `secure-data-manager-<VERSION>/{Online, Setup, Tally}SDM/application.properties` files. In these files, replace the
-default configuration of `localhost` with the IP address of the alternate machine:
+necessary to modify the `Voter Portal URL` default setting for the ONLINE mode. When running the Secure Data Manager launcher and selecting the
+ONLINE mode, replace the default configuration of the setting from `localhost` with the IP address of the alternate machine:
 
 ```sh
-# Defines the host address of the voter-portal. Default is http://localhost:7000. Must be changed.
-voter.portal.host=http://DOCKER_SERVER_INSTANCE_IP:7000
+http://DOCKER_SERVER_INSTANCE_IP:7000
 ```
 
 ## Run an Election Event

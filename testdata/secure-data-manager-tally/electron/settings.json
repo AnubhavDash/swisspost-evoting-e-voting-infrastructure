@@ -33,10 +33,6 @@
         "value": "8091"
       },
       {
-        "key": "sdm.output.folder.path",
-        "value": "OUTPUT_PATH_TO_REPLACE"
-      },
-      {
         "key": "sdm.output.verifier.folder.path",
         "value": "OUTPUT_VERIFIER_PATH_TO_REPLACE"
       },
@@ -53,11 +49,11 @@
         "value": "LongPassword_Encryption1"
       },
       {
-        "key": "direct.trust.keystore.location.tally",
+        "key": "direct.trust.keystore.location",
         "value": "DIRECT_TRUST_TALLY_PATH_TO_REPLACE"
       },
       {
-        "key": "direct.trust.keystore.password.location.tally",
+        "key": "direct.trust.keystore.password.location",
         "value": "DIRECT_TRUST_PWD_TALLY_PATH_TO_REPLACE"
       }
     ]

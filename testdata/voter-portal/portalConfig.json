@@ -1,8 +1,13 @@
 {
+  "identification": "dob",
   "contestsCapabilities": {
     "writeIns": true
   },
-  "identification": "dob",
+  "requestTimeout": {
+    "authenticateVoter": 30000,
+    "sendVote": 120000,
+    "confirmVote": 120000
+  },
   "header": {
     "logoPath": {
       "desktop": "post-logo.svg",
