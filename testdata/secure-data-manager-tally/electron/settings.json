@@ -13,10 +13,6 @@
         "value": "TALLY_WORKSPACE_TO_REPLACE"
       },
       {
-        "key": "voter.portal.enabled",
-        "value": "false"
-      },
-      {
         "key": "voter.portal.host",
         "value": "http://dummy"
       },

@@ -13,10 +13,6 @@
         "value": "ONLINE_WORKSPACE_TO_REPLACE"
       },
       {
-        "key": "voter.portal.enabled",
-        "value": "true"
-      },
-      {
         "key": "voter.portal.host",
         "value": "http://localhost:7000"
       },
