@@ -53,7 +53,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     # Install node
     install xz-utils
     mkdir -p /opt/customtools/node
-    curl -ksSL -o node.tar.xz https://nodejs.org/dist/v18.19.0/node-v18.19.0-linux-x64.tar.xz
+    curl -ksSL -o node.tar.xz https://nodejs.org/dist/v20.13.1/node-v20.13.1-linux-x64.tar.xz
     tar xvJf node.tar.xz -C /opt/customtools/node
     rm node.tar.xz
 
