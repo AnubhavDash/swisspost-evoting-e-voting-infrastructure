@@ -7,6 +7,7 @@
 set -o errexit
 
 DIR=''
+DATASET='Post_E2E_DEV'
 
 source "${EVOTING_INFRASTRUCTURE_HOME}"/scripts/utils.sh
 
@@ -36,6 +37,27 @@ check_mandatory_options() {
       error "EVOTING_INFRASTRUCTURE_HOME environment variable is required. See --help for more information."
       exit 1
   fi
+}
+
+# Function to prompt the user for which dataset to use
+prompt_for_dataset() {
+    info "Multiple datasets are available to perform the end-to-end test:\n\t[1] Post_E2E_DEV\n\t[2] Post_E2E_DEV_1000\n\t[3] Post_E2E_DEV_10000\n\t[4] Post_E2E_DEV_1000_primary_secondary"
+    read -p "Which dataset do you want to use? [1/2/3/4] (empty answer falls back on choice 1): " response
+    case "$response" in
+        2)
+            DATASET='Post_E2E_DEV_1000'
+            ;;
+        3)
+            DATASET='Post_E2E_DEV_10000'
+            ;;
+        4)
+            DATASET='Post_E2E_DEV_primary_secondary'
+            ;;
+        *)
+            ;;
+    esac
+
+    info "Dataset $DATASET selected."
 }
 
 ############
@@ -93,6 +115,8 @@ else
 	info "Directory $DIR created."
 fi
 
+prompt_for_dataset
+
 info "Preparing computers to perform an end-to-end. Please wait..."
 
 ${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-online.sh \
@@ -116,7 +140,7 @@ ${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-setup.sh \
 --secure-data-manager-direct-trust-password "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-setup/direct-trust/signing_pw_sdm_config.txt" \
 --data-integration-service-direct-trust-keystore "$EVOTING_INFRASTRUCTURE_HOME/testdata/canton/direct-trust/signing_keystore_canton.p12" \
 --data-integration-service-direct-trust-password "$EVOTING_INFRASTRUCTURE_HOME/testdata/canton/direct-trust/signing_pw_canton.txt" \
---copy-dis-data "$EVOTING_INFRASTRUCTURE_HOME/testdata/tools/DIS/Post_E2E_DEV" \
+--copy-dis-data "$EVOTING_INFRASTRUCTURE_HOME/testdata/tools/DIS/$DATASET" \
 --stop-docker \
 --create-shortcuts \
 --skip-unzip-sdm \
