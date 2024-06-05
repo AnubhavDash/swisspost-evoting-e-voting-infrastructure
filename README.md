@@ -26,7 +26,7 @@ The following table indicates the versions of the e-voting system that can be us
 
 ## Prerequisites
 
-- **Windows**
+- **Windows OS**
 
   The e-voting end-to-end environment requires to be run from a Windows machine since the Secure Data Manager components are only available for
   Windows.
@@ -40,9 +40,9 @@ The following table indicates the versions of the e-voting system that can be us
 
 - **Folder structure**
 
-  Once you followed the [building guide](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/blob/master/BUILDING.md) of e-voting, you should
-  have
-  a folder with the following structure:
+  Once you followed
+  the [building guide](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/blob/master/BUILDING.md) of e-voting,
+  you should have a folder with the following structure:
 
   ```
   <DIRECTORY>
@@ -62,18 +62,18 @@ The following table indicates the versions of the e-voting system that can be us
   ```
   <br>
 
-- **Install Docker**
+- **Install Docker Desktop on Windows**
 
   The e-voting end-to-end test environment requires Docker to deploy services in Docker containers. Therefore, you need to install Docker on the
   machine that will run the end-to-end.
 
-  Follow the instructions here: [Install Docker Desktop on Windows](https://docs.docker.com/desktop/windows/install/)
+  Follow the instructions here: [Install Docker Desktop on Windows](https://docs.docker.com/desktop/install/windows-install/)
   <br>
 
 - **Have a Unix shell**
 
   To easily configure the e-voting end-to-end environment, various Linux commands are useful. Therefore, you need to have a Unix shell available on the
-  machine. You can, for example, use the [portable Git-bash](https://git-scm.com/download/win).
+  Windows machine. You can, for example, use the [portable Git-bash](https://git-scm.com/download/win).
   <br>
 
 - **Memory requirements**
@@ -85,7 +85,7 @@ The following table indicates the versions of the e-voting system that can be us
 
 ## Build, configure and start all services
 
-Once you fulfill all prerequisites, you can run the `e2e.sh` script in an administrative Unix shell. If you don't want to run the script in an
+Once you fulfill all prerequisites, you can run the `e2e.sh` script in an administrative Unix shell under your Windows machine. If you don't want to run the script in an
 administrative shell, you can also run the script as a normal user. In this case, the script will not create shortcuts for easy access to the
 different services.
 
