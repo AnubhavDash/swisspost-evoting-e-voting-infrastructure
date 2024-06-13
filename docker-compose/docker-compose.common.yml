@@ -32,7 +32,7 @@ services:
     environment:
       JAVA_TOOL_OPTIONS: |-
         "-agentlib:jdwp=transport=dt_socket,address=*:6016,server=y,suspend=n"
-        '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=voting-server'
+        '-javaagent:/home/evote/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=voting-server'
         '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250' '-Dotel.metrics.exporter=none'
       TZ: Europe/Zurich
       SERVER_PORT: 8016
@@ -145,7 +145,7 @@ services:
     environment:
       JAVA_TOOL_OPTIONS: |-
         "-agentlib:jdwp=transport=dt_socket,address=*:6025,server=y,suspend=n"
-        '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=control-component-1' '-Dotel.metrics.exporter=none' 
+        '-javaagent:/home/evote/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=control-component-1' '-Dotel.metrics.exporter=none' 
         '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250'
       SERVER_PORT: 8025
       SPRING_ARTEMIS_BROKER_URL: (tcp://message-broker-1:61616,tcp://message-broker-2:61616)?ha=true&retryInterval=100&retryIntervalMultiplier=1.0&reconnectAttempts=-1&failoverAttempts=1000
@@ -186,7 +186,7 @@ services:
     environment:
       JAVA_TOOL_OPTIONS: |-
         "-agentlib:jdwp=transport=dt_socket,address=*:6025,server=y,suspend=n"
-        '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=control-component-2' '-Dotel.metrics.exporter=none' 
+        '-javaagent:/home/evote/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=control-component-2' '-Dotel.metrics.exporter=none' 
         '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250'
       SERVER_PORT: 8025
       SPRING_ARTEMIS_BROKER_URL: (tcp://message-broker-1:61616,tcp://message-broker-2:61616)?ha=true&retryInterval=100&retryIntervalMultiplier=1.0&reconnectAttempts=-1&failoverAttempts=1000
@@ -227,7 +227,7 @@ services:
     environment:
       JAVA_TOOL_OPTIONS: |-
         "-agentlib:jdwp=transport=dt_socket,address=*:6025,server=y,suspend=n"
-        '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=control-component-3' '-Dotel.metrics.exporter=none' 
+        '-javaagent:/home/evote/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=control-component-3' '-Dotel.metrics.exporter=none' 
         '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250'
       SERVER_PORT: 8025
       SPRING_ARTEMIS_BROKER_URL: (tcp://message-broker-1:61616,tcp://message-broker-2:61616)?ha=true&retryInterval=100&retryIntervalMultiplier=1.0&reconnectAttempts=-1&failoverAttempts=1000
@@ -268,7 +268,7 @@ services:
     environment:
       JAVA_TOOL_OPTIONS: |-
         "-agentlib:jdwp=transport=dt_socket,address=*:6025,server=y,suspend=n"
-        '-javaagent:/data/appl/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=control-component-4' '-Dotel.metrics.exporter=none' 
+        '-javaagent:/home/evote/libs/opentelemetry-javaagent.jar' '-Dotel.resource.attributes=service.name=control-component-4' '-Dotel.metrics.exporter=none' 
         '-Dotel.traces.exporter=jaeger' '-Dotel.exporter.jaeger.endpoint=http://jaegertracing:14250'
       SERVER_PORT: 8025
       SPRING_ARTEMIS_BROKER_URL: (tcp://message-broker-1:61616,tcp://message-broker-2:61616)?ha=true&retryInterval=100&retryIntervalMultiplier=1.0&reconnectAttempts=-1&failoverAttempts=1000
