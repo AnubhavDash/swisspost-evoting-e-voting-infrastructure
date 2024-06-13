@@ -12,9 +12,13 @@ fullexport="false"
 repository_base_url="https://gitlab.com/swisspost-evoting/"
 export_dir="/home/baseuser/data"
 
-# Function to echo with current timestamp.
+# Define color codes
+BLUE='\033[0;34m'
+GREY='\033[0;90m'
+RESET='\033[0m'  # Reset text formatting
+
 info() {
-    echo "[$(date +"%T")] $1"
+    echo -e "${GREY}$(date +"%T")${RESET} [${BLUE}INFO${RESET}] $1"
 }
 
 # Function to clean the workspace.
