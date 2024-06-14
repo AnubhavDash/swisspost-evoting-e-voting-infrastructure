@@ -130,8 +130,7 @@ find . \
 
 # Build
 # Maven options to clean install while skipping tests execution and ensuring parallel build with 1.5 threads per CPU where possible.
-# The command avoids also the transfer progress logging and makes maven outputs quiet.
-maven_options="clean install -DskipTests -T 1.5C --no-transfer-progress -q $mvn_settings"
+maven_options="clean install -DskipTests -T 1.5C $mvn_settings"
 for module in "crypto-primitives" "crypto-primitives-ts" "e-voting-libraries" "e-voting" "verifier" "data-integration-service"; do
     info "Building $module. Please wait..."
     mvn $maven_options -f "$module"
