@@ -24,9 +24,13 @@ check_version() {
   fi
 }
 
-# Function to echo with current timestamp
+# Define color codes
+BLUE='\033[0;34m'
+GREY='\033[0;90m'
+RESET='\033[0m'  # Reset text formatting
+
 info() {
-    echo "[$(date +"%T")] $1"
+    echo -e "${GREY}$(date +"%T")${RESET} [${BLUE}INFO${RESET}] $1"
 }
 
 info "Checking tools and versions. Please wait..."
