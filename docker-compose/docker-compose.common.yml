@@ -155,7 +155,6 @@ services:
       SPRING_DATASOURCE_PASSWORD: control_component_1
       SPRING_OUTPUT_ANSI_ENABLED: always
       NODEID: 1
-      JMS_LISTENER_CONCURRENCY: 1
       DIRECT_TRUST_KEYSTORE_LOCATION: /home/evote/keystore/signing_keystore_control_component_1.p12
       DIRECT_TRUST_KEYSTORE_PASSWORD_LOCATION: /home/evote/keystore/signing_pw_control_component_1.txt
     ports:
@@ -196,7 +195,6 @@ services:
       SPRING_DATASOURCE_PASSWORD: control_component_2
       SPRING_OUTPUT_ANSI_ENABLED: always
       NODEID: 2
-      JMS_LISTENER_CONCURRENCY: 1
       DIRECT_TRUST_KEYSTORE_LOCATION: /home/evote/keystore/signing_keystore_control_component_2.p12
       DIRECT_TRUST_KEYSTORE_PASSWORD_LOCATION: /home/evote/keystore/signing_pw_control_component_2.txt
     ports:
@@ -237,7 +235,6 @@ services:
       SPRING_DATASOURCE_PASSWORD: control_component_3
       SPRING_OUTPUT_ANSI_ENABLED: always
       NODEID: 3
-      JMS_LISTENER_CONCURRENCY: 1
       DIRECT_TRUST_KEYSTORE_LOCATION: /home/evote/keystore/signing_keystore_control_component_3.p12
       DIRECT_TRUST_KEYSTORE_PASSWORD_LOCATION: /home/evote/keystore/signing_pw_control_component_3.txt
     ports:
@@ -278,7 +275,6 @@ services:
       SPRING_DATASOURCE_PASSWORD: control_component_4
       SPRING_OUTPUT_ANSI_ENABLED: always
       NODEID: 4
-      JMS_LISTENER_CONCURRENCY: 1
       DIRECT_TRUST_KEYSTORE_LOCATION: /home/evote/keystore/signing_keystore_control_component_4.p12
       DIRECT_TRUST_KEYSTORE_PASSWORD_LOCATION: /home/evote/keystore/signing_pw_control_component_4.txt
     ports:
