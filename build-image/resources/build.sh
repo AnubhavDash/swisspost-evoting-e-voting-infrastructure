@@ -12,9 +12,13 @@ fullexport="false"
 repository_base_url="https://gitlab.com/swisspost-evoting/"
 export_dir="/home/baseuser/data"
 
-# Function to echo with current timestamp.
+# Define color codes
+BLUE='\033[0;34m'
+GREY='\033[0;90m'
+RESET='\033[0m'  # Reset text formatting
+
 info() {
-    echo "[$(date +"%T")] $1"
+    echo -e "${GREY}$(date +"%T")${RESET} [${BLUE}INFO${RESET}] $1"
 }
 
 # Function to clean the workspace.
@@ -126,8 +130,7 @@ find . \
 
 # Build
 # Maven options to clean install while skipping tests execution and ensuring parallel build with 1.5 threads per CPU where possible.
-# The command avoids also the transfer progress logging and makes maven outputs quiet.
-maven_options="clean install -DskipTests -T 1.5C --no-transfer-progress -q $mvn_settings"
+maven_options="clean install -DskipTests -T 1.5C $mvn_settings"
 for module in "crypto-primitives" "crypto-primitives-ts" "e-voting-libraries" "e-voting" "verifier" "data-integration-service"; do
     info "Building $module. Please wait..."
     mvn $maven_options -f "$module"
