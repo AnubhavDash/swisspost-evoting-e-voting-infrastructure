@@ -4,7 +4,7 @@
 **In order to facilitate the testing in a local development environment this guide simplifies certain configurations.**\
 **All keys, certificates and passwords provided are pre-generated for the purpose of these tests only.**\
 **In real election events the transfers between the air-gapped machines are performed with USB Sticks.**\
-**Make sure the system is ready using the ```docker ps``` command to check that all docker containers are healthy.**
+**Make sure the system is ready using the ```docker ps``` command to check that all docker containers are healthy except for one of the message brokers, which must be unhealthy (because it is a backup service).**
 
 **Placeholders:**
 
@@ -107,7 +107,7 @@ Upon the following sentences execute the given action:
 **Workflow:**
 
 1. Launch the Online SDM.
-2. Click on **Import** and select the previously exported file (`export-[1]-Post_E2E_DEV-*.sdm`) in `C:/tmp/computers/PC-SETUP/<SEED>/SDM-Output`.
+2. Click on **Import** and select the previously exported file (`export-[1]-*.sdm`) in `C:/tmp/computers/PC-SETUP/<SEED>/SDM-Output`.
 3. Wait for the process to finish successfully and click on **Next**.
 4. Click on **Request**, wait for the process to finish successfully and then click on **Next**.
 5. Click on **Compute**, wait for the process to finish successfully and then click on **Next**.
@@ -120,7 +120,7 @@ Upon the following sentences execute the given action:
 **Workflow:**
 
 1. Launch the Setup SDM.
-2. Click on **Import** and select the previously exported file (`export-[2]-Post_E2E_DEV-*.sdm`) in `C:/tmp/computers/PC-ONLINE/<SEED>/SDM-Output`.
+2. Click on **Import** and select the previously exported file (`export-[2]-*.sdm`) in `C:/tmp/computers/PC-ONLINE/<SEED>/SDM-Output`.
 3. Wait for the process to finish successfully and click on **Next**.
 4. Click on **Generate**, wait for the process to finish successfully and then click on **Next**.
 5. Click on **Generate**, wait for the process to finish successfully and then click on **Next**.
@@ -130,7 +130,7 @@ Upon the following sentences execute the given action:
 ### Online SDM - Upload at the end of Day 1
 
 1. Launch the Online SDM.
-2. Click on **Import** and select the previously exported file (`export-[3]-Post_E2E_DEV-*.sdm`) in `C:/tmp/computers/PC-SETUP/<SEED>/SDM-Output`.
+2. Click on **Import** and select the previously exported file (`export-[3]-*.sdm`) in `C:/tmp/computers/PC-SETUP/<SEED>/SDM-Output`.
 3. Wait for the process to finish successfully and click on **Next**.
 4. Click on **Upload** and wait for the process to finish successfully.
 5. Close the Online SDM.
@@ -161,9 +161,9 @@ Upon the following sentences execute the given action:
 
 1. Launch the Verifier.
 2. Select the `Setup Mode`
-3. Click on **Upload Context Dataset** and select the file `dataset-context-*.zip` in `C:/tmp/computers/PC-SETUP/<SEED>/Verifier-Output`.
+3. Click on **Upload Context Dataset** and select the file `Dataset-context-*.zip` in `C:/tmp/computers/PC-SETUP/<SEED>/Verifier-Output`.
 4. Wait for the process to finish successfully.
-5. Click on **Upload Setup Dataset** and select the file `dataset-setup-*.zip` in `C:/tmp/computers/PC-SETUP/<SEED>/Verifier-Output`.
+5. Click on **Upload Setup Dataset** and select the file `Dataset-setup-*.zip` in `C:/tmp/computers/PC-SETUP/<SEED>/Verifier-Output`.
 6. Wait for the process to finish successfully.
 7. Click on **Verify** and wait for all verifications to be in `Success` tab.
 8. Manually check that all information displayed in **print mode** is correct.
@@ -174,7 +174,7 @@ Upon the following sentences execute the given action:
 **Workflow:**
 
 1. Launch the Online SDM.
-2. Click on **Import** and select the previously exported file (`export-[4]-Post_E2E_DEV-*.sdm`) in `C:/tmp/computers/PC-SETUP/<SEED>/SDM-Output`.
+2. Click on **Import** and select the previously exported file (`export-[4]-*.sdm`) in `C:/tmp/computers/PC-SETUP/<SEED>/SDM-Output`.
 3. Wait for the process to finish successfully and click on **Next**.
 4. Click on **Upload** and wait for the process to finish successfully.
 5. Click on **Copy URL** to save the Voter Portal URL for the next steps and click on **Next**.
@@ -195,7 +195,7 @@ To submit a vote, you need to enter the following voting card information:
 + Ballot Casting Key: `confirmation code` (e.g. 558570817)
 + Vote Cast Return Code: `finalization code` (e.g. 50383416)
 
-All voting cards are stored in ```C:/tmp/computers/PC-SETUP/<SEED>/Print-Output/evoting-print_Post_E2E_DEV.xml```. Each voting card is stored in a
+All voting cards are stored in ```C:/tmp/computers/PC-SETUP/<SEED>/Print-Output/evoting-print_*.xml```. Each voting card is stored in a
 tag `<votingCard>...</votingCard>`. For each voting card, the last 3 pieces of information required to submit a vote can be found inside the tag:
 
 ```xml
@@ -247,7 +247,7 @@ tag `<votingCard>...</votingCard>`. For each voting card, the last 3 pieces of i
 **Workflow:**
 
 1. Launch the Tally SDM.
-2. Click on **Import** and select the previously exported file (`export-[5]-Post_E2E_DEV-*.sdm`) in `C:/tmp/computers/PC-ONLINE/<SEED>/SDM-Output`.
+2. Click on **Import** and select the previously exported file (`export-[5]-*.sdm`) in `C:/tmp/computers/PC-ONLINE/<SEED>/SDM-Output`.
 3. Wait for the process to finish successfully and click on **Next**.
 4. Select all the ballot boxes using the table checkbox.
 5. Click on **Decrypt Ballot Boxes**.
@@ -265,9 +265,9 @@ tag `<votingCard>...</votingCard>`. For each voting card, the last 3 pieces of i
 
 1. Launch the Verifier.
 2. Select the `Tally Mode`
-3. Click on **Upload Context Dataset** and select the file `dataset-context-*.zip` in `C:/tmp/computers/PC-SETUP/<SEED>/Verifier-Output`.
+3. Click on **Upload Context Dataset** and select the file `Dataset-context-*.zip` in `C:/tmp/computers/PC-SETUP/<SEED>/Verifier-Output`.
 4. Wait for the process to finish successfully.
-5. Click on **Upload Tally Dataset** and select the file `dataset-tally-*.zip` in `C:/tmp/computers/PC-TALLY/<SEED>/Verifier-Output`.
+5. Click on **Upload Tally Dataset** and select the file `Dataset-tally-*.zip` in `C:/tmp/computers/PC-TALLY/<SEED>/Verifier-Output`.
 6. Wait for the process to finish successfully.
 7. Click on **Verify** and wait for all verifications to be in `Success` tab.
 8. Manually check that all information displayed in **print mode** is correct.
