@@ -107,8 +107,8 @@ prepare_verifier() {
   PC_VERIFIER_APPLICATION_PROPERTIES_FILE="$PC_VERIFIER_VERIFIER/resources/application.properties"
   sed -i "s|import\.zip\.decryption\.password=|import\.zip\.decryption\.password=$DECRYPTION_PASSWORD|g" "$PC_VERIFIER_APPLICATION_PROPERTIES_FILE"
   sed -i "s|^#dataset\.unzip\.location=$|dataset\.unzip\.location=${PC_VERIFIER_WORKSPACE}|g" "$PC_VERIFIER_APPLICATION_PROPERTIES_FILE"
-  PC_VERIFIER_DIRECT_TRUST_PATH="$PC_VERIFIER_DIRECT_TRUST/signing_keystore_verifier.p12"
-  PC_VERIFIER_DIRECT_TRUST_PWD_PATH="$PC_VERIFIER_DIRECT_TRUST/signing_pw_verifier.txt"
+  PC_VERIFIER_DIRECT_TRUST_PATH="$PC_VERIFIER_DIRECT_TRUST/local_direct_trust_keystore_verifier.p12"
+  PC_VERIFIER_DIRECT_TRUST_PWD_PATH="$PC_VERIFIER_DIRECT_TRUST/local_direct_trust_pw_verifier.txt"
   sed -i "s|./direct-trust/public_keys_keystore_verifier\.p12|${PC_VERIFIER_DIRECT_TRUST_PATH}|g" "$PC_VERIFIER_APPLICATION_PROPERTIES_FILE"
   sed -i "s|./direct-trust/public_keys_keystore_verifier_pw\.txt|${PC_VERIFIER_DIRECT_TRUST_PWD_PATH}|g" "$PC_VERIFIER_APPLICATION_PROPERTIES_FILE"
 

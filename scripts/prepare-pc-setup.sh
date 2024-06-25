@@ -163,8 +163,8 @@ prepare_secure_data_manager() {
   sed -i "s#\"value\": \"OUTPUT_PRINT_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_PRINT_OUTPUT\"#" "$PC_SETUP_SETTINGS_FILE"
   sed -i "s#\"value\": \"OUTPUT_VERIFIER_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_VERIFIER_OUTPUT\"#" "$PC_SETUP_SETTINGS_FILE"
   sed -i "s#\"value\": \"SETUP_WORKSPACE_TO_REPLACE\"#\"value\": \"$PC_SETUP_SDM_WORKSPACE\"#" "$PC_SETUP_SETTINGS_FILE"
-  PC_SETUP_DIRECT_TRUST_SETUP_PATH="$PC_SETUP_DIRECT_TRUST_SETUP/signing_keystore_sdm_config.p12"
-  PC_SETUP_DIRECT_TRUST_PWD_SETUP_PATH="$PC_SETUP_DIRECT_TRUST_SETUP/signing_pw_sdm_config.txt"
+  PC_SETUP_DIRECT_TRUST_SETUP_PATH="$PC_SETUP_DIRECT_TRUST_SETUP/local_direct_trust_keystore_sdm_config.p12"
+  PC_SETUP_DIRECT_TRUST_PWD_SETUP_PATH="$PC_SETUP_DIRECT_TRUST_SETUP/local_direct_trust_pw_sdm_config.txt"
   sed -i "s#\"value\": \"DIRECT_TRUST_SETUP_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_DIRECT_TRUST_SETUP_PATH\"#" "$PC_SETUP_SETTINGS_FILE"
   sed -i "s#\"value\": \"DIRECT_TRUST_PWD_SETUP_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_DIRECT_TRUST_PWD_SETUP_PATH\"#" "$PC_SETUP_SETTINGS_FILE"
 
@@ -237,8 +237,8 @@ prepare_data_integration_service() {
   PC_SETUP_DATA_INTEGRATION_SERVICE="$PC_SETUP/$DATA_INTEGRATION_SERVICE"
   cp -R "$DIR_DIS" "$PC_SETUP"
 
-  PC_SETUP_DIRECT_TRUST_CANTON_PATH="$PC_SETUP_DIRECT_TRUST_CANTON/signing_keystore_canton.p12"
-  PC_SETUP_DIRECT_TRUST_CANTON_PWD_PATH="$PC_SETUP_DIRECT_TRUST_CANTON/signing_pw_canton.txt"
+  PC_SETUP_DIRECT_TRUST_CANTON_PATH="$PC_SETUP_DIRECT_TRUST_CANTON/local_direct_trust_keystore_canton.p12"
+  PC_SETUP_DIRECT_TRUST_CANTON_PWD_PATH="$PC_SETUP_DIRECT_TRUST_CANTON/local_direct_trust_pw_canton.txt"
 
   {
     echo "direct.trust.keystore.location.canton=$PC_SETUP_DIRECT_TRUST_CANTON_PATH"
