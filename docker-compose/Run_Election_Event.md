@@ -4,7 +4,7 @@
 **In order to facilitate the testing in a local development environment this guide simplifies certain configurations.**\
 **All keys, certificates and passwords provided are pre-generated for the purpose of these tests only.**\
 **In real election events the transfers between the air-gapped machines are performed with USB Sticks.**\
-**Make sure the system is ready using the ```docker ps``` command to check that all docker containers are healthy except for one of the message brokers, which must be unhealthy (because it is a backup service).**
+**Make sure the system is ready using the ```docker ps``` command to check that all docker containers are healthy.**
 
 **Placeholders:**
 

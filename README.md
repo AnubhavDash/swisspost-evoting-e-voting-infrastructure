@@ -24,6 +24,7 @@ The following table indicates the versions of the e-voting system that can be us
 | [1.4.0.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.0.1)   |
 | [1.4.2.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.2.1)   |
 | [1.4.3.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.3.0)   |
+| [1.4.3.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.3.1)   |
 
 ## Prerequisites
 
@@ -99,7 +100,7 @@ folder `secure-data-manager` containing the preconfigured Secure Data Manager in
 
 Moreover, once the script has built and deployed all e-voting services, it starts to listen to the output logs of the Docker containers.
 
-As soon as all services are healthy except for one of the message brokers, which must be unhealthy (because it is a backup service), you can go to the next section. To check if all services are healthy, you can inspect the result of the following
+As soon as all services are healthy, you can go to the next section. To check if all services are healthy, you can inspect the result of the following
 command:
 
 ```sh
