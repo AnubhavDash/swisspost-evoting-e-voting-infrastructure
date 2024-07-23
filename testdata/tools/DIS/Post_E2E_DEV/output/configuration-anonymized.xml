@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <configuration xmlns="http://www.evoting.ch/xmlns/config/7">
   <header>
-    <fileDate>2024-07-04T14:31:42.412+02:00</fileDate>
+    <fileDate>2024-07-16T17:00:07.028+02:00</fileDate>
     <voterTotal>43</voterTotal>
   </header>
   <contest>
@@ -1948,7 +1948,6 @@
             </listDescriptionInfo>
           </listDescription>
           <listOrderOfPrecedence>1</listOrderOfPrecedence>
-          <listEmpty>false</listEmpty>
           <candidatePosition>
             <candidateListIdentification>a5eb2a7a-c5eb-31bd-8ed4-56870fc09f9e</candidateListIdentification>
             <positionOnList>1</positionOnList>
@@ -2156,7 +2155,6 @@
             </listDescriptionInfo>
           </listDescription>
           <listOrderOfPrecedence>5</listOrderOfPrecedence>
-          <listEmpty>false</listEmpty>
           <candidatePosition>
             <candidateListIdentification>441682e0-08ae-3b7d-bc1b-8f9f7072c6b4</candidateListIdentification>
             <positionOnList>1</positionOnList>
@@ -2382,7 +2380,6 @@
             </listDescriptionInfo>
           </listDescription>
           <listOrderOfPrecedence>9</listOrderOfPrecedence>
-          <listEmpty>false</listEmpty>
           <candidatePosition>
             <candidateListIdentification>140cd0e8-0db1-3d9f-a86f-bf3538072350</candidateListIdentification>
             <positionOnList>1</positionOnList>
@@ -2608,7 +2605,6 @@
             </listDescriptionInfo>
           </listDescription>
           <listOrderOfPrecedence>22</listOrderOfPrecedence>
-          <listEmpty>false</listEmpty>
           <candidatePosition>
             <candidateListIdentification>8f1a8aa8-a7fb-349e-aadc-a326e95765b9</candidateListIdentification>
             <positionOnList>1</positionOnList>
@@ -2724,7 +2720,7 @@
             </displayLineInfo>
           </displayListLine1>
         </list>
-        <list>
+        <emptyList>
           <listIdentification>99</listIdentification>
           <listIndentureNumber>99</listIndentureNumber>
           <listDescription>
@@ -2750,164 +2746,163 @@
             </listDescriptionInfo>
           </listDescription>
           <listOrderOfPrecedence>99</listOrderOfPrecedence>
-          <listEmpty>true</listEmpty>
-          <candidatePosition>
-            <candidateListIdentification>4ea3eb45-4872-3418-81d9-1e928937fc1b</candidateListIdentification>
+          <emptyPosition>
+            <emptyPositionIdentification>4ea3eb45-4872-3418-81d9-1e928937fc1b</emptyPositionIdentification>
             <positionOnList>1</positionOnList>
-            <candidateReferenceOnPosition>99.01</candidateReferenceOnPosition>
-            <candidateTextOnPosition>
-              <candidateTextInfo>
+            <emptyPositionTextInfo>
+              <positionText>
                 <language>de</language>
-                <candidateText>Kein Name ausgewählt</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Kein Name ausgewählt</positionTextShort>
+                <positionTextLong>Kein Name ausgewählt</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>fr</language>
-                <candidateText>Aucun nom sélectionné</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Aucun nom sélectionné</positionTextShort>
+                <positionTextLong>Aucun nom sélectionné</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>it</language>
-                <candidateText>Nessun nominativo selezionato</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Nessun nominativo selezionato</positionTextShort>
+                <positionTextLong>Nessun nominativo selezionato</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>rm</language>
-                <candidateText>Nagin num selecziunà</candidateText>
-              </candidateTextInfo>
-            </candidateTextOnPosition>
-          </candidatePosition>
-          <candidatePosition>
-            <candidateListIdentification>d2838d83-b21e-3758-b3db-428094b8c39f</candidateListIdentification>
+                <positionTextShort>Nagin num selecziunà</positionTextShort>
+                <positionTextLong>Nagin num selecziunà</positionTextLong>
+              </positionText>
+            </emptyPositionTextInfo>
+          </emptyPosition>
+          <emptyPosition>
+            <emptyPositionIdentification>d2838d83-b21e-3758-b3db-428094b8c39f</emptyPositionIdentification>
             <positionOnList>2</positionOnList>
-            <candidateReferenceOnPosition>99.02</candidateReferenceOnPosition>
-            <candidateTextOnPosition>
-              <candidateTextInfo>
+            <emptyPositionTextInfo>
+              <positionText>
                 <language>de</language>
-                <candidateText>Kein Name ausgewählt</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Kein Name ausgewählt</positionTextShort>
+                <positionTextLong>Kein Name ausgewählt</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>fr</language>
-                <candidateText>Aucun nom sélectionné</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Aucun nom sélectionné</positionTextShort>
+                <positionTextLong>Aucun nom sélectionné</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>it</language>
-                <candidateText>Nessun nominativo selezionato</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Nessun nominativo selezionato</positionTextShort>
+                <positionTextLong>Nessun nominativo selezionato</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>rm</language>
-                <candidateText>Nagin num selecziunà</candidateText>
-              </candidateTextInfo>
-            </candidateTextOnPosition>
-          </candidatePosition>
-          <candidatePosition>
-            <candidateListIdentification>c2275508-2e7e-33e7-8fb8-4aaa48979288</candidateListIdentification>
+                <positionTextShort>Nagin num selecziunà</positionTextShort>
+                <positionTextLong>Nagin num selecziunà</positionTextLong>
+              </positionText>
+            </emptyPositionTextInfo>
+          </emptyPosition>
+          <emptyPosition>
+            <emptyPositionIdentification>c2275508-2e7e-33e7-8fb8-4aaa48979288</emptyPositionIdentification>
             <positionOnList>3</positionOnList>
-            <candidateReferenceOnPosition>99.03</candidateReferenceOnPosition>
-            <candidateTextOnPosition>
-              <candidateTextInfo>
+            <emptyPositionTextInfo>
+              <positionText>
                 <language>de</language>
-                <candidateText>Kein Name ausgewählt</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Kein Name ausgewählt</positionTextShort>
+                <positionTextLong>Kein Name ausgewählt</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>fr</language>
-                <candidateText>Aucun nom sélectionné</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Aucun nom sélectionné</positionTextShort>
+                <positionTextLong>Aucun nom sélectionné</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>it</language>
-                <candidateText>Nessun nominativo selezionato</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Nessun nominativo selezionato</positionTextShort>
+                <positionTextLong>Nessun nominativo selezionato</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>rm</language>
-                <candidateText>Nagin num selecziunà</candidateText>
-              </candidateTextInfo>
-            </candidateTextOnPosition>
-          </candidatePosition>
-          <candidatePosition>
-            <candidateListIdentification>0e08a1c6-62d3-3e54-8642-6792536ba039</candidateListIdentification>
+                <positionTextShort>Nagin num selecziunà</positionTextShort>
+                <positionTextLong>Nagin num selecziunà</positionTextLong>
+              </positionText>
+            </emptyPositionTextInfo>
+          </emptyPosition>
+          <emptyPosition>
+            <emptyPositionIdentification>0e08a1c6-62d3-3e54-8642-6792536ba039</emptyPositionIdentification>
             <positionOnList>4</positionOnList>
-            <candidateReferenceOnPosition>99.04</candidateReferenceOnPosition>
-            <candidateTextOnPosition>
-              <candidateTextInfo>
+            <emptyPositionTextInfo>
+              <positionText>
                 <language>de</language>
-                <candidateText>Kein Name ausgewählt</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Kein Name ausgewählt</positionTextShort>
+                <positionTextLong>Kein Name ausgewählt</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>fr</language>
-                <candidateText>Aucun nom sélectionné</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Aucun nom sélectionné</positionTextShort>
+                <positionTextLong>Aucun nom sélectionné</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>it</language>
-                <candidateText>Nessun nominativo selezionato</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Nessun nominativo selezionato</positionTextShort>
+                <positionTextLong>Nessun nominativo selezionato</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>rm</language>
-                <candidateText>Nagin num selecziunà</candidateText>
-              </candidateTextInfo>
-            </candidateTextOnPosition>
-          </candidatePosition>
-          <candidatePosition>
-            <candidateListIdentification>899e6604-8374-370d-961c-e1537d2f7d53</candidateListIdentification>
+                <positionTextShort>Nagin num selecziunà</positionTextShort>
+                <positionTextLong>Nagin num selecziunà</positionTextLong>
+              </positionText>
+            </emptyPositionTextInfo>
+          </emptyPosition>
+          <emptyPosition>
+            <emptyPositionIdentification>899e6604-8374-370d-961c-e1537d2f7d53</emptyPositionIdentification>
             <positionOnList>5</positionOnList>
-            <candidateReferenceOnPosition>99.05</candidateReferenceOnPosition>
-            <candidateTextOnPosition>
-              <candidateTextInfo>
+            <emptyPositionTextInfo>
+              <positionText>
                 <language>de</language>
-                <candidateText>Kein Name ausgewählt</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Kein Name ausgewählt</positionTextShort>
+                <positionTextLong>Kein Name ausgewählt</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>fr</language>
-                <candidateText>Aucun nom sélectionné</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Aucun nom sélectionné</positionTextShort>
+                <positionTextLong>Aucun nom sélectionné</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>it</language>
-                <candidateText>Nessun nominativo selezionato</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Nessun nominativo selezionato</positionTextShort>
+                <positionTextLong>Nessun nominativo selezionato</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>rm</language>
-                <candidateText>Nagin num selecziunà</candidateText>
-              </candidateTextInfo>
-            </candidateTextOnPosition>
-          </candidatePosition>
-          <candidatePosition>
-            <candidateListIdentification>1a6ea144-5fe6-376a-a659-aa8d72bb2ad8</candidateListIdentification>
+                <positionTextShort>Nagin num selecziunà</positionTextShort>
+                <positionTextLong>Nagin num selecziunà</positionTextLong>
+              </positionText>
+            </emptyPositionTextInfo>
+          </emptyPosition>
+          <emptyPosition>
+            <emptyPositionIdentification>1a6ea144-5fe6-376a-a659-aa8d72bb2ad8</emptyPositionIdentification>
             <positionOnList>6</positionOnList>
-            <candidateReferenceOnPosition>99.06</candidateReferenceOnPosition>
-            <candidateTextOnPosition>
-              <candidateTextInfo>
+            <emptyPositionTextInfo>
+              <positionText>
                 <language>de</language>
-                <candidateText>Kein Name ausgewählt</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Kein Name ausgewählt</positionTextShort>
+                <positionTextLong>Kein Name ausgewählt</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>fr</language>
-                <candidateText>Aucun nom sélectionné</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Aucun nom sélectionné</positionTextShort>
+                <positionTextLong>Aucun nom sélectionné</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>it</language>
-                <candidateText>Nessun nominativo selezionato</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Nessun nominativo selezionato</positionTextShort>
+                <positionTextLong>Nessun nominativo selezionato</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>rm</language>
-                <candidateText>Nagin num selecziunà</candidateText>
-              </candidateTextInfo>
-            </candidateTextOnPosition>
-          </candidatePosition>
-          <displayListLine1>
-            <displayLineInfo>
-              <language>de</language>
-              <displayLineText>99 Wahlzettel ohne Parteibezeichnung</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>fr</language>
-              <displayLineText>99 Wahlzettel ohne Parteibezeichnung</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>it</language>
-              <displayLineText>99 Wahlzettel ohne Parteibezeichnung</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>rm</language>
-              <displayLineText>99 Wahlzettel ohne Parteibezeichnung</displayLineText>
-            </displayLineInfo>
-          </displayListLine1>
-        </list>
+                <positionTextShort>Nagin num selecziunà</positionTextShort>
+                <positionTextLong>Nagin num selecziunà</positionTextLong>
+              </positionText>
+            </emptyPositionTextInfo>
+          </emptyPosition>
+        </emptyList>
         <listUnion>
           <listUnionIdentification>9bf162c8-0fc3-41ab-8aa3-2bde4d8cd26a</listUnionIdentification>
           <listUnionDescription>
@@ -3249,7 +3244,7 @@
             </displayLineInfo>
           </displayCandidateLine2>
         </candidate>
-        <list>
+        <emptyList>
           <listIdentification>ca127938-5e2f-372f-8a4e-a0cb1da35b3b</listIdentification>
           <listIndentureNumber>99</listIndentureNumber>
           <listDescription>
@@ -3275,52 +3270,58 @@
             </listDescriptionInfo>
           </listDescription>
           <listOrderOfPrecedence>99</listOrderOfPrecedence>
-          <listEmpty>true</listEmpty>
-          <candidatePosition>
-            <candidateListIdentification>1cde3adc-d3b8-3077-95b4-21ac2958a8fe</candidateListIdentification>
+          <emptyPosition>
+            <emptyPositionIdentification>1cde3adc-d3b8-3077-95b4-21ac2958a8fe</emptyPositionIdentification>
             <positionOnList>1</positionOnList>
-            <candidateReferenceOnPosition>99.01</candidateReferenceOnPosition>
-            <candidateTextOnPosition>
-              <candidateTextInfo>
+            <emptyPositionTextInfo>
+              <positionText>
                 <language>de</language>
-                <candidateText>Kein Name ausgewählt</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Kein Name ausgewählt</positionTextShort>
+                <positionTextLong>Kein Name ausgewählt</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>fr</language>
-                <candidateText>Aucun nom sélectionné</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Aucun nom sélectionné</positionTextShort>
+                <positionTextLong>Aucun nom sélectionné</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>it</language>
-                <candidateText>Nessun nominativo selezionato</candidateText>
-              </candidateTextInfo>
-              <candidateTextInfo>
+                <positionTextShort>Nessun nominativo selezionato</positionTextShort>
+                <positionTextLong>Nessun nominativo selezionato</positionTextLong>
+              </positionText>
+              <positionText>
                 <language>rm</language>
-                <candidateText>Nagin num selecziunà</candidateText>
-              </candidateTextInfo>
-            </candidateTextOnPosition>
-          </candidatePosition>
-          <displayListLine1>
-            <displayLineInfo>
-              <language>de</language>
-              <displayLineText>99 Leere Liste</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>fr</language>
-              <displayLineText>99 Leere Liste</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>it</language>
-              <displayLineText>99 Leere Liste</displayLineText>
-            </displayLineInfo>
-            <displayLineInfo>
-              <language>rm</language>
-              <displayLineText>99 Leere Liste</displayLineText>
-            </displayLineInfo>
-          </displayListLine1>
-        </list>
+                <positionTextShort>Nagin num selecziunà</positionTextShort>
+                <positionTextLong>Nagin num selecziunà</positionTextLong>
+              </positionText>
+            </emptyPositionTextInfo>
+          </emptyPosition>
+        </emptyList>
         <writeInCandidate>
           <writeInCandidateIdentification>f71ffce9-78c9-3621-895b-aebcc0849ad1</writeInCandidateIdentification>
           <position>1</position>
+          <returnCodeWriteInDescriptionInfo>
+            <positionText>
+              <language>de</language>
+              <positionTextShort>Return Code Write-In description</positionTextShort>
+              <positionTextLong>Return Code Write-In description</positionTextLong>
+            </positionText>
+            <positionText>
+              <language>fr</language>
+              <positionTextShort>Return Code Write-In description</positionTextShort>
+              <positionTextLong>Return Code Write-In description</positionTextLong>
+            </positionText>
+            <positionText>
+              <language>it</language>
+              <positionTextShort>Return Code Write-In description</positionTextShort>
+              <positionTextLong>Return Code Write-In description</positionTextLong>
+            </positionText>
+            <positionText>
+              <language>rm</language>
+              <positionTextShort>Return Code Write-In description</positionTextShort>
+              <positionTextLong>Return Code Write-In description</positionTextLong>
+            </positionText>
+          </returnCodeWriteInDescriptionInfo>
         </writeInCandidate>
       </electionInformation>
     </electionGroupBallot>
@@ -4381,5 +4382,5 @@
       <voterType>SWISSABROAD</voterType>
     </voter>
   </register>
-  <signature>S8fqxpd8YEopfX36xMlUvNqnrFpbKp8W/1Rot+LWKCLN1PvxamOrpCkJZTGrhO6RuaxrbA9jG/IyK61nsHo7mVl3rPo541hzFxH/81tWXchOCOVJRPTNnpjC2WvU56cWqRxiO/nqxgIO91cHmCJ/TIBsEW3koMVfKD7jTKGcn66qhAbNg3i7a0rCy5jHAqSknv9Q/QoJcZOmYdQZJuFwFsvZXZLX0wWGf2Q7m6WdSDEAzRSD/PQo3u15uyqlDi7mSMan8p5HflSzyt5J+sI63lX+xJchn09iKf91kRwt1R+9KLoC81EK59uxA6Ndpm7uNRfXsAqV3N39IzJKQMh2ghf6sGM64dwBC2sS9csZrgRdEK+9ee6ebennykpQn+sv1Dq2z01TyIs4dRN4UOA3oy2BtxcmrBaDb9/eAr7IwHLQGVBhbV993vDjUa33W8Aw9DQL1UrYIAjKjJqhvpw4B68gXGjfylvbAPceFXcB37lu8ahTEdg0s3qMpf6bhG5/</signature>
+  <signature>nt4Ak2JKMcEDPmJkUwtmUQL08l+dcxn0ePWeHiMBKMFaUHqFyC1zDKXYCkZ2m1RNLAqw7mLi6EmfVNnnvjGrB/qBTebqjuCkYLoq5gL57zav11etNGySaUZSw08Eoq1R850jWbLO3o5pdjypNCBHObwv07jhZxpIoZRb225s8/KLCBNtnkQlsMQIFJX82nVLWQxaGVldLTy8AZjWiAU2Mi2gDgFOtCnyFICFZdMjK8G40qZxq31arRPRpj6mXxz02vLSiEYJnwuooWeSdwjK8BYVadQsw3NTG3ZeLJdidbCRi2JIJ18nt1XGKmc78c6da2SnLJp5+9xAngFhyHqygchCx6ubmt7k6pyVPRIraZbgp6FaCHhXBniyZ11ORv2w+A19pSSh7dDuSCF73OpS21DpkiCFLBEW+e+ZzIZn6FhrB1D/EiXdA9NwmsohUfxTwVmDJOp1lhk8nEa7Gwbh79AADSeGgJOUeBHzGw/nKI9GLtxHyJULs3mhFkaZP4yc</signature>
 </configuration>
