@@ -109,8 +109,8 @@ prepare_verifier() {
   sed -i "s|^#dataset\.unzip\.location=$|dataset\.unzip\.location=${PC_VERIFIER_WORKSPACE}|g" "$PC_VERIFIER_APPLICATION_PROPERTIES_FILE"
   PC_VERIFIER_DIRECT_TRUST_PATH="$PC_VERIFIER_DIRECT_TRUST/local_direct_trust_keystore_verifier.p12"
   PC_VERIFIER_DIRECT_TRUST_PWD_PATH="$PC_VERIFIER_DIRECT_TRUST/local_direct_trust_pw_verifier.txt"
-  sed -i "s|./direct-trust/public_keys_keystore_verifier\.p12|${PC_VERIFIER_DIRECT_TRUST_PATH}|g" "$PC_VERIFIER_APPLICATION_PROPERTIES_FILE"
-  sed -i "s|./direct-trust/public_keys_keystore_verifier_pw\.txt|${PC_VERIFIER_DIRECT_TRUST_PWD_PATH}|g" "$PC_VERIFIER_APPLICATION_PROPERTIES_FILE"
+  sed -i "s|./direct-trust/local_direct_trust_keystore_verifier\.p12|${PC_VERIFIER_DIRECT_TRUST_PATH}|g" "$PC_VERIFIER_APPLICATION_PROPERTIES_FILE"
+  sed -i "s|./direct-trust/local_direct_trust_pw_verifier\.txt|${PC_VERIFIER_DIRECT_TRUST_PWD_PATH}|g" "$PC_VERIFIER_APPLICATION_PROPERTIES_FILE"
 
   info "Removing originally extracted Verifier assembly..."
   rm -rf "$DIR_VERIFIER"
