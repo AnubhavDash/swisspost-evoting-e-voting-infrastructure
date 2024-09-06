@@ -48,7 +48,7 @@ services:
       - "6016:6016"
       - "8016:8016"
     volumes:
-      - ./testdata/voting-server/direct-trust/:/home/evote/keystore/
+      - ./testdata/direct-trust/voting-server/:/home/evote/keystore/
     oom_kill_disable: true
 
   voter-portal:
@@ -70,8 +70,8 @@ services:
     ports:
       - "7000:7000"
     volumes:
-      - ./testdata/voter-portal/portalConfig.json:/usr/local/apache2/htdocs/vote/assets/configuration/portalConfig.json
-      - ./testdata/voter-portal/httpd.conf:/usr/local/apache2/conf/httpd.conf
+      - ./voter-portal/portalConfig.json:/usr/local/apache2/htdocs/vote/assets/configuration/portalConfig.json
+      - ./voter-portal/httpd.conf:/usr/local/apache2/conf/httpd.conf
     oom_kill_disable: true
 
   message-broker-1:
@@ -161,7 +161,7 @@ services:
       - "6025:6025"
       - "8025:8025"
     volumes:
-      - ./testdata/control-component/direct-trust/control_component_1/:/home/evote/keystore/
+      - ./testdata/direct-trust/control-component/control_component_1/:/home/evote/keystore/
     mem_limit: 1024m
     memswap_limit: 2048m
     oom_kill_disable: true
@@ -201,7 +201,7 @@ services:
       - "6026:6025"
       - "8026:8025"
     volumes:
-      - ./testdata/control-component/direct-trust/control_component_2/:/home/evote/keystore/
+      - ./testdata/direct-trust/control-component/control_component_2/:/home/evote/keystore/
     mem_limit: 1024m
     memswap_limit: 2048m
     oom_kill_disable: true
@@ -241,7 +241,7 @@ services:
       - "6027:6025"
       - "8027:8025"
     volumes:
-      - ./testdata/control-component/direct-trust/control_component_3/:/home/evote/keystore/
+      - ./testdata/direct-trust/control-component/control_component_3/:/home/evote/keystore/
     mem_limit: 1024m
     memswap_limit: 2048m
     oom_kill_disable: true
@@ -281,7 +281,7 @@ services:
       - "6028:6025"
       - "8028:8025"
     volumes:
-      - ./testdata/control-component/direct-trust/control_component_4/:/home/evote/keystore/
+      - ./testdata/direct-trust/control-component/control_component_4/:/home/evote/keystore/
     mem_limit: 1024m
     memswap_limit: 2048m
     oom_kill_disable: true

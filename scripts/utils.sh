@@ -47,7 +47,7 @@ prompt_for_deletion() {
 
 reset_test_data() {
   rm -rf "${EVOTING_INFRASTRUCTURE_HOME}"/docker-compose/testdata
-  cp -r "${EVOTING_INFRASTRUCTURE_HOME}"/testdata "${EVOTING_INFRASTRUCTURE_HOME}"/docker-compose/testdata
+  cp -r "${EVOTING_TESTDATA_HOME}" "${EVOTING_INFRASTRUCTURE_HOME}"/docker-compose/testdata
   mkdir -p "$EVOTING_INFRASTRUCTURE_HOME"/docker-compose/testdata/message-broker
   find "$EVOTING_HOME/message-broker/" -type d -name "node*" -exec cp -r {}  "$EVOTING_INFRASTRUCTURE_HOME"/docker-compose/testdata/message-broker \;
 }
