@@ -13,8 +13,12 @@
         "value": "ONLINE_WORKSPACE_TO_REPLACE"
       },
       {
-        "key": "voter.portal.host",
+        "key": "voter-portal.host",
         "value": "http://localhost:7000"
+      },
+      {
+        "key": "voting-server.host",
+        "value": "http://localhost:8016"
       },
       {
         "key": "role.isSetup",
