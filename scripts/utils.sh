@@ -24,7 +24,7 @@ error() {
 }
 
 open_explorer() {
-  (CURRENT_DIR=$(pw)d
+  (CURRENT_DIR=$(pwd)
   cd "${DIR}" || exit 1
   explorer .
   cd "${CURRENT_DIR}")  || exit 1 &
