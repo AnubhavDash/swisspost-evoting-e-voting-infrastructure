@@ -1,7 +1,7 @@
 [
   {
     "id": 0,
-    "mode": "TALLY",
+    "mode": "SETUP",
     "defaultWorkspace": false,
     "properties": [
       {
@@ -10,27 +10,31 @@
       },
       {
         "key": "sdm.workspace",
-        "value": "TALLY_WORKSPACE_TO_REPLACE"
-      },
-      {
-        "key": "voter.portal.enabled",
-        "value": "false"
-      },
-      {
-        "key": "voter.portal.host",
-        "value": "http://dummy"
+        "value": "SETUP_WORKSPACE_TO_REPLACE"
       },
       {
         "key": "role.isSetup",
-        "value": "false"
-      },
-      {
-        "key": "role.isTally",
         "value": "true"
       },
       {
+        "key": "role.isTally",
+        "value": "false"
+      },
+      {
         "key": "server.port",
-        "value": "8091"
+        "value": "8090"
+      },
+      {
+        "key": "sdm.output.folder.path",
+        "value": "OUTPUT_PATH_TO_REPLACE"
+      },
+      {
+        "key": "sdm.external.configuration.folder.path",
+        "value": "EXTERNAL_CONFIGURATION_PATH_TO_REPLACE"
+      },
+      {
+        "key": "sdm.output.print.folder.path",
+        "value": "OUTPUT_PRINT_PATH_TO_REPLACE"
       },
       {
         "key": "sdm.output.verifier.folder.path",
@@ -49,12 +53,16 @@
         "value": "LongPassword_Encryption1"
       },
       {
+        "key": "choiceCodeGenerationChunkSize",
+        "value": "20"
+      },
+      {
         "key": "direct.trust.keystore.location",
-        "value": "DIRECT_TRUST_TALLY_PATH_TO_REPLACE"
+        "value": "DIRECT_TRUST_SETUP_PATH_TO_REPLACE"
       },
       {
         "key": "direct.trust.keystore.password.location",
-        "value": "DIRECT_TRUST_PWD_TALLY_PATH_TO_REPLACE"
+        "value": "DIRECT_TRUST_PWD_SETUP_PATH_TO_REPLACE"
       }
     ]
   }

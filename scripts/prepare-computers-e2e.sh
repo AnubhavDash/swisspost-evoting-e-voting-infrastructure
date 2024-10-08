@@ -121,26 +121,26 @@ info "Preparing computers to perform an end-to-end. Please wait..."
 
 ${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-online.sh \
 --path "${DIR}" \
---debug-config "${EVOTING_INFRASTRUCTURE_HOME}/testdata/secure-data-manager-online/electron/debug-config.json" \
+--debug-config "${EVOTING_INFRASTRUCTURE_HOME}/electron/secure-data-manager-online/debug-config.json" \
 --secure-data-manager "$(cygpath.exe --mixed -a $EVOTING_HOME)/secure-data-manager/secure-data-manager-packaging/target/secure-data-manager-package-*.zip" \
---seed "_EE_$(grep -A1 '"key": "sdm\.election\.event\.seed"' "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-online/electron/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
---settings "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-online/electron/settings.json" \
+--seed "_EE_$(grep -A1 '"key": "sdm\.election\.event\.seed"' "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-online/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
+--settings "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-online/settings.json" \
 --stop-docker \
 --create-shortcuts \
 --skip-delete-unzip-sdm
 
 ${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-setup.sh \
 --path "${DIR}" \
---debug-config "${EVOTING_INFRASTRUCTURE_HOME}/testdata/secure-data-manager-setup/electron/debug-config.json" \
+--debug-config "${EVOTING_INFRASTRUCTURE_HOME}/electron/secure-data-manager-setup/debug-config.json" \
 --secure-data-manager "$(cygpath.exe --mixed -a $EVOTING_HOME)/secure-data-manager/secure-data-manager-packaging/target/secure-data-manager-package-*.zip" \
 --data-integration-service "$(cygpath.exe --mixed -a $DATA_INTEGRATION_SERVICE_HOME)/target/data-integration-service-*.zip" \
---seed "_EE_$(grep -A1 '"key": "sdm\.election\.event\.seed"' "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-setup/electron/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
---settings "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-setup/electron/settings.json" \
---secure-data-manager-direct-trust-keystore "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-setup/direct-trust/local_direct_trust_keystore_sdm_config.p12" \
---secure-data-manager-direct-trust-password "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-setup/direct-trust/local_direct_trust_pw_sdm_config.txt" \
---data-integration-service-direct-trust-keystore "$EVOTING_INFRASTRUCTURE_HOME/testdata/canton/direct-trust/local_direct_trust_keystore_canton.p12" \
---data-integration-service-direct-trust-password "$EVOTING_INFRASTRUCTURE_HOME/testdata/canton/direct-trust/local_direct_trust_pw_canton.txt" \
---copy-dis-data "$EVOTING_INFRASTRUCTURE_HOME/testdata/tools/DIS/$DATASET" \
+--seed "_EE_$(grep -A1 '"key": "sdm\.election\.event\.seed"' "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-setup/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
+--settings "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-setup/settings.json" \
+--secure-data-manager-direct-trust-keystore "$EVOTING_TESTDATA_HOME/direct-trust/secure-data-manager-setup/local_direct_trust_keystore_sdm_config.p12" \
+--secure-data-manager-direct-trust-password "$EVOTING_TESTDATA_HOME/direct-trust/secure-data-manager-setup/local_direct_trust_pw_sdm_config.txt" \
+--data-integration-service-direct-trust-keystore "$EVOTING_TESTDATA_HOME/direct-trust/canton/local_direct_trust_keystore_canton.p12" \
+--data-integration-service-direct-trust-password "$EVOTING_TESTDATA_HOME/direct-trust/canton/local_direct_trust_pw_canton.txt" \
+--copy-dis-data "${EVOTING_TESTDATA_HOME}/data-integration-service/$DATASET" \
 --stop-docker \
 --create-shortcuts \
 --skip-unzip-sdm \
@@ -148,12 +148,12 @@ ${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-setup.sh \
 
 ${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-tally.sh \
 --path "${DIR}" \
---debug-config "${EVOTING_INFRASTRUCTURE_HOME}/testdata/secure-data-manager-tally/electron/debug-config.json" \
+--debug-config "${EVOTING_INFRASTRUCTURE_HOME}/electron/secure-data-manager-tally/debug-config.json" \
 --secure-data-manager "$(cygpath.exe --mixed -a $EVOTING_HOME)/secure-data-manager/secure-data-manager-packaging/target/secure-data-manager-package-*.zip" \
---seed "_EE_$(grep -A1 '"key": "sdm\.election\.event\.seed"' "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-tally/electron/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
---settings "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-tally/electron/settings.json" \
---direct-trust-keystore "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-tally/direct-trust/local_direct_trust_keystore_sdm_tally.p12" \
---direct-trust-password "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-tally/direct-trust/local_direct_trust_pw_sdm_tally.txt" \
+--seed "_EE_$(grep -A1 '"key": "sdm\.election\.event\.seed"' "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-tally/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
+--settings "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-tally/settings.json" \
+--direct-trust-keystore "$EVOTING_TESTDATA_HOME/direct-trust/secure-data-manager-tally/local_direct_trust_keystore_sdm_tally.p12" \
+--direct-trust-password "$EVOTING_TESTDATA_HOME/direct-trust/secure-data-manager-tally/local_direct_trust_pw_sdm_tally.txt" \
 --stop-docker \
 --create-shortcuts \
 --skip-unzip-sdm
@@ -161,9 +161,9 @@ ${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-tally.sh \
 ${EVOTING_INFRASTRUCTURE_HOME}/scripts/prepare-pc-verifier.sh \
 --path "${DIR}" \
 --verifier "$(cygpath.exe --mixed -a "$VERIFIER_HOME")/verifier-assembly/target/verifier-assembly-*.zip" \
---decryption-password "$(grep -A1 '"key": "verifier\.export\.zip.password"' "$EVOTING_INFRASTRUCTURE_HOME/testdata/secure-data-manager-tally/electron/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
---direct-trust-keystore "$EVOTING_INFRASTRUCTURE_HOME/testdata/verifier/direct-trust/local_direct_trust_keystore_verifier.p12" \
---direct-trust-password "$EVOTING_INFRASTRUCTURE_HOME/testdata/verifier/direct-trust/local_direct_trust_pw_verifier.txt" \
+--decryption-password "$(grep -A1 '"key": "verifier\.export\.zip.password"' "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-tally/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
+--direct-trust-keystore "$EVOTING_TESTDATA_HOME/direct-trust/verifier/local_direct_trust_keystore_verifier.p12" \
+--direct-trust-password "$EVOTING_TESTDATA_HOME/direct-trust/verifier/local_direct_trust_pw_verifier.txt" \
 --create-shortcuts
 
 info "Computers are now ready to perform an end-to-end test."
