@@ -55,15 +55,15 @@
 				<electionRulesExplanation>
 					<displayLineInfo>
 						<language>de</language>
-						<displayLineText>Wählen Sie eine(n) der Kandidat(inn)en aus der Hauptwahl</displayLineText>
+						<displayLineText>Wählen Sie eine Kandidatin oder einen Kandidaten aus der Hauptwahl</displayLineText>
 					</displayLineInfo>
 					<displayLineInfo>
 						<language>fr</language>
-						<displayLineText>Choisissez un(e) des candidat(e)s de l'élection principale</displayLineText>
+						<displayLineText>Choisissez une candidate ou un candidate de l'élection primaire</displayLineText>
 					</displayLineInfo>
 					<displayLineInfo>
 						<language>it</language>
-						<displayLineText>Scegliere uno dei candidati delle elezioni principali</displayLineText>
+						<displayLineText>Scegliere uno dei candidati delle elezioni primaria</displayLineText>
 					</displayLineInfo>
 					<displayLineInfo>
 						<language>rm</language>

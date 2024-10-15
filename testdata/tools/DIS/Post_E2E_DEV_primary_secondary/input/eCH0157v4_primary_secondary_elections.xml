@@ -29,11 +29,11 @@
         </eCH-0155:contestDescriptionInfo>
         <eCH-0155:contestDescriptionInfo>
           <eCH-0155:language>it</eCH-0155:language>
-          <eCH-0155:contestDescription>Esempio di elezione con elezione principale e secondaria</eCH-0155:contestDescription>
+          <eCH-0155:contestDescription>Esempio di elezione con elezione primaria e secondaria</eCH-0155:contestDescription>
         </eCH-0155:contestDescriptionInfo>
         <eCH-0155:contestDescriptionInfo>
           <eCH-0155:language>rm</eCH-0155:language>
-          <eCH-0155:contestDescription>Elecziun d'exempel cun elecziun principala ed accessorica</eCH-0155:contestDescription>
+          <eCH-0155:contestDescription>Elecziun d'exempel cun elecziun principala ed secundara</eCH-0155:contestDescription>
         </eCH-0155:contestDescriptionInfo>
       </eCH-0155:contestDescription>
     </eCH-0157:contest>
@@ -47,18 +47,18 @@
         </eCH-0155:electionDescriptionInfo>
         <eCH-0155:electionDescriptionInfo>
           <eCH-0155:language>fr</eCH-0155:language>
-          <eCH-0155:electionDescriptionShort>Election principale et élection secondaire</eCH-0155:electionDescriptionShort>
-          <eCH-0155:electionDescription>Exemple d'élection avec élection principale et élection secondaire</eCH-0155:electionDescription>
+          <eCH-0155:electionDescriptionShort>Election primaire et élection secondaire</eCH-0155:electionDescriptionShort>
+          <eCH-0155:electionDescription>Exemple d'élection avec élection primaire et élection secondaire</eCH-0155:electionDescription>
         </eCH-0155:electionDescriptionInfo>
         <eCH-0155:electionDescriptionInfo>
           <eCH-0155:language>it</eCH-0155:language>
-          <eCH-0155:electionDescriptionShort>Elezione principale e secondaria</eCH-0155:electionDescriptionShort>
-          <eCH-0155:electionDescription>Esempio di elezione con elezione principale e secondaria</eCH-0155:electionDescription>
+          <eCH-0155:electionDescriptionShort>Elezione primaria e secondaria</eCH-0155:electionDescriptionShort>
+          <eCH-0155:electionDescription>Esempio di elezione con elezione primaria e secondaria</eCH-0155:electionDescription>
         </eCH-0155:electionDescriptionInfo>
         <eCH-0155:electionDescriptionInfo>
           <eCH-0155:language>rm</eCH-0155:language>
           <eCH-0155:electionDescriptionShort>Elecziun principala ed accessorica</eCH-0155:electionDescriptionShort>
-          <eCH-0155:electionDescription>Elecziun d'exempel cun elecziun principala ed accessorica</eCH-0155:electionDescription>
+          <eCH-0155:electionDescription>Elecziun d'exempel cun elecziun principala ed secundara</eCH-0155:electionDescription>
         </eCH-0155:electionDescriptionInfo>
       </eCH-0157:electionGroupDescription>
       <eCH-0157:domainOfInfluenceIdentification>doid-ct1-mu</eCH-0157:domainOfInfluenceIdentification>
