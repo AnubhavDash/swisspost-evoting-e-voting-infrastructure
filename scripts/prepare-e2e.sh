@@ -12,7 +12,7 @@ source "$EVOTING_INFRASTRUCTURE_HOME"/scripts/copy-evoting-version-in-env-file.s
 source "${EVOTING_INFRASTRUCTURE_HOME}"/scripts/utils.sh
 
 define_compose_file_options() {
-  composeFileOptions="-f ${EVOTING_INFRASTRUCTURE_HOME}/docker-compose/docker-compose.common.yml"
+  composeFileOptions="-f ${EVOTING_INFRASTRUCTURE_HOME}/docker-compose/docker-compose.common.yml -f ${EVOTING_INFRASTRUCTURE_HOME}/docker-compose/docker-compose.postgres.yml"
 }
 
 rebuild_service_images() {
