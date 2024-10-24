@@ -35,7 +35,7 @@ SDM_DIRECT_TRUST_PASSWORD=''
 DIS_DIRECT_TRUST_KEYSTORE=''
 DIS_DIRECT_TRUST_PASSWORD=''
 DIS_ELECTION_DATA_FOLDER=''
-STOP_DOCKER=false
+STOP_CONTAINER=false
 CREATE_SHORTCUTS=false
 SKIP_UNZIP_SDM=false
 SKIP_DELETE_UNZIP_SDM=false
@@ -158,25 +158,24 @@ prepare_secure_data_manager() {
   cp "$SETTINGS_JSON" "$PC_SETUP_SDM/resources/app/electron"
 
   PC_SETUP_SETTINGS_FILE="$PC_SETUP_SDM/resources/app/electron/settings.json"
-  sed -i "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_SDM_OUTPUT\"#" "$PC_SETUP_SETTINGS_FILE"
-  sed -i "s#\"value\": \"EXTERNAL_CONFIGURATION_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_DIS_OUTPUT\"#" "$PC_SETUP_SETTINGS_FILE"
-  sed -i "s#\"value\": \"OUTPUT_PRINT_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_PRINT_OUTPUT\"#" "$PC_SETUP_SETTINGS_FILE"
-  sed -i "s#\"value\": \"OUTPUT_VERIFIER_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_VERIFIER_OUTPUT\"#" "$PC_SETUP_SETTINGS_FILE"
-  sed -i "s#\"value\": \"SETUP_WORKSPACE_TO_REPLACE\"#\"value\": \"$PC_SETUP_SDM_WORKSPACE\"#" "$PC_SETUP_SETTINGS_FILE"
-  PC_SETUP_DIRECT_TRUST_SETUP_PATH="$PC_SETUP_DIRECT_TRUST_SETUP/local_direct_trust_keystore_sdm_config.p12"
-  PC_SETUP_DIRECT_TRUST_PWD_SETUP_PATH="$PC_SETUP_DIRECT_TRUST_SETUP/local_direct_trust_pw_sdm_config.txt"
-  sed -i "s#\"value\": \"DIRECT_TRUST_SETUP_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_DIRECT_TRUST_SETUP_PATH\"#" "$PC_SETUP_SETTINGS_FILE"
-  sed -i "s#\"value\": \"DIRECT_TRUST_PWD_SETUP_PATH_TO_REPLACE\"#\"value\": \"$PC_SETUP_DIRECT_TRUST_PWD_SETUP_PATH\"#" "$PC_SETUP_SETTINGS_FILE"
+  sed -i "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_SDM_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
+  sed -i "s#\"value\": \"EXTERNAL_CONFIGURATION_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_DIS_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
+  sed -i "s#\"value\": \"OUTPUT_PRINT_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_PRINT_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
+  sed -i "s#\"value\": \"OUTPUT_VERIFIER_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_VERIFIER_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
+  sed -i "s#\"value\": \"SETUP_WORKSPACE_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_SDM_WORKSPACE)\"#" "$PC_SETUP_SETTINGS_FILE"
+  sed -i "s#\"value\": \"DIRECT_TRUST_SETUP_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_DIRECT_TRUST_SETUP/local_direct_trust_keystore_sdm_config.p12)\"#" "$PC_SETUP_SETTINGS_FILE"
+  sed -i "s#\"value\": \"DIRECT_TRUST_PWD_SETUP_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_DIRECT_TRUST_SETUP/local_direct_trust_pw_sdm_config.txt)\"#" "$PC_SETUP_SETTINGS_FILE"
+
 
   if [ "$SKIP_DELETE_UNZIP_SDM" = false ] ; then
     info "Removing originally extracted Secure Data Manager package..."
     rm -rf "$DIR_SDM"
   fi
 
-  if [ "$STOP_DOCKER" = true ] ; then
+  if [ "$STOP_CONTAINER" = true ] ; then
     # Stop Secure Data Manager dockerized instance if exist.
-    info "Stopping Docker Secure Data Manager setup container..."
-    docker stop secure-data-manager-setup > /dev/null 2>&1 || true
+    info "Stopping Docker Secure Data Manager setup..."
+    kubectl -n local scale --replicas=0 deployment/secure-data-manager-setup > /dev/null 2>&1 || true
   fi
 
   create_secure_data_manager_shortcut
@@ -237,21 +236,21 @@ prepare_data_integration_service() {
   PC_SETUP_DATA_INTEGRATION_SERVICE="$PC_SETUP/$DATA_INTEGRATION_SERVICE"
   cp -R "$DIR_DIS" "$PC_SETUP"
 
-  PC_SETUP_DIRECT_TRUST_CANTON_PATH="$PC_SETUP_DIRECT_TRUST_CANTON/local_direct_trust_keystore_canton.p12"
-  PC_SETUP_DIRECT_TRUST_CANTON_PWD_PATH="$PC_SETUP_DIRECT_TRUST_CANTON/local_direct_trust_pw_canton.txt"
-
   {
-    echo "direct.trust.keystore.location.canton=$PC_SETUP_DIRECT_TRUST_CANTON_PATH"
-    echo "direct.trust.keystore.password.location.canton=$PC_SETUP_DIRECT_TRUST_CANTON_PWD_PATH"
-    echo "directory.source=$PC_SETUP_DIS_INPUT"
-    echo "directory.target=$PC_SETUP_DIS_OUTPUT"
+    echo "direct.trust.keystore.location.canton=$(path2win $PC_SETUP_DIRECT_TRUST_CANTON/local_direct_trust_keystore_canton.p12)"
+    echo "direct.trust.keystore.password.location.canton=$(path2win $PC_SETUP_DIRECT_TRUST_CANTON/local_direct_trust_pw_canton.txt)"
+    echo "directory.source=$(path2win $PC_SETUP_DIS_INPUT)"
+    echo "directory.target=$(path2win $PC_SETUP_DIS_OUTPUT)"
     echo "bypass.checkConsistency.dates=true"
   } >> "$PC_SETUP_DATA_INTEGRATION_SERVICE"/application.properties
 
   RUN_DATA_INTEGRATION_SERVICE_BAT="run-data-integration-service.bat"
 
   {
-    echo "$PC_SETUP_DATA_INTEGRATION_SERVICE/embedded-jre/bin/java.exe -jar $(ls $PC_SETUP_DATA_INTEGRATION_SERVICE/data-integration-service-*.jar) --spring.config.location=$PC_SETUP_DATA_INTEGRATION_SERVICE/application.properties"
+    JRE_PATH="$(path2win $PC_SETUP_DATA_INTEGRATION_SERVICE/embedded-jre/bin/java.exe)"
+    JAR_PATH="$(path2win $(ls $PC_SETUP_DATA_INTEGRATION_SERVICE/data-integration-service-*.jar))"
+
+    echo "$JRE_PATH -jar $JAR_PATH"
   } >> "$PC_SETUP_DATA_INTEGRATION_SERVICE/$RUN_DATA_INTEGRATION_SERVICE_BAT"
 
   info "Removing originally extracted Data Integration Service assembly..."
@@ -267,22 +266,22 @@ prepare_data_integration_service() {
 while [[ $# -gt 0 ]]; do
   case $1 in
     --debug-config)
-      DEBUG_CONFIG="$2"
+      DEBUG_CONFIG=$(path2msys "$2")
       shift
       shift
       ;;
     --path)
-      DIR=$(cygpath.exe --mixed -a "$2")
+      DIR=$(path2msys "$2")
       shift
       shift
       ;;
     --secure-data-manager)
-      SECURE_DATA_MANAGER_PACKAGE="$2"
+      SECURE_DATA_MANAGER_PACKAGE=$(path2msys "$2")
       shift
       shift
       ;;
     --data-integration-service)
-      DATA_INTEGRATION_SERVICE_PACKAGE="$2"
+      DATA_INTEGRATION_SERVICE_PACKAGE=$(path2msys "$2")
       shift
       shift
       ;;
@@ -292,36 +291,36 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     --settings)
-      SETTINGS_JSON="$2"
+      SETTINGS_JSON=$(path2msys "$2")
       shift
       shift
       ;;
     --secure-data-manager-direct-trust-keystore)
-      SDM_DIRECT_TRUST_KEYSTORE="$2"
+      SDM_DIRECT_TRUST_KEYSTORE=$(path2msys "$2")
       shift
       shift
       ;;
     --secure-data-manager-direct-trust-password)
-      SDM_DIRECT_TRUST_PASSWORD="$2"
+      SDM_DIRECT_TRUST_PASSWORD=$(path2msys "$2")
       shift
       shift
       ;;
     --data-integration-service-direct-trust-keystore)
-      DIS_DIRECT_TRUST_KEYSTORE="$2"
+      DIS_DIRECT_TRUST_KEYSTORE=$(path2msys "$2")
       shift
       shift
       ;;
     --data-integration-service-direct-trust-password)
-      DIS_DIRECT_TRUST_PASSWORD="$2"
+      DIS_DIRECT_TRUST_PASSWORD=$(path2msys "$2")
       shift
       shift
       ;;
-    --stop-docker)
-      STOP_DOCKER=true
+    --stop-container)
+      STOP_CONTAINER=true
       shift
       ;;
     --copy-dis-data)
-      DIS_ELECTION_DATA_FOLDER="$2"
+      DIS_ELECTION_DATA_FOLDER=$(path2msys "$2")
       shift
       shift
       ;;
@@ -355,7 +354,7 @@ while [[ $# -gt 0 ]]; do
       echo -e '--data-integration-service-direct-trust-keystore [FILE]\t Provide the path to the direct trust keystore file to be used in the Data Integration Service.'
       echo -e '--data-integration-service-direct-trust-password [FILE]\t Provide the path to the direct trust password file to be used in the Data Integration Service.'
       echo -e '--copy-dis-data [DIRECTORY] \t\t\t\t Provide the path to the DIS election event directory to be copied to the Data Integration Service input/output directories.'
-      echo -e '--stop-docker \t\t\t\t\t\t Optional: stop the Docker Secure Data Manager setup container.'
+      echo -e '--stop-container \t\t\t\t\t\t Optional: stop the Secure Data Manager setup container.'
       echo -e '--create-shortcuts \t\t\t\t\t Optional: create shortcuts for the applications in provided path directory.'
       echo -e '--skip-unzip-sdm \t\t\t\t\t Optional: skip the unzip of the Secure Data Manager package.'
       echo -e '--skip-delete-unzip-sdm \t\t\t\t Optional: skip the deletion of the unzipped Secure Data Manager package.'

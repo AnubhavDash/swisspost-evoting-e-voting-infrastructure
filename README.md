@@ -67,7 +67,7 @@ The following table indicates the versions of the e-voting system that can be us
 
 - **Install Docker Desktop on Windows**
 
-  The e-voting end-to-end test environment requires Docker to deploy services in Docker containers. Therefore, you need to install Docker on the
+  The e-voting end-to-end test environment requires Docker and Kubernetes to deploy services in Docker containers. Therefore, you need to install Docker on the
   machine that will run the end-to-end.
 
   Follow the instructions here: [Install Docker Desktop on Windows](https://docs.docker.com/desktop/install/windows-install/)
@@ -120,4 +120,4 @@ http://DOCKER_SERVER_INSTANCE_IP:7000
 
 ## Run an Election Event
 
-In order to carry out an election event, please follow the [Run Election Event-Guide.](docker-compose/Run_Election_Event.md)
+In order to carry out an election event, please follow the [Run Election Event-Guide.](Run_Election_Event.md)

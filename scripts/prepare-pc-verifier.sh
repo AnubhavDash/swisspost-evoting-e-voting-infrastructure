@@ -105,12 +105,12 @@ prepare_verifier() {
   cp -R "$DIR_VERIFIER" "$PC_VERIFIER"
 
   PC_VERIFIER_APPLICATION_YAML_FILE="$PC_VERIFIER_VERIFIER/resources/application.yaml"
+  sed -i "/^#dataset:/,/^#.*location:.*$/{s|^#||;s|location:.*|location: $(path2win $PC_VERIFIER_WORKSPACE)|}" "$PC_VERIFIER_APPLICATION_YAML_FILE"
   sed -i "s|password: # example: LongPassword_Encryption1|password: $DECRYPTION_PASSWORD|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
-  sed -i "/^#dataset:/,/^#.*location:.*$/{s|^#||;s|location:.*|location: ${PC_VERIFIER_WORKSPACE}|}" "$PC_VERIFIER_APPLICATION_YAML_FILE"
-  PC_VERIFIER_DIRECT_TRUST_PATH="$PC_VERIFIER_DIRECT_TRUST/local_direct_trust_keystore_verifier.p12"
-  PC_VERIFIER_DIRECT_TRUST_PWD_PATH="$PC_VERIFIER_DIRECT_TRUST/local_direct_trust_pw_verifier.txt"
-  sed -i "s|location: # example: ./direct-trust/local_direct_trust_keystore_verifier.p12|location: ${PC_VERIFIER_DIRECT_TRUST_PATH}|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
-  sed -i "s|location: # example: ./direct-trust/local_direct_trust_pw_verifier.txt|location: ${PC_VERIFIER_DIRECT_TRUST_PWD_PATH}|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+  PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH="$(path2win $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_keystore_verifier.p12)"
+  sed -i "s|location: # example: ./direct-trust/local_direct_trust_keystore_verifier.p12|location: $PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+  PC_VERIFIER_DIRECT_TRUST_PASSWORD_PATH="$(path2win $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_pw_verifier.txt)"
+  sed -i "s|location: # example: ./direct-trust/local_direct_trust_pw_verifier.txt|location: $PC_VERIFIER_DIRECT_TRUST_PASSWORD_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
 
   info "Removing originally extracted Verifier assembly..."
   rm -rf "$DIR_VERIFIER"
@@ -125,12 +125,12 @@ prepare_verifier() {
 while [[ $# -gt 0 ]]; do
   case $1 in
     --path)
-      DIR=$(cygpath.exe --mixed -a "$2")
+      DIR=$(path2msys "$2")
       shift
       shift
       ;;
     --verifier)
-      VERIFIER_PACKAGE="$2"
+      VERIFIER_PACKAGE=$(path2msys "$2")
       shift
       shift
       ;;
@@ -140,12 +140,12 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     --direct-trust-keystore)
-      DIRECT_TRUST_KEYSTORE="$2"
+      DIRECT_TRUST_KEYSTORE=$(path2msys "$2")
       shift
       shift
       ;;
     --direct-trust-password)
-      DIRECT_TRUST_PASSWORD="$2"
+      DIRECT_TRUST_PASSWORD=$(path2msys "$2")
       shift
       shift
       ;;
