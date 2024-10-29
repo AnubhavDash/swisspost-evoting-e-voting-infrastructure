@@ -25,7 +25,7 @@ do
   BRANCH_NAME=$(git -C $GIT_REPOS_PATH rev-parse --abbrev-ref HEAD)
   info "The repository ${BLUE}$REPOS_NAME${RESET} is on the branch ${BLUE}$BRANCH_NAME${RESET}."
 
-  if [[ "$BRANCH_NAME" != "develop" || "$BRANCH_NAME" != "master" ]]; then
+  if [[ "$BRANCH_NAME" != "develop" && "$BRANCH_NAME" != "master" ]]; then
     warn "A custom branch is used."
     USER_MUST_CHECK_REPOS=1
   fi
