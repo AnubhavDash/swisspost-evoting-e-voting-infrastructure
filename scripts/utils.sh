@@ -45,9 +45,36 @@ prompt_for_deletion() {
     esac
 }
 
-reset_test_data() {
-  rm -rf "${EVOTING_INFRASTRUCTURE_HOME}"/docker-compose/testdata
-  cp -r "${EVOTING_INFRASTRUCTURE_HOME}"/testdata "${EVOTING_INFRASTRUCTURE_HOME}"/docker-compose/testdata
-  mkdir -p "$EVOTING_INFRASTRUCTURE_HOME"/docker-compose/testdata/message-broker
-  find "$EVOTING_HOME/message-broker/" -type d -name "node*" -exec cp -r {}  "$EVOTING_INFRASTRUCTURE_HOME"/docker-compose/testdata/message-broker \;
+path2msys() {
+  case "$(uname -s)" in
+      Darwin|Linux)
+        echo "$1"
+        ;;
+      CYGWIN*|MINGW32*|MINGW64*|MSYS*)
+        echo "$(cygpath.exe --mixed -a $1)"
+        ;;
+      *)
+        echo "Unknown system."
+        exit 1
+        ;;
+    esac
+}
+
+path2win() {
+  case "$(uname -s)" in
+      Linux)
+        echo "$(echo "$1" | sed 's|/mnt/\([a-z]\)|\U\1:|')"
+        ;;
+      Darwin)
+        echo "Not implemented yet"
+        exit 1
+        ;;
+      CYGWIN*|MINGW32*|MINGW64*|MSYS*)
+        echo "$1"
+        ;;
+      *)
+        echo "Unknown system."
+        exit 1
+        ;;
+    esac
 }
