@@ -1,7 +1,7 @@
 [
   {
     "id": 0,
-    "mode": "TALLY",
+    "mode": "ONLINE",
     "defaultWorkspace": false,
     "properties": [
       {
@@ -10,7 +10,15 @@
       },
       {
         "key": "sdm.workspace",
-        "value": "TALLY_WORKSPACE_TO_REPLACE"
+        "value": "ONLINE_WORKSPACE_TO_REPLACE"
+      },
+      {
+        "key": "voter.portal.enabled",
+        "value": "true"
+      },
+      {
+        "key": "voter.portal.host",
+        "value": "http://localhost:7000"
       },
       {
         "key": "role.isSetup",
@@ -18,15 +26,15 @@
       },
       {
         "key": "role.isTally",
-        "value": "true"
+        "value": "false"
       },
       {
         "key": "server.port",
-        "value": "8091"
+        "value": "8092"
       },
       {
-        "key": "sdm.output.verifier.folder.path",
-        "value": "OUTPUT_VERIFIER_PATH_TO_REPLACE"
+        "key": "sdm.output.folder.path",
+        "value": "OUTPUT_PATH_TO_REPLACE"
       },
       {
         "key": "import.export.zip.password",
@@ -39,14 +47,6 @@
       {
         "key": "database.password",
         "value": "LongPassword_Encryption1"
-      },
-      {
-        "key": "direct.trust.keystore.location",
-        "value": "DIRECT_TRUST_TALLY_PATH_TO_REPLACE"
-      },
-      {
-        "key": "direct.trust.keystore.password.location",
-        "value": "DIRECT_TRUST_PWD_TALLY_PATH_TO_REPLACE"
       }
     ]
   }

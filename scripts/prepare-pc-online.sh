@@ -20,11 +20,10 @@ DIR=''
 SECURE_DATA_MANAGER_PACKAGE=''
 SEED=''
 SETTINGS_JSON=''
-STOP_CONTAINER=false
+STOP_DOCKER=false
 CREATE_SHORTCUTS=false
 SKIP_UNZIP_SDM=false
 SKIP_DELETE_UNZIP_SDM=false
-HA_PROXY_PORT=''
 
 source "${EVOTING_INFRASTRUCTURE_HOME}"/scripts/utils.sh
 
@@ -114,22 +113,18 @@ prepare_secure_data_manager() {
   cp "$SETTINGS_JSON" "$PC_ONLINE_SDM/resources/app/electron"
 
   PC_ONLINE_SETTINGS_FILE="$PC_ONLINE_SDM/resources/app/electron/settings.json"
-  sed -i "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_OUTPUT)\"#" "$PC_ONLINE_SETTINGS_FILE"
-  sed -i "s#\"value\": \"ONLINE_WORKSPACE_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_WORKSPACE)\"#" "$PC_ONLINE_SETTINGS_FILE"
-  if [ -n "$HA_PROXY_PORT" ]; then
-    sed -i "s#localhost:7000#localhost:$HA_PROXY_PORT#" "$PC_ONLINE_SETTINGS_FILE"
-    sed -i "s#localhost:8016#localhost:$HA_PROXY_PORT#" "$PC_ONLINE_SETTINGS_FILE"
-  fi
+  sed -i "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$PC_ONLINE_OUTPUT\"#" "$PC_ONLINE_SETTINGS_FILE"
+  sed -i "s#\"value\": \"ONLINE_WORKSPACE_TO_REPLACE\"#\"value\": \"$PC_ONLINE_WORKSPACE\"#" "$PC_ONLINE_SETTINGS_FILE"
 
   if [ "$SKIP_DELETE_UNZIP_SDM" = false ] ; then
     info "Removing originally extracted Secure Data Manager package..."
     rm -rf "$DIR_SDM"
   fi
 
-  if [ "$STOP_CONTAINER" = true ] ; then
+  if [ "$STOP_DOCKER" = true ] ; then
     # Stop Secure Data Manager dockerized instance if exist.
-    info "Stopping Docker Secure Data Manager online..."
-    kubectl -n local scale --replicas=0 deployment/secure-data-manager-online > /dev/null 2>&1 || true
+    info "Stopping Docker Secure Data Manager online container..."
+    docker stop secure-data-manager-online > /dev/null 2>&1 || true
   fi
 
   create_secure_data_manager_shortcut
@@ -142,17 +137,17 @@ prepare_secure_data_manager() {
 while [[ $# -gt 0 ]]; do
   case $1 in
     --debug-config)
-      DEBUG_CONFIG=$(path2msys "$2")
+      DEBUG_CONFIG="$2"
       shift
       shift
       ;;
     --path)
-      DIR=$(path2msys "$2")
+      DIR=$(cygpath.exe --mixed -a "$2")
       shift
       shift
       ;;
     --secure-data-manager)
-      SECURE_DATA_MANAGER_PACKAGE=$(path2msys "$2")
+      SECURE_DATA_MANAGER_PACKAGE="$2"
       shift
       shift
       ;;
@@ -162,12 +157,12 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     --settings)
-      SETTINGS_JSON=$(path2msys "$2")
+      SETTINGS_JSON="$2"
       shift
       shift
       ;;
-    --stop-container)
-      STOP_CONTAINER=true
+    --stop-docker)
+      STOP_DOCKER=true
       shift
       ;;
     --create-shortcuts)
@@ -182,11 +177,6 @@ while [[ $# -gt 0 ]]; do
       SKIP_DELETE_UNZIP_SDM=true
       shift
       ;;
-    --ha-proxy-port)
-      HA_PROXY_PORT="$2"
-      shift
-      shift
-      ;;
     -h|--help)
       echo "Usage: prepare-pc-online.sh [OPTIONS]"
       echo "Prepare the online PC. The script will initiate the needed folders for executing:"
@@ -198,11 +188,10 @@ while [[ $# -gt 0 ]]; do
       echo -e '--secure-data-manager [FILE] \t Provide the path to the Secure Data Manager package file to be installed.'
       echo -e '--seed [STRING] \t\t Provide the seed string.'
       echo -e '--settings [FILE] \t\t Provide the path to the settings file to be used in the Secure Data Manager.'
-      echo -e '--stop-container \t\t\t Optional: stop the Secure Data Manager online container.'
+      echo -e '--stop-docker \t\t\t Optional: stop the Docker Secure Data Manager online container.'
       echo -e '--create-shortcuts \t\t Optional: create shortcuts for the applications in provided path directory.'
       echo -e '--skip-unzip-sdm \t\t Optional: skip the unzip of the Secure Data Manager package.'
       echo -e '--skip-delete-unzip-sdm \t Optional: skip the deletion of the unzipped Secure Data Manager package.'
-      echo -e '--ha-proxy-port \t Optional: replace all cluster ports with the ha-proxy port.'
       echo
       exit 0
       ;;
