@@ -14,12 +14,14 @@ PC_NAME="PC-ONLINE"
 SDM="secure-data-manager"
 SDM_WORKSPACE="SDM-workspace"
 SDM_OUTPUT="SDM-Output"
+VP_CONFIGURATION="voter-portal-configuration"
 
 DEBUG_CONFIG=''
 DIR=''
 SECURE_DATA_MANAGER_PACKAGE=''
 SEED=''
 SETTINGS_JSON=''
+VOTER_PORTAL_CONFIGURATION=''
 STOP_CONTAINER=false
 CREATE_SHORTCUTS=false
 SKIP_UNZIP_SDM=false
@@ -52,6 +54,12 @@ check_mandatory_options() {
   if [ -z "$SETTINGS_JSON" ]; then
       error "--settings [FILE] option is expected. See --help for more information."
       exit 1
+  fi
+
+  if [ -z "$VOTER_PORTAL_CONFIGURATION" ]; then
+      error "--voter-portal-configuration [DIRECTORY] option is expected. See --help for more information."
+      exit 1
+
   fi
 }
 
@@ -113,6 +121,8 @@ prepare_secure_data_manager() {
   cp "$DEBUG_CONFIG" "$PC_ONLINE_SDM/resources/app/electron"
   cp "$SETTINGS_JSON" "$PC_ONLINE_SDM/resources/app/electron"
 
+  cp -R "$VOTER_PORTAL_CONFIGURATION" "$PC_ONLINE_SDM/resources/app/electron"
+
   PC_ONLINE_SETTINGS_FILE="$PC_ONLINE_SDM/resources/app/electron/settings.json"
   sed -i "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_OUTPUT)\"#" "$PC_ONLINE_SETTINGS_FILE"
   sed -i "s#\"value\": \"ONLINE_WORKSPACE_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_WORKSPACE)\"#" "$PC_ONLINE_SETTINGS_FILE"
@@ -166,6 +176,11 @@ while [[ $# -gt 0 ]]; do
       shift
       shift
       ;;
+    --voter-portal-configuration)
+      VOTER_PORTAL_CONFIGURATION=$(path2msys "$2")
+      shift
+      shift
+      ;;
     --stop-container)
       STOP_CONTAINER=true
       shift
@@ -193,16 +208,17 @@ while [[ $# -gt 0 ]]; do
       echo -e '\t - the Secure Data Manager'
       echo
       echo "Options:"
-      echo -e '--debug-config [FILE] \t\t Provide the path to the debug configuration file to be used in the Secure Data Manager.'
-      echo -e '--path [DIRECTORY] \t\t Provide the path to the target directory where the PC will be created.'
-      echo -e '--secure-data-manager [FILE] \t Provide the path to the Secure Data Manager package file to be installed.'
-      echo -e '--seed [STRING] \t\t Provide the seed string.'
-      echo -e '--settings [FILE] \t\t Provide the path to the settings file to be used in the Secure Data Manager.'
+      echo -e '--debug-config [FILE] \t\t\t Provide the path to the debug configuration file to be used in the Secure Data Manager.'
+      echo -e '--path [DIRECTORY] \t\t\t Provide the path to the target directory where the PC will be created.'
+      echo -e '--secure-data-manager [FILE] \t\t Provide the path to the Secure Data Manager package file to be installed.'
+      echo -e '--seed [STRING] \t\t\t Provide the seed string.'
+      echo -e '--settings [FILE] \t\t\t Provide the path to the settings file to be used in the Secure Data Manager.'
+      echo -e '--voter-portal-configuration [DIRECTORY] Provide the path to the voter portal configuration directory.'
       echo -e '--stop-container \t\t\t Optional: stop the Secure Data Manager online container.'
-      echo -e '--create-shortcuts \t\t Optional: create shortcuts for the applications in provided path directory.'
-      echo -e '--skip-unzip-sdm \t\t Optional: skip the unzip of the Secure Data Manager package.'
-      echo -e '--skip-delete-unzip-sdm \t Optional: skip the deletion of the unzipped Secure Data Manager package.'
-      echo -e '--ha-proxy-port \t Optional: replace all cluster ports with the ha-proxy port.'
+      echo -e '--create-shortcuts \t\t\t Optional: create shortcuts for the applications in provided path directory.'
+      echo -e '--skip-unzip-sdm \t\t\t Optional: skip the unzip of the Secure Data Manager package.'
+      echo -e '--skip-delete-unzip-sdm \t\t Optional: skip the deletion of the unzipped Secure Data Manager package.'
+      echo -e '--ha-proxy-port \t\t\t Optional: replace all cluster ports with the ha-proxy port.'
       echo
       exit 0
       ;;
@@ -234,5 +250,9 @@ mkdir "$PC_ONLINE"
 
 PC_ONLINE_SEED="$PC_ONLINE/$SEED"
 mkdir "$PC_ONLINE_SEED"
+
+PC_ONLINE_VP_CONFIGURATION="$PC_ONLINE/$VP_CONFIGURATION"
+mkdir "$PC_ONLINE_VP_CONFIGURATION"
+cp -R "$VOTER_PORTAL_CONFIGURATION/." "$PC_ONLINE_VP_CONFIGURATION"
 
 prepare_secure_data_manager

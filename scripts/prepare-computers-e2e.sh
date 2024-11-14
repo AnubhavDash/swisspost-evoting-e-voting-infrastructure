@@ -17,6 +17,7 @@ EVOTING_HOME=$(path2msys $EVOTING_HOME)
 DATA_INTEGRATION_SERVICE_HOME=$(path2msys $DATA_INTEGRATION_SERVICE_HOME)
 VERIFIER_HOME=$(path2msys $VERIFIER_HOME)
 EVOTING_INFRASTRUCTURE_HOME=$(path2msys $EVOTING_INFRASTRUCTURE_HOME)
+EVOTING_TESTDATA_HOME=$(path2msys $EVOTING_TESTDATA_HOME)
 
 
 check_mandatory_options() {
@@ -43,6 +44,11 @@ check_mandatory_options() {
 
   if [ -z "$EVOTING_INFRASTRUCTURE_HOME" ]; then
       error "EVOTING_INFRASTRUCTURE_HOME environment variable is required. See --help for more information."
+      exit 1
+  fi
+
+  if [ -z "$EVOTING_TESTDATA_HOME" ]; then
+      error "EVOTING_TESTDATA_HOME environment variable is required. See --help for more information."
       exit 1
   fi
 }
@@ -108,6 +114,7 @@ while [[ $# -gt 0 ]]; do
       echo -e "- The DATA_INTEGRATION_SERVICE_HOME environment variable must be set."
       echo -e "- The VERIFIER_HOME environment variable must be set."
       echo -e "- The EVOTING_INFRASTRUCTURE_HOME environment variable must be set."
+      echo -e "- The EVOTING_TESTDATA_HOME environment variable must be set."
       echo -e "- The EVOTING_COMPUTERS_HOME environment variable can optionally be set and is required in case the --path option is not provided."
       echo
       echo "Options:"
@@ -151,6 +158,7 @@ $EVOTING_INFRASTRUCTURE_HOME/scripts/prepare-pc-online.sh \
 --secure-data-manager "$EVOTING_HOME/secure-data-manager/secure-data-manager-packaging/target/secure-data-manager-package-*.zip" \
 --seed "_EE_$(grep -A1 '"key": "sdm\.election\.event\.seed"' "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-online/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
 --settings "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-online/settings.json" \
+--voter-portal-configuration "$EVOTING_TESTDATA_HOME/voter-portal-configuration" \
 --stop-container \
 --create-shortcuts \
 --skip-delete-unzip-sdm \
@@ -167,7 +175,8 @@ $EVOTING_INFRASTRUCTURE_HOME/scripts/prepare-pc-setup.sh \
 --secure-data-manager-direct-trust-password "$EVOTING_TESTDATA_HOME/direct-trust/secure-data-manager-setup/local_direct_trust_pw_sdm_config.txt" \
 --data-integration-service-direct-trust-keystore "$EVOTING_TESTDATA_HOME/direct-trust/canton/local_direct_trust_keystore_canton.p12" \
 --data-integration-service-direct-trust-password "$EVOTING_TESTDATA_HOME/direct-trust/canton/local_direct_trust_pw_canton.txt" \
---copy-dis-data "$EVOTING_TESTDATA_HOME/data-integration-service/$DATASET" \
+--data-integration-service-election-event-input "$EVOTING_TESTDATA_HOME/election-events/$DATASET/D0" \
+--data-integration-service-election-event-output "$EVOTING_TESTDATA_HOME/election-events/$DATASET/D1/data-integration-service" \
 --stop-container \
 --create-shortcuts \
 --skip-unzip-sdm \
