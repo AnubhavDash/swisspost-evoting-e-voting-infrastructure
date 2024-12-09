@@ -9,6 +9,10 @@
 		{
 			"key": "choiceCodeGenerationChunkSize",
 			"value": "3"
+		},
+		{
+			"key": "spring.output.ansi.enabled",
+			"value": "always"
 		}
 	]
 }
