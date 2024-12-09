@@ -11,6 +11,10 @@
 			"value": "3"
 		},
 		{
+			"key": "tenant.id",
+			"value": "it"
+		},
+		{
 			"key": "spring.output.ansi.enabled",
 			"value": "always"
 		}
