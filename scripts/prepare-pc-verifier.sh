@@ -78,10 +78,10 @@ prepare_verifier() {
 
   # Validate the Verifier assembly is present
   if compgen -G "$VERIFIER_PACKAGE" > /dev/null; then
-    info "Verifier assembly found with version $(basename $VERIFIER_PACKAGE | sed 's/verifier-assembly-\(.*\)\.zip/\1/')."
+      info "Verifier assembly found with version $(basename "$VERIFIER_PACKAGE" | sed -E 's/verifier-assembly-(.*)\.zip/\1/')."
   else
-    warn "Impossible to find the assembled Verifier. Please run the Verifier assembly to be able to install the Verifier in ${PC_NAME}. Ignoring."
-    exit 0
+      warn "Impossible to find the assembled Verifier. Please run the Verifier assembly to be able to install the Verifier in ${PC_NAME}. Ignoring."
+      exit 0
   fi
 
   # Unzip verifier
@@ -105,12 +105,26 @@ prepare_verifier() {
   cp -R "$DIR_VERIFIER" "$PC_VERIFIER"
 
   PC_VERIFIER_APPLICATION_YAML_FILE="$PC_VERIFIER_VERIFIER/resources/application.yaml"
-  sed -i "/^#dataset:/,/^#.*location:.*$/{s|^#||;s|location:.*|location: $(path2win $PC_VERIFIER_WORKSPACE)|}" "$PC_VERIFIER_APPLICATION_YAML_FILE"
-  sed -i "s|password: # example: LongPassword_Encryption1|password: $DECRYPTION_PASSWORD|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
-  PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH="$(path2win $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_keystore_verifier.p12)"
-  sed -i "s|location: # example: ./direct-trust/local_direct_trust_keystore_verifier.p12|location: $PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
-  PC_VERIFIER_DIRECT_TRUST_PASSWORD_PATH="$(path2win $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_pw_verifier.txt)"
-  sed -i "s|location: # example: ./direct-trust/local_direct_trust_pw_verifier.txt|location: $PC_VERIFIER_DIRECT_TRUST_PASSWORD_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+
+  if [[ "$(uname -s)" == "Darwin" ]]; then
+    info "MAC"
+    sed -i '' -e "/^#dataset:/,/^#.*location:.*$/{s|^#||;s|location:.*|location: $(path2win $PC_VERIFIER_WORKSPACE)|}" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+    sed -i '' -e "s|password: # example: LongPassword_Encryption1|password: $DECRYPTION_PASSWORD|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+    PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH="$(path2win $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_keystore_verifier.p12)"
+    sed -i '' -e "s|location: # example: ./direct-trust/local_direct_trust_keystore_verifier.p12|location: $PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+    PC_VERIFIER_DIRECT_TRUST_PASSWORD_PATH="$(path2win $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_pw_verifier.txt)"
+    sed -i '' -e "s|location: # example: ./direct-trust/local_direct_trust_pw_verifier.txt|location: $PC_VERIFIER_DIRECT_TRUST_PASSWORD_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+  else
+    info "WINDOWS"
+    info "PC_VERIFIER_WORKSPACE: $PC_VERIFIER_WORKSPACE"
+    info "PC_VERIFIER_APPLICATION_YAML_FILE: $PC_VERIFIER_APPLICATION_YAML_FILE"
+    sed -i -e "/^#dataset:/,/^#.*location:.*$/{s|^#||;s|location:.*|location: $(path2win $PC_VERIFIER_WORKSPACE)|}" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+    sed -i -e "s|password: # example: LongPassword_Encryption1|password: $DECRYPTION_PASSWORD|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+    PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH="$(path2win $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_keystore_verifier.p12)"
+    sed -i -e "s|location: # example: ./direct-trust/local_direct_trust_keystore_verifier.p12|location: $PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+    PC_VERIFIER_DIRECT_TRUST_PASSWORD_PATH="$(path2win $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_pw_verifier.txt)"
+    sed -i -e "s|location: # example: ./direct-trust/local_direct_trust_pw_verifier.txt|location: $PC_VERIFIER_DIRECT_TRUST_PASSWORD_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+  fi
 
   info "Removing originally extracted Verifier assembly..."
   rm -rf "$DIR_VERIFIER"
@@ -121,6 +135,8 @@ prepare_verifier() {
 ############
 ### Main ###
 ############
+
+absolutePath
 
 while [[ $# -gt 0 ]]; do
   case $1 in
@@ -190,10 +206,6 @@ else
   mkdir -p "$DIR"
 	info "Directory $DIR created."
 fi
-
-############
-### Main ###
-############
 
 info "Creating $PC_VERIFIER..."
 mkdir "$PC_VERIFIER"

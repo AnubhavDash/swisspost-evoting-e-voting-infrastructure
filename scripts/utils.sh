@@ -26,7 +26,12 @@ error() {
 open_explorer() {
   (CURRENT_DIR=$(pwd)
   cd "${DIR}" || exit 1
-  explorer .
+
+  if [[ "$OSTYPE" == "darwin"* ]]; then open .
+  elif [[ "$OSTYPE" == "msys" || "$OSTYPE" == "win32" ]]; then explorer .
+  else echo "Unsupported operating system." >&2
+  fi
+
   cd "${CURRENT_DIR}")  || exit 1 &
 }
 
@@ -77,4 +82,15 @@ path2win() {
         exit 1
         ;;
     esac
+}
+
+absolutePath(){
+  if [[ "$OSTYPE" == "darwin"* ]]; then
+      ABSOLUTE_PATH="realpath"
+  elif [[ "$OSTYPE" == "msys" || "$OSTYPE" == "win32" ]]; then
+      ABSOLUTE_PATH="cygpath.exe --mixed -a"
+  else
+      echo "Unsupported operating system."
+      exit 1
+  fi
 }

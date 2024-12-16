@@ -128,10 +128,16 @@ prepare_secure_data_manager() {
   PC_TALLY_SDM="$PC_TALLY/$SDM"
   cp -R "$DIR_SDM" "$PC_TALLY"
 
-  cp "$DEBUG_CONFIG" "$PC_TALLY_SDM/resources/app/electron"
-  cp "$SETTINGS_JSON" "$PC_TALLY_SDM/resources/app/electron"
+  if [[ "$(uname -s)" == "Darwin" ]]; then
+    cp "$DEBUG_CONFIG" "$PC_TALLY_SDM/SecureDataManager.app/Contents/Resources/app/electron"
+    cp "$SETTINGS_JSON" "$PC_TALLY_SDM/SecureDataManager.app/Contents/Resources/app/electron"
+    PC_TALLY_SETTINGS_FILE="$PC_TALLY_SDM/SecureDataManager.app/Contents/Resources/app/electron/settings.json"
+  else
+    cp "$DEBUG_CONFIG" "$PC_TALLY_SDM/resources/app/electron"
+    cp "$SETTINGS_JSON" "$PC_TALLY_SDM/resources/app/electron"
+    PC_TALLY_SETTINGS_FILE="$PC_TALLY_SDM/resources/app/electron/settings.json"
+  fi
 
-  PC_TALLY_SETTINGS_FILE="$PC_TALLY_SDM/resources/app/electron/settings.json"
   sed -i "s#\"value\": \"OUTPUT_VERIFIER_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_TALLY_VERIFIER_OUTPUT)\"#" "$PC_TALLY_SETTINGS_FILE"
   sed -i "s#\"value\": \"TALLY_WORKSPACE_TO_REPLACE\"#\"value\": \"$(path2win $PC_TALLY_WORKSPACE)\"#" "$PC_TALLY_SETTINGS_FILE"
   sed -i "s#\"value\": \"DIRECT_TRUST_TALLY_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_TALLY_DIRECT_TRUST_TALLY/local_direct_trust_keystore_sdm_tally.p12)\"#" "$PC_TALLY_SETTINGS_FILE"
@@ -154,6 +160,8 @@ prepare_secure_data_manager() {
 ############
 ### Main ###
 ############
+
+absolutePath
 
 while [[ $# -gt 0 ]]; do
   case $1 in

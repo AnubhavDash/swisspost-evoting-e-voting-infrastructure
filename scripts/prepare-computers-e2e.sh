@@ -91,6 +91,9 @@ display_packages_found() {
 ############
 ### Main ###
 ############
+
+absolutePath
+
 if [ -z "$1" ]; then
   if [ -z "$EVOTING_COMPUTERS_HOME" ]; then
     error "EVOTING_COMPUTERS_HOME environment variable is required since --path option has not been provided. See --help for more information."
@@ -132,16 +135,15 @@ done
 check_mandatory_options
 
 # Prepare target directory (exist or create, is empty)
-if [ -d "$DIR" ]
-then
-	if [ "$(ls -A "$DIR")" ]; then
-     prompt_for_deletion
-	else
-    info "Directory exists and is empty."
-	fi
+if [ -d "$DIR" ]; then
+    if [ "$(ls -A "$DIR")" ]; then
+        prompt_for_deletion
+    else
+        info "Directory exists and is empty."
+    fi
 else
-  mkdir -p "$DIR"
-	info "Directory $DIR created."
+    mkdir -p "$DIR"
+    info "Directory $DIR created."
 fi
 
 prompt_for_dataset
