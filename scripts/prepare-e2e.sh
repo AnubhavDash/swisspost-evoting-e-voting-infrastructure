@@ -14,15 +14,33 @@ source "$EVOTING_INFRASTRUCTURE_HOME"/scripts/utils.sh
 ########## Main ##########
 ##########################
 
-export DEPLOY_VCM=false
+PREPARE_E2E_K8S_OPTIONS=""
 
 declare -a repos=("$EVOTING_INFRASTRUCTURE_HOME" "$EVOTING_TESTDATA_HOME" "$EVOTING_HOME" "$DATA_INTEGRATION_SERVICE_HOME" "$VERIFIER_HOME")
 
 read -p "Do you want to deploy VCM? [y/n]: " response
 if [[ "$response" =~ ^([yY]|[yY][eE][sS])$ ]]; then
-    DEPLOY_VCM=true
     repos+=("$VCM_HOME")
+    PREPARE_E2E_K8S_OPTIONS+=" --with-vcm"
 fi
+
+ENVIRONMENT=""
+read -p "Do you want to deploy the local or the local-lite environment? [l/ll] (empty or unknown answer falls back on local): " response
+case "$response" in
+  l)
+      ENVIRONMENT="local"
+      ;;
+  ll)
+      ENVIRONMENT="local-lite"
+      ;;
+  *)
+      ENVIRONMENT="local"
+;;
+esac
+
+PREPARE_E2E_K8S_OPTIONS+=" --environment $ENVIRONMENT"
+
+info "The environment is set to ${BLUE}${ENVIRONMENT}${RESET}."
 
 info "Sync repositories with remote."
 
@@ -54,13 +72,11 @@ if [ USER_MUST_CHECK_REPOS != 0 ]; then
     read -p "Please confirm by pressing any key..." -n 1 -r
 fi
 
-if [ "$DEPLOY_VCM" = true ]; then
-    $(path2msys "$EVOTING_INFRASTRUCTURE_HOME")/kubernetes/local/prepare-e2e-k8s.sh -v
-else
-    $(path2msys "$EVOTING_INFRASTRUCTURE_HOME")/kubernetes/local/prepare-e2e-k8s.sh
-fi
+PREPARE_E2E_K8S_OPTIONS=$(echo "$PREPARE_E2E_K8S_OPTIONS" | xargs)
 
-info The kuberetes cluster is ready.
+$(path2msys "$EVOTING_INFRASTRUCTURE_HOME")/kubernetes/local/prepare-e2e-k8s.sh $PREPARE_E2E_K8S_OPTIONS
+
+info "The kubernetes cluster is ready".
 
 read -p "Do you want to prepare the local computers? [y/n]: " response
 case "$response" in
