@@ -7,7 +7,7 @@
 			"value": "info"
 		},
 		{
-			"key": "choiceCodeGenerationChunkSize",
+			"key": "sdm.process.precompute.genVerDat-chunk-size",
 			"value": "3"
 		},
 		{

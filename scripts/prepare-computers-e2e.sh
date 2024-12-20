@@ -158,7 +158,7 @@ $EVOTING_INFRASTRUCTURE_HOME/scripts/prepare-pc-online.sh \
 --path "$DIR" \
 --debug-config "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-online/debug-config.json" \
 --secure-data-manager "$EVOTING_HOME/secure-data-manager/secure-data-manager-packaging/target/secure-data-manager-package-*.zip" \
---seed "_EE_$(grep -A1 '"key": "sdm\.election\.event\.seed"' "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-online/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
+--seed "_EE_$(grep -A1 '"key": "sdm\.election-event-seed"' "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-online/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
 --settings "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-online/settings.json" \
 --voter-portal-configuration "$EVOTING_TESTDATA_HOME/voter-portal-configuration" \
 --stop-container \
@@ -171,7 +171,7 @@ $EVOTING_INFRASTRUCTURE_HOME/scripts/prepare-pc-setup.sh \
 --debug-config "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-setup/debug-config.json" \
 --secure-data-manager "$EVOTING_HOME/secure-data-manager/secure-data-manager-packaging/target/secure-data-manager-package-*.zip" \
 --data-integration-service "$DATA_INTEGRATION_SERVICE_HOME/target/data-integration-service-*.zip" \
---seed "_EE_$(grep -A1 '"key": "sdm\.election\.event\.seed"' "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-setup/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
+--seed "_EE_$(grep -A1 '"key": "sdm\.election-event-seed"' "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-setup/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
 --settings "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-setup/settings.json" \
 --secure-data-manager-direct-trust-keystore "$EVOTING_TESTDATA_HOME/direct-trust/secure-data-manager-setup/local_direct_trust_keystore_sdm_config.p12" \
 --secure-data-manager-direct-trust-password "$EVOTING_TESTDATA_HOME/direct-trust/secure-data-manager-setup/local_direct_trust_pw_sdm_config.txt" \
@@ -188,7 +188,7 @@ $EVOTING_INFRASTRUCTURE_HOME/scripts/prepare-pc-tally.sh \
 --path "$DIR" \
 --debug-config "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-tally/debug-config.json" \
 --secure-data-manager "$EVOTING_HOME/secure-data-manager/secure-data-manager-packaging/target/secure-data-manager-package-*.zip" \
---seed "_EE_$(grep -A1 '"key": "sdm\.election\.event\.seed"' "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-tally/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
+--seed "_EE_$(grep -A1 '"key": "sdm\.election-event-seed"' "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-tally/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
 --settings "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-tally/settings.json" \
 --direct-trust-keystore "$EVOTING_TESTDATA_HOME/direct-trust/secure-data-manager-tally/local_direct_trust_keystore_sdm_tally.p12" \
 --direct-trust-password "$EVOTING_TESTDATA_HOME/direct-trust/secure-data-manager-tally/local_direct_trust_pw_sdm_tally.txt" \
@@ -199,7 +199,7 @@ $EVOTING_INFRASTRUCTURE_HOME/scripts/prepare-pc-tally.sh \
 $EVOTING_INFRASTRUCTURE_HOME/scripts/prepare-pc-verifier.sh \
 --path "$DIR" \
 --verifier "$VERIFIER_HOME/verifier-assembly/target/verifier-assembly-*.zip" \
---decryption-password "$(grep -A1 '"key": "verifier\.export\.zip.password"' "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-tally/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
+--decryption-password "$(grep -A1 '"key": "sdm\.process\.collect-data-verifier\.zip-password"' "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-tally/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \
 --direct-trust-keystore "$EVOTING_TESTDATA_HOME/direct-trust/verifier/local_direct_trust_keystore_verifier.p12" \
 --direct-trust-password "$EVOTING_TESTDATA_HOME/direct-trust/verifier/local_direct_trust_pw_verifier.txt" \
 --create-shortcuts
