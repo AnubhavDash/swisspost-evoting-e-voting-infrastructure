@@ -12,7 +12,6 @@ RUN chmod +x /var/lib/postgresql/init.sh && \
 WORKDIR /var/lib/postgresql/
 USER postgres
 
-RUN mkdir -p /var/lib/postgresql/backup && \
-    mkdir -p /var/lib/postgresql/data
+RUN mkdir -p /var/lib/postgresql/backup
 
 ENTRYPOINT ["/var/lib/postgresql/start.sh"]
