@@ -7,8 +7,8 @@ set -e
 set -u
 
 declare -a DatabaseArray=(${TENANTS:-"it"})
-declare -a TenantSchemaArray=(${TENANT_SCHEMAS:-"voting_server" "control_component_1" "control_component_2" "control_component_3" "control_component_4" "voting_card_manager_iam" "voting_card_manager_app"})
-declare -a SchemaArray=(${SCHEMAS:-})
+declare -a TenantSchemaArray=(${TENANT_SCHEMAS:-"voting_server" "control_component_1" "control_component_2" "control_component_3" "control_component_4"})
+declare -a SchemaArray=(${SCHEMAS:-"voting_card_manager_iam" "voting_card_manager_app"})
 
 function create_database() {
 	local database=$1
