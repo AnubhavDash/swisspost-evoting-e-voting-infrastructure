@@ -117,17 +117,30 @@ prepare_secure_data_manager() {
   PC_ONLINE_SDM="$PC_ONLINE/$SDM"
   cp -R "$DIR_SDM" "$PC_ONLINE"
 
-  cp "$DEBUG_CONFIG" "$PC_ONLINE_SDM/resources/app/electron"
-  cp "$SETTINGS_JSON" "$PC_ONLINE_SDM/resources/app/electron"
+  if [[ "$(uname -s)" == "Darwin" ]]; then
+    cp "$DEBUG_CONFIG" "$PC_ONLINE_SDM/SecureDataManager.app/Contents/Resources/app/electron"
+    cp "$SETTINGS_JSON" "$PC_ONLINE_SDM/SecureDataManager.app/Contents/Resources/app/electron"
+    PC_ONLINE_SETTINGS_FILE="$PC_ONLINE_SDM/SecureDataManager.app/Contents/Resources/app/electron/settings.json"
+  else
+    cp "$DEBUG_CONFIG" "$PC_ONLINE_SDM/resources/app/electron"
+    cp "$SETTINGS_JSON" "$PC_ONLINE_SDM/resources/app/electron"
+    PC_ONLINE_SETTINGS_FILE="$PC_ONLINE_SDM/resources/app/electron/settings.json"
+  fi
 
   PC_ONLINE_VP_CONFIGURATION="$PC_ONLINE/$VP_CONFIGURATION"
   mkdir "$PC_ONLINE_VP_CONFIGURATION"
   cp -R "$VOTER_PORTAL_CONFIGURATION/." "$PC_ONLINE_VP_CONFIGURATION"
 
-  PC_ONLINE_SETTINGS_FILE="$PC_ONLINE_SDM/resources/app/electron/settings.json"
-  sed -i "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_OUTPUT)\"#" "$PC_ONLINE_SETTINGS_FILE"
-  sed -i "s#\"value\": \"ONLINE_WORKSPACE_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_WORKSPACE)\"#" "$PC_ONLINE_SETTINGS_FILE"
-  sed -i "s#\"value\": \"ONLINE_VP_CONFIGURATION_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_VP_CONFIGURATION)\"#" "$PC_ONLINE_SETTINGS_FILE"
+  if [[ "$(uname -s)" == "Darwin" ]]; then
+    sed -i '' -e "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_OUTPUT)\"#" "$PC_ONLINE_SETTINGS_FILE"
+    sed -i '' -e "s#\"value\": \"ONLINE_WORKSPACE_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_WORKSPACE)\"#" "$PC_ONLINE_SETTINGS_FILE"
+    sed -i '' -e "s#\"value\": \"ONLINE_VP_CONFIGURATION_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_VP_CONFIGURATION)\"#" "$PC_ONLINE_SETTINGS_FILE"
+  else
+    sed -i -e "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_OUTPUT)\"#" "$PC_ONLINE_SETTINGS_FILE"
+    sed -i -e "s#\"value\": \"ONLINE_WORKSPACE_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_WORKSPACE)\"#" "$PC_ONLINE_SETTINGS_FILE"
+    sed -i -e "s#\"value\": \"ONLINE_VP_CONFIGURATION_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_VP_CONFIGURATION)\"#" "$PC_ONLINE_SETTINGS_FILE"
+  fi
+
   if [ -n "$HA_PROXY_PORT" ]; then
     sed -i "s#localhost:7000#localhost:$HA_PROXY_PORT#" "$PC_ONLINE_SETTINGS_FILE"
     sed -i "s#localhost:8016#localhost:$HA_PROXY_PORT#" "$PC_ONLINE_SETTINGS_FILE"
@@ -150,6 +163,8 @@ prepare_secure_data_manager() {
 ############
 ### Main ###
 ############
+
+absolutePath
 
 while [[ $# -gt 0 ]]; do
   case $1 in

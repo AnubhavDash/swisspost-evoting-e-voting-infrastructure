@@ -5,15 +5,15 @@
     "defaultWorkspace": false,
     "properties": [
       {
-        "key": "sdm.election.event.seed",
+        "key": "sdm.election-event-seed",
         "value": "NE_20231124_TT05"
       },
       {
-        "key": "sdm.workspace",
+        "key": "sdm.path.workspace",
         "value": "ONLINE_WORKSPACE_TO_REPLACE"
       },
       {
-        "key": "sdm.voter-portal.configuration.folder.path",
+        "key": "sdm.path.voter-portal-configuration",
         "value": "ONLINE_VP_CONFIGURATION_TO_REPLACE"
       },
       {
@@ -37,15 +37,15 @@
         "value": "8092"
       },
       {
-        "key": "sdm.output.folder.path",
+        "key": "sdm.path.export",
         "value": "OUTPUT_PATH_TO_REPLACE"
       },
       {
-        "key": "import.export.zip.password",
+        "key": "sdm.process.data-exchange.zip-password",
         "value": "LongPassword_Encryption1"
       },
       {
-        "key": "verifier.export.zip.password",
+        "key": "sdm.process.collect-data-verifier.zip-password",
         "value": "LongPassword_Encryption1"
       },
       {

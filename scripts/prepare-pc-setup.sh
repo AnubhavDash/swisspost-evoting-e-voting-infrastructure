@@ -160,10 +160,16 @@ prepare_secure_data_manager() {
   mkdir -p "$PC_SETUP_DIS_OUTPUT"
   cp -R "$DIS_ELECTION_EVENT_OUTPUT/." "$PC_SETUP_DIS_OUTPUT"
 
-  cp "$DEBUG_CONFIG" "$PC_SETUP_SDM/resources/app/electron"
-  cp "$SETTINGS_JSON" "$PC_SETUP_SDM/resources/app/electron"
+  if [[ "$(uname -s)" == "Darwin" ]]; then
+    cp "$DEBUG_CONFIG" "$PC_SETUP_SDM/SecureDataManager.app/Contents/Resources/app/electron"
+    cp "$SETTINGS_JSON" "$PC_SETUP_SDM/SecureDataManager.app/Contents/Resources/app/electron"
+    PC_SETUP_SETTINGS_FILE="$PC_SETUP_SDM/SecureDataManager.app/Contents/Resources/app/electron/settings.json"
+  else
+    cp "$DEBUG_CONFIG" "$PC_SETUP_SDM/resources/app/electron"
+    cp "$SETTINGS_JSON" "$PC_SETUP_SDM/resources/app/electron"
+    PC_SETUP_SETTINGS_FILE="$PC_SETUP_SDM/resources/app/electron/settings.json"
+  fi
 
-  PC_SETUP_SETTINGS_FILE="$PC_SETUP_SDM/resources/app/electron/settings.json"
   sed -i "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_SDM_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
   sed -i "s#\"value\": \"EXTERNAL_CONFIGURATION_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_DIS_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
   sed -i "s#\"value\": \"OUTPUT_PRINT_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_PRINT_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
@@ -171,7 +177,6 @@ prepare_secure_data_manager() {
   sed -i "s#\"value\": \"SETUP_WORKSPACE_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_SDM_WORKSPACE)\"#" "$PC_SETUP_SETTINGS_FILE"
   sed -i "s#\"value\": \"DIRECT_TRUST_SETUP_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_DIRECT_TRUST_SETUP/local_direct_trust_keystore_sdm_config.p12)\"#" "$PC_SETUP_SETTINGS_FILE"
   sed -i "s#\"value\": \"DIRECT_TRUST_PWD_SETUP_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_DIRECT_TRUST_SETUP/local_direct_trust_pw_sdm_config.txt)\"#" "$PC_SETUP_SETTINGS_FILE"
-
 
   if [ "$SKIP_DELETE_UNZIP_SDM" = false ] ; then
     info "Removing originally extracted Secure Data Manager package..."
@@ -243,8 +248,8 @@ prepare_data_integration_service() {
   cp -R "$DIR_DIS" "$PC_SETUP"
 
   {
-    echo "direct.trust.keystore.location.canton=$(path2win $PC_SETUP_DIRECT_TRUST_CANTON/local_direct_trust_keystore_canton.p12)"
-    echo "direct.trust.keystore.password.location.canton=$(path2win $PC_SETUP_DIRECT_TRUST_CANTON/local_direct_trust_pw_canton.txt)"
+    echo "direct-trust.keystore.location=$(path2win $PC_SETUP_DIRECT_TRUST_CANTON/local_direct_trust_keystore_canton.p12)"
+    echo "direct-trust.password.location=$(path2win $PC_SETUP_DIRECT_TRUST_CANTON/local_direct_trust_pw_canton.txt)"
     echo "directory.source=$(path2win $PC_SETUP_DIS_INPUT)"
     echo "directory.target=$(path2win $PC_SETUP_DIS_OUTPUT)"
     echo "bypass.checkConsistency.dates=true"
@@ -268,6 +273,8 @@ prepare_data_integration_service() {
 ############
 ### Main ###
 ############
+
+absolutePath
 
 while [[ $# -gt 0 ]]; do
   case $1 in

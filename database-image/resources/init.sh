@@ -1,0 +1,171 @@
+#!/bin/bash
+#
+# (c) Copyright 2024 Swiss Post Ltd.
+#
+
+set -m -e
+
+function initializeReplicationSlots() {
+  echo "Initialize replication slots"
+
+  # Ensure required env variables are present
+  [ -z "$REPLICATION_SLOT_NAMES" ] && { echo "REPLICATION_SLOT_NAMES is not set or empty"; exit 1; }
+  [ -z "$REPLICATION_SLOT_NAME" ] && { echo "REPLICATION_SLOT_NAME is not set or empty"; exit 1; }
+
+  # Ensure required volume/directory are present
+  [ -d "/var/lib/postgresql/data" ] || { echo "Directory '/var/lib/postgresql/data' does not exist, exiting."; exit 1; }
+  [ -d "/var/lib/postgresql/backup" ] || { echo "Directory '/var/lib/postgresql/backup' does not exist, exiting."; exit 1; }
+
+  echo "Check replication slots"
+
+  IFS=',' # Bash variable, stand for Internal Field Separator
+  found=false
+  for slot_name in $REPLICATION_SLOT_NAMES; do
+    if [ "$slot_name" == "$REPLICATION_SLOT_NAME" ]; then
+      found=true
+      break
+    fi
+  done
+
+  if [ "$found" = false ]; then
+    echo "$REPLICATION_SLOT_NAME is not in the list $REPLICATION_SLOT_NAMES."
+    exit 1
+  else
+    echo "$REPLICATION_SLOT_NAME is in the list."
+  fi
+
+  echo "Create replication slots"
+
+  RESULT=""
+  IFS=',' # Bash variable, stand for Internal Field Separator
+  for slot_name in $REPLICATION_SLOT_NAMES; do
+      RESULT+="SELECT pg_create_physical_replication_slot('$slot_name');"
+  done
+
+  cat <<-EOF > /docker-entrypoint-initdb.d/30_create_replication_slot.sql
+  BEGIN;
+
+  SET LOCAL synchronous_commit TO OFF;
+
+  $RESULT
+
+  COMMIT;
+EOF
+}
+
+function initializeAsPrimary() {
+  echo "Initialize as primary"
+
+  # Ensure required env variables are present
+  [ -z "$REPLICATION_USERNAME" ] && { echo "REPLICATION_USERNAME is not set or empty"; exit 1; }
+  [ -z "$REPLICATION_PASSWORD" ] && { echo "REPLICATION_PASSWORD is not set or empty"; exit 1; }
+  [ -z "$REPLICATION_SUBNET" ] && { echo "REPLICATION_SUBNET is not set or empty"; exit 1; }
+
+  # Lazy Update of postgres configuration file just db creation
+  cat <<-EOF1 > "/docker-entrypoint-initdb.d/00_lazy_configuration_update.sh"
+  mkdir -p ${PGDATA}/archivedir
+  cat <<EOF >> ${PGDATA}/postgresql.conf
+  # Replication settings
+  wal_level=replica
+  hot_standby=on
+  max_wal_senders=10
+  max_replication_slots=10
+  hot_standby_feedback=on
+  synchronous_commit=remote_apply
+  synchronous_standby_names='*'
+
+  # Archiving settings
+  archive_mode=always
+  archive_command='cp %p ${PGDATA}/archivedir/%f'
+  archive_timeout=600
+  restore_command='test -f ${PGDATA}/archivedir/%f && cp ${PGDATA}/archivedir/%f %p'
+EOF
+EOF1
+
+  # Lazy Update of postgres configuration file just db creation
+  cat <<-'EOF' > "/docker-entrypoint-initdb.d/10_lazy_creation_of_access_file.sh"
+  # Create postgres access control file
+  readarray -d : -t strarr < <(printf '%s' "${REPLICATION_SUBNET}")
+  for (( n=0; n < ${#strarr[*]}; n++ ))
+  do
+    echo "host replication ${REPLICATION_USERNAME} ${strarr[n]} scram-sha-256" >>  ${PGDATA}/pg_hba.conf
+  done
+EOF
+
+  cat <<-EOF > "/docker-entrypoint-initdb.d/20_create_replication_user.sql"
+      BEGIN;
+      SET LOCAL synchronous_commit TO OFF;
+      CREATE USER $REPLICATION_USERNAME WITH REPLICATION ENCRYPTED PASSWORD '$REPLICATION_PASSWORD';
+      COMMIT;
+EOF
+
+  # Add the initialization script of the e-voting DB
+  mv /var/lib/postgresql/100_create_evoting_db.sh /docker-entrypoint-initdb.d/100_create_evoting_db.sh
+}
+
+function initializeAsSecondary() {
+  echo "Initialize as secondary"
+
+  # Ensure required env variables are present
+  [ -z "$REPLICATION_USERNAME" ] && { echo "REPLICATION_USERNAME is not set or empty"; exit 1; }
+  [ -z "$REPLICATION_PASSWORD" ] && { echo "REPLICATION_PASSWORD is not set or empty"; exit 1; }
+  [ -z "$REPLICATION_SUBNET" ] && { echo "REPLICATION_SUBNET is not set or empty"; exit 1; }
+  [ -z "$REPLICATION_PRIMARY_HOST_NAME" ] && { echo "REPLICATION_PRIMARY_HOST_NAME is not set or empty"; exit 1; }
+  [ -z "$REPLICATION_PRIMARY_HOST_PORT" ] && { echo "REPLICATION_PRIMARY_HOST_PORT is not set or empty"; exit 1; }
+
+  # Add replication user credential to connect to primary
+  echo "*:*:*:${REPLICATION_USERNAME}:${REPLICATION_PASSWORD}" > /var/lib/postgresql/.pgpass
+  chmod 0600 /var/lib/postgresql/.pgpass
+
+  # Backup local postgresql data if any
+  if [ -f $PGDATA/postgresql.conf ]; then
+    cp -r $PGDATA Rta-$(date +%Y%m%d%H%M%S)
+  fi
+
+  # Clean any existing local postgresql data
+  rm -rf $PGDATA/*
+
+  # Download postgresql data from the primary node
+  until pg_basebackup -U ${REPLICATION_USERNAME} --pgdata=$PGDATA -R -X stream --slot=${REPLICATION_SLOT_NAME} --host=${REPLICATION_PRIMARY_HOST_NAME} --port=${REPLICATION_PRIMARY_HOST_PORT}
+  do
+    echo 'Waiting for primary to connect...'
+    sleep 1s
+  done
+  echo 'Backup done.'
+}
+
+function initializeAsStandalone() {
+  echo "Initialize as standalone"
+
+  # Add the initialization script of the e-voting DB
+  mv /var/lib/postgresql/100_create_evoting_db.sh /docker-entrypoint-initdb.d/100_create_evoting_db.sh
+}
+
+# Main script
+if [ ! -f /var/lib/postgresql/.initialized ]
+then
+  case "$MODE" in
+    primary)
+      initializeReplicationSlots
+      initializeAsPrimary
+      ;;
+    secondary)
+      initializeReplicationSlots
+      initializeAsSecondary
+      ;;
+    standalone)
+      initializeAsStandalone
+      ;;
+    maintenance)
+      echo "No initialization in maintenance mode."
+      ;;
+    *)
+      echo "The mode is either undefined or not valid for an initialization [mode=$MODE]."
+      echo "Please set either to primary, secondary or standalone."
+      exit 1
+      ;;
+  esac
+
+  # Mark the initialization as done
+  touch /var/lib/postgresql/.initialized
+fi
