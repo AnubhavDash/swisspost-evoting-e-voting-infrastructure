@@ -74,7 +74,7 @@ fi
 
 PREPARE_E2E_K8S_OPTIONS=$(echo "$PREPARE_E2E_K8S_OPTIONS" | xargs)
 
-$(path2msys "$EVOTING_INFRASTRUCTURE_HOME")/kubernetes/local/prepare-e2e-k8s.sh $PREPARE_E2E_K8S_OPTIONS
+$(buildOsPathToScriptPath "$EVOTING_INFRASTRUCTURE_HOME")/kubernetes/local/prepare-e2e-k8s.sh $PREPARE_E2E_K8S_OPTIONS
 
 info "The kubernetes cluster is ready".
 
@@ -82,7 +82,7 @@ read -p "Do you want to prepare the local computers? [y/n]: " response
 case "$response" in
     [yY]|[yY][eE][sS])
         info "Preparing $COMPUTERS folder. Please wait..."
-        $(path2msys "$EVOTING_INFRASTRUCTURE_HOME")/scripts/prepare-computers-e2e.sh
+        $(buildOsPathToScriptPath "$EVOTING_INFRASTRUCTURE_HOME")/scripts/prepare-computers-e2e.sh
         ;;
     *)
         info "Do not create the local computers"

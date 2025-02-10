@@ -156,27 +156,23 @@ prepare_secure_data_manager() {
   PC_SETUP_SDM="$PC_SETUP/$SDM"
   cp -R "$DIR_SDM" "$PC_SETUP"
 
+  COMPATIBLE_SDM_PATH="$(compatibleSdmAppPath "$PC_SETUP_SDM/resources/app/electron")"
+
   PC_SETUP_DIS_OUTPUT="$PC_SETUP_SEED/$DIS_OUTPUT"
   mkdir -p "$PC_SETUP_DIS_OUTPUT"
   cp -R "$DIS_ELECTION_EVENT_OUTPUT/." "$PC_SETUP_DIS_OUTPUT"
 
-  if [[ "$(uname -s)" == "Darwin" ]]; then
-    cp "$DEBUG_CONFIG" "$PC_SETUP_SDM/SecureDataManager.app/Contents/Resources/app/electron"
-    cp "$SETTINGS_JSON" "$PC_SETUP_SDM/SecureDataManager.app/Contents/Resources/app/electron"
-    PC_SETUP_SETTINGS_FILE="$PC_SETUP_SDM/SecureDataManager.app/Contents/Resources/app/electron/settings.json"
-  else
-    cp "$DEBUG_CONFIG" "$PC_SETUP_SDM/resources/app/electron"
-    cp "$SETTINGS_JSON" "$PC_SETUP_SDM/resources/app/electron"
-    PC_SETUP_SETTINGS_FILE="$PC_SETUP_SDM/resources/app/electron/settings.json"
-  fi
+  cp "$DEBUG_CONFIG" "$COMPATIBLE_SDM_PATH"
+  cp "$SETTINGS_JSON" "$COMPATIBLE_SDM_PATH"
+  PC_SETUP_SETTINGS_FILE="$COMPATIBLE_SDM_PATH/settings.json"
 
-  sed -i "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_SDM_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
-  sed -i "s#\"value\": \"EXTERNAL_CONFIGURATION_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_DIS_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
-  sed -i "s#\"value\": \"OUTPUT_PRINT_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_PRINT_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
-  sed -i "s#\"value\": \"OUTPUT_VERIFIER_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_VERIFIER_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
-  sed -i "s#\"value\": \"SETUP_WORKSPACE_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_SDM_WORKSPACE)\"#" "$PC_SETUP_SETTINGS_FILE"
-  sed -i "s#\"value\": \"DIRECT_TRUST_SETUP_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_DIRECT_TRUST_SETUP/local_direct_trust_keystore_sdm_config.p12)\"#" "$PC_SETUP_SETTINGS_FILE"
-  sed -i "s#\"value\": \"DIRECT_TRUST_PWD_SETUP_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_SETUP_DIRECT_TRUST_SETUP/local_direct_trust_pw_sdm_config.txt)\"#" "$PC_SETUP_SETTINGS_FILE"
+  _sed "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_SETUP_SDM_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
+  _sed "s#\"value\": \"EXTERNAL_CONFIGURATION_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_SETUP_DIS_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
+  _sed "s#\"value\": \"OUTPUT_PRINT_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_SETUP_PRINT_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
+  _sed "s#\"value\": \"OUTPUT_VERIFIER_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_SETUP_VERIFIER_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
+  _sed "s#\"value\": \"SETUP_WORKSPACE_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_SETUP_SDM_WORKSPACE)\"#" "$PC_SETUP_SETTINGS_FILE"
+  _sed "s#\"value\": \"DIRECT_TRUST_SETUP_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_SETUP_DIRECT_TRUST_SETUP/local_direct_trust_keystore_sdm_config.p12)\"#" "$PC_SETUP_SETTINGS_FILE"
+  _sed "s#\"value\": \"DIRECT_TRUST_PWD_SETUP_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_SETUP_DIRECT_TRUST_SETUP/local_direct_trust_pw_sdm_config.txt)\"#" "$PC_SETUP_SETTINGS_FILE"
 
   if [ "$SKIP_DELETE_UNZIP_SDM" = false ] ; then
     info "Removing originally extracted Secure Data Manager package..."
@@ -248,18 +244,18 @@ prepare_data_integration_service() {
   cp -R "$DIR_DIS" "$PC_SETUP"
 
   {
-    echo "direct-trust.keystore.location=$(path2win $PC_SETUP_DIRECT_TRUST_CANTON/local_direct_trust_keystore_canton.p12)"
-    echo "direct-trust.password.location=$(path2win $PC_SETUP_DIRECT_TRUST_CANTON/local_direct_trust_pw_canton.txt)"
-    echo "directory.source=$(path2win $PC_SETUP_DIS_INPUT)"
-    echo "directory.target=$(path2win $PC_SETUP_DIS_OUTPUT)"
+    echo "direct-trust.keystore.location=$(scriptPathToExecutionOsPath $PC_SETUP_DIRECT_TRUST_CANTON/local_direct_trust_keystore_canton.p12)"
+    echo "direct-trust.password.location=$(scriptPathToExecutionOsPath $PC_SETUP_DIRECT_TRUST_CANTON/local_direct_trust_pw_canton.txt)"
+    echo "directory.source=$(scriptPathToExecutionOsPath $PC_SETUP_DIS_INPUT)"
+    echo "directory.target=$(scriptPathToExecutionOsPath $PC_SETUP_DIS_OUTPUT)"
     echo "bypass.checkConsistency.dates=true"
   } >> "$PC_SETUP_DATA_INTEGRATION_SERVICE"/application.properties
 
   RUN_DATA_INTEGRATION_SERVICE_BAT="run-data-integration-service.bat"
 
   {
-    JRE_PATH="$(path2win $PC_SETUP_DATA_INTEGRATION_SERVICE/embedded-jre/bin/java.exe)"
-    JAR_PATH="$(path2win $(ls $PC_SETUP_DATA_INTEGRATION_SERVICE/data-integration-service-*.jar))"
+    JRE_PATH="$(scriptPathToExecutionOsPath $PC_SETUP_DATA_INTEGRATION_SERVICE/embedded-jre/bin/java.exe)"
+    JAR_PATH="$(scriptPathToExecutionOsPath $(ls $PC_SETUP_DATA_INTEGRATION_SERVICE/data-integration-service-*.jar))"
 
     echo "$JRE_PATH -jar $JAR_PATH"
   } >> "$PC_SETUP_DATA_INTEGRATION_SERVICE/$RUN_DATA_INTEGRATION_SERVICE_BAT"
@@ -274,27 +270,25 @@ prepare_data_integration_service() {
 ### Main ###
 ############
 
-absolutePath
-
 while [[ $# -gt 0 ]]; do
   case $1 in
     --debug-config)
-      DEBUG_CONFIG=$(path2msys "$2")
+      DEBUG_CONFIG=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --path)
-      DIR=$(path2msys "$2")
+      DIR=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --secure-data-manager)
-      SECURE_DATA_MANAGER_PACKAGE=$(path2msys "$2")
+      SECURE_DATA_MANAGER_PACKAGE=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --data-integration-service)
-      DATA_INTEGRATION_SERVICE_PACKAGE=$(path2msys "$2")
+      DATA_INTEGRATION_SERVICE_PACKAGE=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
@@ -304,27 +298,27 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     --settings)
-      SETTINGS_JSON=$(path2msys "$2")
+      SETTINGS_JSON=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --secure-data-manager-direct-trust-keystore)
-      SDM_DIRECT_TRUST_KEYSTORE=$(path2msys "$2")
+      SDM_DIRECT_TRUST_KEYSTORE=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --secure-data-manager-direct-trust-password)
-      SDM_DIRECT_TRUST_PASSWORD=$(path2msys "$2")
+      SDM_DIRECT_TRUST_PASSWORD=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --data-integration-service-direct-trust-keystore)
-      DIS_DIRECT_TRUST_KEYSTORE=$(path2msys "$2")
+      DIS_DIRECT_TRUST_KEYSTORE=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --data-integration-service-direct-trust-password)
-      DIS_DIRECT_TRUST_PASSWORD=$(path2msys "$2")
+      DIS_DIRECT_TRUST_PASSWORD=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
@@ -333,12 +327,12 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     --data-integration-service-election-event-input)
-      DIS_ELECTION_EVENT_INPUT=$(path2msys "$2")
+      DIS_ELECTION_EVENT_INPUT=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --data-integration-service-election-event-output)
-      DIS_ELECTION_EVENT_OUTPUT=$(path2msys "$2")
+      DIS_ELECTION_EVENT_OUTPUT=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
