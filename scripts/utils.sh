@@ -61,21 +61,16 @@ buildOsPathToScriptPath() {
   # Otherwise, process the path normally based on the operating system.
   case "$(uname -s)" in
     Darwin)
-      # If the path contains a wildcard (*), return it as-is without conversion.
-      if [[ "$path" == *"*"* ]]; then
-        echo "$path"
-      else
-        echo "$(realpath "$path")"  # Convert to absolute path on macOS.
-      fi
+      echo "$(realpath $path)"  # Convert to absolute path on macOS.
       ;;
     Linux)
       echo "$path"  # Return the path as-is on Linux.
       ;;
     CYGWIN*|MINGW32*|MINGW64*|MSYS*)
-      echo "$(cygpath.exe --mixed -a "$path")"  # Convert to mixed format (Windows-style) on Cygwin/MinGW/MSYS.
+      echo "$(cygpath.exe --mixed -a $path)"  # Convert to mixed format (Windows-style) on Cygwin/MinGW/MSYS.
       ;;
     *)
-      echo "Unknown system."
+      echo "Unknown operating system."
       exit 1
       ;;
   esac
