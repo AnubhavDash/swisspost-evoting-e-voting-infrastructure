@@ -147,7 +147,7 @@ if [ -d "$DIR" ]; then
     fi
 else
     mkdir -p "$DIR"
-    error "Directory $DIR created."
+    info "Directory $DIR created."
 fi
 
 prompt_for_dataset

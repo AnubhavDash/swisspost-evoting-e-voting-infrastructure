@@ -106,7 +106,7 @@ prepare_verifier() {
 
   PC_VERIFIER_APPLICATION_YAML_FILE="$PC_VERIFIER_VERIFIER/resources/application.yaml"
 
-  _sed -e "/^#dataset:/,/^#.*location:.*\$/s|^#||;s|location:.*|location: $(scriptPathToExecutionOsPath $PC_VERIFIER_WORKSPACE)|" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+  _sed -e "/^#dataset:/,/^#.*location:.*$/{s|^#||;s|location:.*|location: $(scriptPathToExecutionOsPath $PC_VERIFIER_WORKSPACE)|}" "$PC_VERIFIER_APPLICATION_YAML_FILE"
   _sed -e "s|password: # example: LongPassword_Encryption1|password: $DECRYPTION_PASSWORD|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
   PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH="$(scriptPathToExecutionOsPath $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_keystore_verifier.p12)"
   _sed -e "s|location: # example: ./direct-trust/local_direct_trust_keystore_verifier.p12|location: $PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
