@@ -56,16 +56,22 @@ for GIT_REPOS_PATH in "${repos[@]}"
 do
   REPOS_NAME=$(basename $GIT_REPOS_PATH)
   BRANCH_NAME=$(git -C $GIT_REPOS_PATH rev-parse --abbrev-ref HEAD)
-  info "The repository ${BLUE}$REPOS_NAME${RESET} is on the branch ${BLUE}$BRANCH_NAME${RESET}."
+  TAG_NAME=$(git -C $GIT_REPOS_PATH describe --tags --exact-match 2>/dev/null || true)
 
-  if [[ "$BRANCH_NAME" != "develop" && "$BRANCH_NAME" != "master" ]]; then
-    warn "A custom branch is used."
-    USER_MUST_CHECK_REPOS=1
-  fi
+  if [ -n "$TAG_NAME" ]; then
+    info "The repository ${BLUE}$REPOS_NAME${RESET} is on the tag 🔖 ${BLUE}$TAG_NAME${RESET}."
+  else
+    info "The repository ${BLUE}$REPOS_NAME${RESET} is on the branch ${BLUE}$BRANCH_NAME${RESET}."
 
-  if [ $(git -C $GIT_REPOS_PATH rev-list --left-right --count origin/$BRANCH_NAME...HEAD | awk '{print $1 + $2}') -ne 0 ]; then
-    warn "The local branch is not in sync with the remote"
-    USER_MUST_CHECK_REPOS=1
+    if [[ "$BRANCH_NAME" != "develop" && "$BRANCH_NAME" != "master" ]]; then
+      warn "A custom branch is used."
+      USER_MUST_CHECK_REPOS=1
+    fi
+
+    if [ $(git -C $GIT_REPOS_PATH rev-list --left-right --count origin/$BRANCH_NAME...HEAD | awk '{print $1 + $2}') -ne 0 ]; then
+      warn "The local branch is not in sync with the remote"
+      USER_MUST_CHECK_REPOS=1
+    fi
   fi
 done
 if [ USER_MUST_CHECK_REPOS != 0 ]; then
