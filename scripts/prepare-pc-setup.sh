@@ -9,20 +9,21 @@ set -e
 
 # Global variables.
 PC_NAME="PC-SETUP"
+DC_STICKS_NAME="DC-STICKS"
 
 # Secure Data Manager folders.
 DIRECT_TRUST_SETUP="direct-trust-setup"
-PRINT_OUTPUT="Print-Output"
+PRINT_OUTPUT="PRINT-Output"
 SDM="secure-data-manager"
-SDM_WORKSPACE="SDM-workspace"
+SDM_WORKSPACE="SDM-Workspace"
 SDM_OUTPUT="SDM-Output"
 VERIFIER_OUTPUT="VERIFIER-Output"
 
 # Data Integration Service folders.
 DIRECT_TRUST_CANTON="direct-trust-canton"
 DATA_INTEGRATION_SERVICE="data-integration-service"
-DIS_INPUT="DIS-input"
-DIS_OUTPUT="DIS-output"
+DIS_INPUT="DIS-Input"
+DIS_OUTPUT="DIS-Output"
 
 DEBUG_CONFIG=''
 DIR=''
@@ -138,14 +139,14 @@ prepare_secure_data_manager() {
   PC_SETUP_SDM_WORKSPACE="$PC_SETUP_SEED/$SDM_WORKSPACE"
   mkdir -p "$PC_SETUP_SDM_WORKSPACE"
 
-  PC_SETUP_SDM_OUTPUT="$PC_SETUP_SEED/$SDM_OUTPUT"
-  mkdir -p "$PC_SETUP_SDM_OUTPUT"
+  DC_STICKS_SDM_OUTPUT="$DC_STICKS_SEED/$SDM_OUTPUT"
+  mkdir -p "$DC_STICKS_SDM_OUTPUT"
 
-  PC_SETUP_PRINT_OUTPUT="$PC_SETUP_SEED/$PRINT_OUTPUT"
-  mkdir -p "$PC_SETUP_PRINT_OUTPUT"
+  DC_STICKS_PRINT_OUTPUT="$DC_STICKS_SEED/$PRINT_OUTPUT"
+  mkdir -p "$DC_STICKS_PRINT_OUTPUT"
 
-  PC_SETUP_VERIFIER_OUTPUT="$PC_SETUP_SEED/$VERIFIER_OUTPUT"
-  mkdir -p "$PC_SETUP_VERIFIER_OUTPUT"
+  DC_STICKS_VERIFIER_OUTPUT="$DC_STICKS_SEED/$VERIFIER_OUTPUT"
+  mkdir -p "$DC_STICKS_VERIFIER_OUTPUT"
 
   PC_SETUP_DIRECT_TRUST_SETUP="$PC_SETUP/$DIRECT_TRUST_SETUP"
   mkdir -p "$PC_SETUP_DIRECT_TRUST_SETUP"
@@ -166,10 +167,10 @@ prepare_secure_data_manager() {
   cp "$SETTINGS_JSON" "$COMPATIBLE_SDM_PATH"
   PC_SETUP_SETTINGS_FILE="$COMPATIBLE_SDM_PATH/settings.json"
 
-  _sed "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_SETUP_SDM_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
+  _sed "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $DC_STICKS_SDM_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
   _sed "s#\"value\": \"EXTERNAL_CONFIGURATION_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_SETUP_DIS_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
-  _sed "s#\"value\": \"OUTPUT_PRINT_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_SETUP_PRINT_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
-  _sed "s#\"value\": \"OUTPUT_VERIFIER_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_SETUP_VERIFIER_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
+  _sed "s#\"value\": \"OUTPUT_PRINT_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $DC_STICKS_PRINT_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
+  _sed "s#\"value\": \"OUTPUT_VERIFIER_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $DC_STICKS_VERIFIER_OUTPUT)\"#" "$PC_SETUP_SETTINGS_FILE"
   _sed "s#\"value\": \"SETUP_WORKSPACE_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_SETUP_SDM_WORKSPACE)\"#" "$PC_SETUP_SETTINGS_FILE"
   _sed "s#\"value\": \"DIRECT_TRUST_SETUP_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_SETUP_DIRECT_TRUST_SETUP/local_direct_trust_keystore_sdm_config.p12)\"#" "$PC_SETUP_SETTINGS_FILE"
   _sed "s#\"value\": \"DIRECT_TRUST_PWD_SETUP_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_SETUP_DIRECT_TRUST_SETUP/local_direct_trust_pw_sdm_config.txt)\"#" "$PC_SETUP_SETTINGS_FILE"
@@ -384,6 +385,7 @@ done
 check_mandatory_options
 
 PC_SETUP="$DIR/$PC_NAME"
+DC_STICKS="$DIR/$DC_STICKS_NAME"
 
 # Prepare target directory (exist or create, is empty)
 if [ -d "$DIR" ]
@@ -402,6 +404,11 @@ mkdir "$PC_SETUP"
 
 PC_SETUP_SEED="$PC_SETUP/$SEED"
 mkdir "$PC_SETUP_SEED"
+
+mkdir -p "$DC_STICKS"
+
+DC_STICKS_SEED="$DC_STICKS/$SEED"
+mkdir -p "$DC_STICKS_SEED"
 
 prepare_secure_data_manager
 prepare_data_integration_service

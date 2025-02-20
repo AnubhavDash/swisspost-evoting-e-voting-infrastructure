@@ -9,10 +9,11 @@ set -e
 
 # Global variables.
 PC_NAME="PC-ONLINE"
+DC_STICKS_NAME="DC-STICKS"
 
 # Secure Data Manager folders.
 SDM="secure-data-manager"
-SDM_WORKSPACE="SDM-workspace"
+SDM_WORKSPACE="SDM-Workspace"
 SDM_OUTPUT="SDM-Output"
 VP_CONFIGURATION="voter-portal-configuration"
 
@@ -111,8 +112,8 @@ prepare_secure_data_manager() {
   PC_ONLINE_WORKSPACE="$PC_ONLINE_SEED/$SDM_WORKSPACE"
   mkdir -p "$PC_ONLINE_WORKSPACE"
 
-  PC_ONLINE_OUTPUT="$PC_ONLINE_SEED/$SDM_OUTPUT"
-  mkdir -p "$PC_ONLINE_OUTPUT"
+  DC_STICKS_SDM_OUTPUT="$DC_STICKS_SEED/$SDM_OUTPUT"
+  mkdir -p "$DC_STICKS_SDM_OUTPUT"
 
   PC_ONLINE_SDM="$PC_ONLINE/$SDM"
   cp -R "$DIR_SDM" "$PC_ONLINE"
@@ -126,7 +127,7 @@ prepare_secure_data_manager() {
   mkdir "$PC_ONLINE_VP_CONFIGURATION"
   cp -R "$VOTER_PORTAL_CONFIGURATION/." "$PC_ONLINE_VP_CONFIGURATION"
 
-  _sed -e "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_ONLINE_OUTPUT)\"#" "$PC_ONLINE_SETTINGS_FILE"
+  _sed -e "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $DC_STICKS_SDM_OUTPUT)\"#" "$PC_ONLINE_SETTINGS_FILE"
   _sed -e "s#\"value\": \"ONLINE_WORKSPACE_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_ONLINE_WORKSPACE)\"#" "$PC_ONLINE_SETTINGS_FILE"
   _sed -e "s#\"value\": \"ONLINE_VP_CONFIGURATION_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_ONLINE_VP_CONFIGURATION)\"#" "$PC_ONLINE_SETTINGS_FILE"
 
@@ -236,6 +237,7 @@ done
 check_mandatory_options
 
 PC_ONLINE="$DIR/$PC_NAME"
+DC_STICKS="$DIR/$DC_STICKS_NAME"
 
 # Prepare target directory (exist or create, is empty)
 if [ -d "$DIR" ]
@@ -254,5 +256,10 @@ mkdir "$PC_ONLINE"
 
 PC_ONLINE_SEED="$PC_ONLINE/$SEED"
 mkdir "$PC_ONLINE_SEED"
+
+mkdir -p "$DC_STICKS"
+
+DC_STICKS_SEED="$DC_STICKS/$SEED"
+mkdir -p "$DC_STICKS_SEED"
 
 prepare_secure_data_manager
