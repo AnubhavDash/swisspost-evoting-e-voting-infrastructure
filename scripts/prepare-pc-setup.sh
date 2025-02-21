@@ -257,8 +257,9 @@ prepare_data_integration_service() {
   {
     JRE_PATH="$(scriptPathToExecutionOsPath $PC_SETUP_DATA_INTEGRATION_SERVICE/embedded-jre/bin/java.exe)"
     JAR_PATH="$(scriptPathToExecutionOsPath $(ls $PC_SETUP_DATA_INTEGRATION_SERVICE/data-integration-service-*.jar))"
+    APPLICATION_PROPERTIES_PATH="$(scriptPathToExecutionOsPath $PC_SETUP_DATA_INTEGRATION_SERVICE/application.properties)"
 
-    echo "$JRE_PATH -jar $JAR_PATH"
+    echo "$JRE_PATH -jar $JAR_PATH --spring.config.additional-location=$APPLICATION_PROPERTIES_PATH"
   } >> "$PC_SETUP_DATA_INTEGRATION_SERVICE/$RUN_DATA_INTEGRATION_SERVICE_BAT"
 
   info "Removing originally extracted Data Integration Service assembly..."
