@@ -18,7 +18,7 @@ PREPARE_E2E_K8S_OPTIONS=""
 
 declare -a repos=("$EVOTING_INFRASTRUCTURE_HOME" "$EVOTING_TESTDATA_HOME" "$EVOTING_HOME" "$DATA_INTEGRATION_SERVICE_HOME" "$VERIFIER_HOME")
 
-read -p "Do you want to deploy VCM? [y/n]: " response
+read -p "Do you want to deploy VCM? [y/N]: " response
 if [[ "$response" =~ ^([yY]|[yY][eE][sS])$ ]]; then
     repos+=("$VCM_HOME")
     PREPARE_E2E_K8S_OPTIONS+=" --with-vcm"
@@ -68,7 +68,7 @@ do
       USER_MUST_CHECK_REPOS=1
     fi
 
-    if [ $(git -C $GIT_REPOS_PATH rev-list --left-right --count origin/$BRANCH_NAME...HEAD | awk '{print $1 + $2}') -ne 0 ]; then
+    if git rev-parse @{u} > /dev/null 2>&1 && [ $(git -C $GIT_REPOS_PATH rev-list --left-right --count origin/$BRANCH_NAME...HEAD | awk '{print $1 + $2}') -ne 0 ]; then
       warn "The local branch is not in sync with the remote"
       USER_MUST_CHECK_REPOS=1
     fi
@@ -84,7 +84,7 @@ $(buildOsPathToScriptPath "$EVOTING_INFRASTRUCTURE_HOME")/kubernetes/local/prepa
 
 info "The kubernetes cluster is ready".
 
-read -p "Do you want to prepare the local computers? [y/n]: " response
+read -p "Do you want to prepare the local computers? [y/N]: " response
 case "$response" in
     [yY]|[yY][eE][sS])
         info "Preparing $COMPUTERS folder. Please wait..."
