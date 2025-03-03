@@ -9,10 +9,11 @@ set -e
 
 # Global variables.
 PC_NAME="PC-ONLINE"
+DC_STICKS_NAME="DC-STICKS"
 
 # Secure Data Manager folders.
 SDM="secure-data-manager"
-SDM_WORKSPACE="SDM-workspace"
+SDM_WORKSPACE="SDM-Workspace"
 SDM_OUTPUT="SDM-Output"
 VP_CONFIGURATION="voter-portal-configuration"
 
@@ -111,39 +112,28 @@ prepare_secure_data_manager() {
   PC_ONLINE_WORKSPACE="$PC_ONLINE_SEED/$SDM_WORKSPACE"
   mkdir -p "$PC_ONLINE_WORKSPACE"
 
-  PC_ONLINE_OUTPUT="$PC_ONLINE_SEED/$SDM_OUTPUT"
-  mkdir -p "$PC_ONLINE_OUTPUT"
+  DC_STICKS_SDM_OUTPUT="$DC_STICKS_SEED/$SDM_OUTPUT"
+  mkdir -p "$DC_STICKS_SDM_OUTPUT"
 
   PC_ONLINE_SDM="$PC_ONLINE/$SDM"
   cp -R "$DIR_SDM" "$PC_ONLINE"
 
-  if [[ "$(uname -s)" == "Darwin" ]]; then
-    cp "$DEBUG_CONFIG" "$PC_ONLINE_SDM/SecureDataManager.app/Contents/Resources/app/electron"
-    cp "$SETTINGS_JSON" "$PC_ONLINE_SDM/SecureDataManager.app/Contents/Resources/app/electron"
-    PC_ONLINE_SETTINGS_FILE="$PC_ONLINE_SDM/SecureDataManager.app/Contents/Resources/app/electron/settings.json"
-  else
-    cp "$DEBUG_CONFIG" "$PC_ONLINE_SDM/resources/app/electron"
-    cp "$SETTINGS_JSON" "$PC_ONLINE_SDM/resources/app/electron"
-    PC_ONLINE_SETTINGS_FILE="$PC_ONLINE_SDM/resources/app/electron/settings.json"
-  fi
+  COMPATIBLE_SDM_PATH="$(compatibleSdmAppPath "$PC_ONLINE_SDM/resources/app/electron")"
 
+  cp "$DEBUG_CONFIG" "$COMPATIBLE_SDM_PATH"
+  cp "$SETTINGS_JSON" "$COMPATIBLE_SDM_PATH"
+  PC_ONLINE_SETTINGS_FILE="$COMPATIBLE_SDM_PATH/settings.json"
   PC_ONLINE_VP_CONFIGURATION="$PC_ONLINE/$VP_CONFIGURATION"
   mkdir "$PC_ONLINE_VP_CONFIGURATION"
   cp -R "$VOTER_PORTAL_CONFIGURATION/." "$PC_ONLINE_VP_CONFIGURATION"
 
-  if [[ "$(uname -s)" == "Darwin" ]]; then
-    sed -i '' -e "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_OUTPUT)\"#" "$PC_ONLINE_SETTINGS_FILE"
-    sed -i '' -e "s#\"value\": \"ONLINE_WORKSPACE_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_WORKSPACE)\"#" "$PC_ONLINE_SETTINGS_FILE"
-    sed -i '' -e "s#\"value\": \"ONLINE_VP_CONFIGURATION_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_VP_CONFIGURATION)\"#" "$PC_ONLINE_SETTINGS_FILE"
-  else
-    sed -i -e "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_OUTPUT)\"#" "$PC_ONLINE_SETTINGS_FILE"
-    sed -i -e "s#\"value\": \"ONLINE_WORKSPACE_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_WORKSPACE)\"#" "$PC_ONLINE_SETTINGS_FILE"
-    sed -i -e "s#\"value\": \"ONLINE_VP_CONFIGURATION_TO_REPLACE\"#\"value\": \"$(path2win $PC_ONLINE_VP_CONFIGURATION)\"#" "$PC_ONLINE_SETTINGS_FILE"
-  fi
+  _sed -e "s#\"value\": \"OUTPUT_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $DC_STICKS_SDM_OUTPUT)\"#" "$PC_ONLINE_SETTINGS_FILE"
+  _sed -e "s#\"value\": \"ONLINE_WORKSPACE_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_ONLINE_WORKSPACE)\"#" "$PC_ONLINE_SETTINGS_FILE"
+  _sed -e "s#\"value\": \"ONLINE_VP_CONFIGURATION_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_ONLINE_VP_CONFIGURATION)\"#" "$PC_ONLINE_SETTINGS_FILE"
 
   if [ -n "$HA_PROXY_PORT" ]; then
-    sed -i "s#localhost:7000#localhost:$HA_PROXY_PORT#" "$PC_ONLINE_SETTINGS_FILE"
-    sed -i "s#localhost:8016#localhost:$HA_PROXY_PORT#" "$PC_ONLINE_SETTINGS_FILE"
+    _sed "s#localhost:7000#localhost:$HA_PROXY_PORT#" "$PC_ONLINE_SETTINGS_FILE"
+    _sed "s#localhost:8016#localhost:$HA_PROXY_PORT#" "$PC_ONLINE_SETTINGS_FILE"
   fi
 
   if [ "$SKIP_DELETE_UNZIP_SDM" = false ] ; then
@@ -164,22 +154,20 @@ prepare_secure_data_manager() {
 ### Main ###
 ############
 
-absolutePath
-
 while [[ $# -gt 0 ]]; do
   case $1 in
     --debug-config)
-      DEBUG_CONFIG=$(path2msys "$2")
+      DEBUG_CONFIG=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --path)
-      DIR=$(path2msys "$2")
+      DIR=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --secure-data-manager)
-      SECURE_DATA_MANAGER_PACKAGE=$(path2msys "$2")
+      SECURE_DATA_MANAGER_PACKAGE=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
@@ -189,12 +177,12 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     --settings)
-      SETTINGS_JSON=$(path2msys "$2")
+      SETTINGS_JSON=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --voter-portal-configuration)
-      VOTER_PORTAL_CONFIGURATION=$(path2msys "$2")
+      VOTER_PORTAL_CONFIGURATION=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
@@ -249,6 +237,7 @@ done
 check_mandatory_options
 
 PC_ONLINE="$DIR/$PC_NAME"
+DC_STICKS="$DIR/$DC_STICKS_NAME"
 
 # Prepare target directory (exist or create, is empty)
 if [ -d "$DIR" ]
@@ -267,5 +256,10 @@ mkdir "$PC_ONLINE"
 
 PC_ONLINE_SEED="$PC_ONLINE/$SEED"
 mkdir "$PC_ONLINE_SEED"
+
+mkdir -p "$DC_STICKS"
+
+DC_STICKS_SEED="$DC_STICKS/$SEED"
+mkdir -p "$DC_STICKS_SEED"
 
 prepare_secure_data_manager

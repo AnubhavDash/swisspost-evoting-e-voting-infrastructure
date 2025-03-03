@@ -11,13 +11,18 @@ DATASET='Post_E2E_DEV'
 
 source "${EVOTING_INFRASTRUCTURE_HOME}"/scripts/utils.sh
 
+if [[ "$(uname -s)" == "Darwin" ]]; then
+  info "Ensure critical directories exist for environment variable on OSX."
+  mkdir -p $EVOTING_COMPUTERS_HOME
+fi
+
 # rewrite the env var path to be compatible with the script
-EVOTING_COMPUTERS_HOME=$(path2msys $EVOTING_COMPUTERS_HOME)
-EVOTING_HOME=$(path2msys $EVOTING_HOME)
-DATA_INTEGRATION_SERVICE_HOME=$(path2msys $DATA_INTEGRATION_SERVICE_HOME)
-VERIFIER_HOME=$(path2msys $VERIFIER_HOME)
-EVOTING_INFRASTRUCTURE_HOME=$(path2msys $EVOTING_INFRASTRUCTURE_HOME)
-EVOTING_TESTDATA_HOME=$(path2msys $EVOTING_TESTDATA_HOME)
+EVOTING_COMPUTERS_HOME=$(buildOsPathToScriptPath $EVOTING_COMPUTERS_HOME)
+EVOTING_HOME=$(buildOsPathToScriptPath $EVOTING_HOME)
+DATA_INTEGRATION_SERVICE_HOME=$(buildOsPathToScriptPath $DATA_INTEGRATION_SERVICE_HOME)
+VERIFIER_HOME=$(buildOsPathToScriptPath $VERIFIER_HOME)
+EVOTING_INFRASTRUCTURE_HOME=$(buildOsPathToScriptPath $EVOTING_INFRASTRUCTURE_HOME)
+EVOTING_TESTDATA_HOME=$(buildOsPathToScriptPath $EVOTING_TESTDATA_HOME)
 
 
 check_mandatory_options() {
@@ -92,8 +97,6 @@ display_packages_found() {
 ### Main ###
 ############
 
-absolutePath
-
 if [ -z "$1" ]; then
   if [ -z "$EVOTING_COMPUTERS_HOME" ]; then
     error "EVOTING_COMPUTERS_HOME environment variable is required since --path option has not been provided. See --help for more information."
@@ -105,7 +108,7 @@ fi
 while [[ $# -gt 0 ]]; do
   case $1 in
     --path)
-      DIR=$(path2msys $2)
+      DIR=$(buildOsPathToScriptPath $2)
       shift
       shift
       ;;
@@ -138,6 +141,7 @@ check_mandatory_options
 if [ -d "$DIR" ]; then
     if [ "$(ls -A "$DIR")" ]; then
         prompt_for_deletion
+        mkdir -p "$DIR"
     else
         info "Directory exists and is empty."
     fi

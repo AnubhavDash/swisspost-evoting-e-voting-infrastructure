@@ -106,25 +106,12 @@ prepare_verifier() {
 
   PC_VERIFIER_APPLICATION_YAML_FILE="$PC_VERIFIER_VERIFIER/resources/application.yaml"
 
-  if [[ "$(uname -s)" == "Darwin" ]]; then
-    info "MAC"
-    sed -i '' -e "/^#dataset:/,/^#.*location:.*$/{s|^#||;s|location:.*|location: $(path2win $PC_VERIFIER_WORKSPACE)|}" "$PC_VERIFIER_APPLICATION_YAML_FILE"
-    sed -i '' -e "s|password: # example: LongPassword_Encryption1|password: $DECRYPTION_PASSWORD|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
-    PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH="$(path2win $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_keystore_verifier.p12)"
-    sed -i '' -e "s|location: # example: ./direct-trust/local_direct_trust_keystore_verifier.p12|location: $PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
-    PC_VERIFIER_DIRECT_TRUST_PASSWORD_PATH="$(path2win $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_pw_verifier.txt)"
-    sed -i '' -e "s|location: # example: ./direct-trust/local_direct_trust_pw_verifier.txt|location: $PC_VERIFIER_DIRECT_TRUST_PASSWORD_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
-  else
-    info "WINDOWS"
-    info "PC_VERIFIER_WORKSPACE: $PC_VERIFIER_WORKSPACE"
-    info "PC_VERIFIER_APPLICATION_YAML_FILE: $PC_VERIFIER_APPLICATION_YAML_FILE"
-    sed -i -e "/^#dataset:/,/^#.*location:.*$/{s|^#||;s|location:.*|location: $(path2win $PC_VERIFIER_WORKSPACE)|}" "$PC_VERIFIER_APPLICATION_YAML_FILE"
-    sed -i -e "s|password: # example: LongPassword_Encryption1|password: $DECRYPTION_PASSWORD|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
-    PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH="$(path2win $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_keystore_verifier.p12)"
-    sed -i -e "s|location: # example: ./direct-trust/local_direct_trust_keystore_verifier.p12|location: $PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
-    PC_VERIFIER_DIRECT_TRUST_PASSWORD_PATH="$(path2win $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_pw_verifier.txt)"
-    sed -i -e "s|location: # example: ./direct-trust/local_direct_trust_pw_verifier.txt|location: $PC_VERIFIER_DIRECT_TRUST_PASSWORD_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
-  fi
+  _sed -e "/^#dataset:/,/^#.*location:.*$/{s|^#||;s|location:.*|location: $(scriptPathToExecutionOsPath $PC_VERIFIER_WORKSPACE)|}" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+  _sed -e "s|password: # example: LongPassword_Encryption1|password: $DECRYPTION_PASSWORD|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+  PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH="$(scriptPathToExecutionOsPath $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_keystore_verifier.p12)"
+  _sed -e "s|location: # example: ./direct-trust/local_direct_trust_keystore_verifier.p12|location: $PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+  PC_VERIFIER_DIRECT_TRUST_PASSWORD_PATH="$(scriptPathToExecutionOsPath $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_pw_verifier.txt)"
+  _sed -e "s|location: # example: ./direct-trust/local_direct_trust_pw_verifier.txt|location: $PC_VERIFIER_DIRECT_TRUST_PASSWORD_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
 
   info "Removing originally extracted Verifier assembly..."
   rm -rf "$DIR_VERIFIER"
@@ -136,17 +123,15 @@ prepare_verifier() {
 ### Main ###
 ############
 
-absolutePath
-
 while [[ $# -gt 0 ]]; do
   case $1 in
     --path)
-      DIR=$(path2msys "$2")
+      DIR=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --verifier)
-      VERIFIER_PACKAGE=$(path2msys "$2")
+      VERIFIER_PACKAGE=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
@@ -156,12 +141,12 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     --direct-trust-keystore)
-      DIRECT_TRUST_KEYSTORE=$(path2msys "$2")
+      DIRECT_TRUST_KEYSTORE=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --direct-trust-password)
-      DIRECT_TRUST_PASSWORD=$(path2msys "$2")
+      DIRECT_TRUST_PASSWORD=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;

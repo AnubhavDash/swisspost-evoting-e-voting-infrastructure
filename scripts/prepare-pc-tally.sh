@@ -9,11 +9,12 @@ set -e
 
 # Global variables.
 PC_NAME="PC-TALLY"
+DC_STICKS_NAME="DC-STICKS"
 
 # Secure Data Manager folders.
 DIRECT_TRUST_TALLY="direct-trust-tally"
 SDM="secure-data-manager"
-SDM_WORKSPACE="SDM-workspace"
+SDM_WORKSPACE="SDM-Workspace"
 VERIFIER_OUTPUT="VERIFIER-Output"
 
 DEBUG_CONFIG=''
@@ -116,8 +117,8 @@ prepare_secure_data_manager() {
   PC_TALLY_WORKSPACE="$PC_TALLY_SEED/$SDM_WORKSPACE"
   mkdir -p "$PC_TALLY_WORKSPACE"
 
-  PC_TALLY_VERIFIER_OUTPUT="$PC_TALLY_SEED/$VERIFIER_OUTPUT"
-  mkdir -p "$PC_TALLY_VERIFIER_OUTPUT"
+  DC_STICKS_VERIFIER_OUTPUT="$DC_STICKS_SEED/$VERIFIER_OUTPUT"
+  mkdir -p "$DC_STICKS_VERIFIER_OUTPUT"
 
   PC_TALLY_DIRECT_TRUST_TALLY="$PC_TALLY/$DIRECT_TRUST_TALLY"
   mkdir -p "$PC_TALLY_DIRECT_TRUST_TALLY"
@@ -128,20 +129,16 @@ prepare_secure_data_manager() {
   PC_TALLY_SDM="$PC_TALLY/$SDM"
   cp -R "$DIR_SDM" "$PC_TALLY"
 
-  if [[ "$(uname -s)" == "Darwin" ]]; then
-    cp "$DEBUG_CONFIG" "$PC_TALLY_SDM/SecureDataManager.app/Contents/Resources/app/electron"
-    cp "$SETTINGS_JSON" "$PC_TALLY_SDM/SecureDataManager.app/Contents/Resources/app/electron"
-    PC_TALLY_SETTINGS_FILE="$PC_TALLY_SDM/SecureDataManager.app/Contents/Resources/app/electron/settings.json"
-  else
-    cp "$DEBUG_CONFIG" "$PC_TALLY_SDM/resources/app/electron"
-    cp "$SETTINGS_JSON" "$PC_TALLY_SDM/resources/app/electron"
-    PC_TALLY_SETTINGS_FILE="$PC_TALLY_SDM/resources/app/electron/settings.json"
-  fi
+  COMPATIBLE_SDM_PATH="$(compatibleSdmAppPath "$PC_TALLY_SDM/resources/app/electron")"
 
-  sed -i "s#\"value\": \"OUTPUT_VERIFIER_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_TALLY_VERIFIER_OUTPUT)\"#" "$PC_TALLY_SETTINGS_FILE"
-  sed -i "s#\"value\": \"TALLY_WORKSPACE_TO_REPLACE\"#\"value\": \"$(path2win $PC_TALLY_WORKSPACE)\"#" "$PC_TALLY_SETTINGS_FILE"
-  sed -i "s#\"value\": \"DIRECT_TRUST_TALLY_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_TALLY_DIRECT_TRUST_TALLY/local_direct_trust_keystore_sdm_tally.p12)\"#" "$PC_TALLY_SETTINGS_FILE"
-  sed -i "s#\"value\": \"DIRECT_TRUST_PWD_TALLY_PATH_TO_REPLACE\"#\"value\": \"$(path2win $PC_TALLY_DIRECT_TRUST_TALLY/local_direct_trust_pw_sdm_tally.txt)\"#" "$PC_TALLY_SETTINGS_FILE"
+  cp "$DEBUG_CONFIG" "$COMPATIBLE_SDM_PATH"
+  cp "$SETTINGS_JSON" "$COMPATIBLE_SDM_PATH"
+  PC_TALLY_SETTINGS_FILE="$COMPATIBLE_SDM_PATH/settings.json"
+
+  _sed "s#\"value\": \"OUTPUT_VERIFIER_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $DC_STICKS_VERIFIER_OUTPUT)\"#" "$PC_TALLY_SETTINGS_FILE"
+  _sed "s#\"value\": \"TALLY_WORKSPACE_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_TALLY_WORKSPACE)\"#" "$PC_TALLY_SETTINGS_FILE"
+  _sed "s#\"value\": \"DIRECT_TRUST_TALLY_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_TALLY_DIRECT_TRUST_TALLY/local_direct_trust_keystore_sdm_tally.p12)\"#" "$PC_TALLY_SETTINGS_FILE"
+  _sed "s#\"value\": \"DIRECT_TRUST_PWD_TALLY_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_TALLY_DIRECT_TRUST_TALLY/local_direct_trust_pw_sdm_tally.txt)\"#" "$PC_TALLY_SETTINGS_FILE"
 
   if [ "$SKIP_DELETE_UNZIP_SDM" = false ] ; then
     info "Removing originally extracted Secure Data Manager package..."
@@ -161,22 +158,20 @@ prepare_secure_data_manager() {
 ### Main ###
 ############
 
-absolutePath
-
 while [[ $# -gt 0 ]]; do
   case $1 in
     --debug-config)
-      DEBUG_CONFIG=$(path2msys "$2")
+      DEBUG_CONFIG=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --path)
-      DIR=$(path2msys "$2")
+      DIR=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --secure-data-manager)
-      SECURE_DATA_MANAGER_PACKAGE=$(path2msys "$2")
+      SECURE_DATA_MANAGER_PACKAGE=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
@@ -186,17 +181,17 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     --settings)
-      SETTINGS_JSON=$(path2msys "$2")
+      SETTINGS_JSON=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --direct-trust-keystore)
-      DIRECT_TRUST_KEYSTORE=$(path2msys "$2")
+      DIRECT_TRUST_KEYSTORE=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --direct-trust-password)
-      DIRECT_TRUST_PASSWORD=$(path2msys "$2")
+      DIRECT_TRUST_PASSWORD=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
@@ -246,6 +241,7 @@ done
 check_mandatory_options
 
 PC_TALLY="$DIR/$PC_NAME"
+DC_STICKS="$DIR/$DC_STICKS_NAME"
 
 # Prepare target directory (exist or create, is empty)
 if [ -d "$DIR" ]
@@ -264,5 +260,10 @@ mkdir "$PC_TALLY"
 
 PC_TALLY_SEED="$PC_TALLY/$SEED"
 mkdir "$PC_TALLY_SEED"
+
+mkdir -p "$DC_STICKS"
+
+DC_STICKS_SEED="$DC_STICKS/$SEED"
+mkdir -p "$DC_STICKS_SEED"
 
 prepare_secure_data_manager

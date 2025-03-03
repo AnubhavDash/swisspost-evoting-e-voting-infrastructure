@@ -41,7 +41,7 @@ prompt_for_deletion() {
     case "$response" in
         [yY]|[yY][eE][sS])
             info "Deleting content..."
-            rm -rf "$DIR"
+            $(cd "$DIR" && rm -rf * )
             ;;
         *)
             error "Exiting without deleting. Consider deleting the content manually it before retrying."
@@ -50,31 +50,42 @@ prompt_for_deletion() {
     esac
 }
 
-path2msys() {
+# Convert a path from your build OS to a path compatible with the build scripts (mysys format).
+#
+# - On a Windows platform, your environment variables for HOMES may be in Windows format and need to be adapted.
+# - On a macOS platform, the path must be enforced to be absolute.
+# - On a WSL Linux, nothing needs to be done.
+buildOsPathToScriptPath() {
+  local path="$1"
+
+  # Otherwise, process the path normally based on the operating system.
   case "$(uname -s)" in
-      Darwin|Linux)
-        echo "$1"
-        ;;
-      CYGWIN*|MINGW32*|MINGW64*|MSYS*)
-        echo "$(cygpath.exe --mixed -a $1)"
-        ;;
-      *)
-        echo "Unknown system."
-        exit 1
-        ;;
-    esac
+    Darwin)
+      echo "$(realpath $path)"  # Convert to absolute path on macOS.
+      ;;
+    Linux)
+      echo "$path"  # Return the path as-is on Linux.
+      ;;
+    CYGWIN*|MINGW32*|MINGW64*|MSYS*)
+      echo "$(cygpath.exe --mixed -a $path)"  # Convert to mixed format (Windows-style) on Cygwin/MinGW/MSYS.
+      ;;
+    *)
+      echo "Unknown operating system."
+      exit 1
+      ;;
+  esac
 }
 
-path2win() {
+# Convert a path from the build scripts (mysys format) to a path that the execution OS can understand.
+#
+# - On a Windows and OSX the mysys format is compatible, so nothing to do
+# - On a wsl linux, we need to change the mount path by the disk itself.
+scriptPathToExecutionOsPath() {
   case "$(uname -s)" in
       Linux)
         echo "$(echo "$1" | sed 's|/mnt/\([a-z]\)|\U\1:|')"
         ;;
-      Darwin)
-        echo "Not implemented yet"
-        exit 1
-        ;;
-      CYGWIN*|MINGW32*|MINGW64*|MSYS*)
+      Darwin|CYGWIN*|MINGW32*|MINGW64*|MSYS*)
         echo "$1"
         ;;
       *)
@@ -84,13 +95,29 @@ path2win() {
     esac
 }
 
-absolutePath(){
-  if [[ "$OSTYPE" == "darwin"* ]]; then
-      ABSOLUTE_PATH="realpath"
-  elif [[ "$OSTYPE" == "msys" || "$OSTYPE" == "win32" ]]; then
-      ABSOLUTE_PATH="cygpath.exe --mixed -a"
+# Convert a path related to the sdm application (mysys format) into an OSX application path (mysys format).
+#
+# OSX need the app to have a special bundled structure to be able to run it.
+compatibleSdmAppPath() {
+  case "$(uname -s)" in
+      Darwin)
+        echo "$(echo "$1" | sed 's|/resources/|/SecureDataManager.app/Contents/Resources/|')"
+        ;;
+      Linux|CYGWIN*|MINGW32*|MINGW64*|MSYS*)
+        echo "$1"
+        ;;
+      *)
+        echo "Unknown system."
+        ;;
+    esac
+
+}
+
+# Use a custom sed depending on th OS (because of OSX)
+_sed() {
+  if [[ "$(uname -s)" == "Darwin" ]]; then
+    sed -i '' "$@"
   else
-      echo "Unsupported operating system."
-      exit 1
+    sed -i "$@"
   fi
 }

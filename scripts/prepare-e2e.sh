@@ -18,7 +18,7 @@ PREPARE_E2E_K8S_OPTIONS=""
 
 declare -a repos=("$EVOTING_INFRASTRUCTURE_HOME" "$EVOTING_TESTDATA_HOME" "$EVOTING_HOME" "$DATA_INTEGRATION_SERVICE_HOME" "$VERIFIER_HOME")
 
-read -p "Do you want to deploy VCM? [y/n]: " response
+read -p "Do you want to deploy VCM? [y/N]: " response
 if [[ "$response" =~ ^([yY]|[yY][eE][sS])$ ]]; then
     repos+=("$VCM_HOME")
     PREPARE_E2E_K8S_OPTIONS+=" --with-vcm"
@@ -56,16 +56,22 @@ for GIT_REPOS_PATH in "${repos[@]}"
 do
   REPOS_NAME=$(basename $GIT_REPOS_PATH)
   BRANCH_NAME=$(git -C $GIT_REPOS_PATH rev-parse --abbrev-ref HEAD)
-  info "The repository ${BLUE}$REPOS_NAME${RESET} is on the branch ${BLUE}$BRANCH_NAME${RESET}."
+  TAG_NAME=$(git -C $GIT_REPOS_PATH describe --tags --exact-match 2>/dev/null || true)
 
-  if [[ "$BRANCH_NAME" != "develop" && "$BRANCH_NAME" != "master" ]]; then
-    warn "A custom branch is used."
-    USER_MUST_CHECK_REPOS=1
-  fi
+  if [ -n "$TAG_NAME" ]; then
+    info "The repository ${BLUE}$REPOS_NAME${RESET} is on the tag 🔖 ${BLUE}$TAG_NAME${RESET}."
+  else
+    info "The repository ${BLUE}$REPOS_NAME${RESET} is on the branch ${BLUE}$BRANCH_NAME${RESET}."
 
-  if [ $(git -C $GIT_REPOS_PATH rev-list --left-right --count origin/$BRANCH_NAME...HEAD | awk '{print $1 + $2}') -ne 0 ]; then
-    warn "The local branch is not in sync with the remote"
-    USER_MUST_CHECK_REPOS=1
+    if [[ "$BRANCH_NAME" != "develop" && "$BRANCH_NAME" != "master" ]]; then
+      warn "A custom branch is used."
+      USER_MUST_CHECK_REPOS=1
+    fi
+
+    if git rev-parse @{u} > /dev/null 2>&1 && [ $(git -C $GIT_REPOS_PATH rev-list --left-right --count origin/$BRANCH_NAME...HEAD | awk '{print $1 + $2}') -ne 0 ]; then
+      warn "The local branch is not in sync with the remote"
+      USER_MUST_CHECK_REPOS=1
+    fi
   fi
 done
 if [ USER_MUST_CHECK_REPOS != 0 ]; then
@@ -74,15 +80,15 @@ fi
 
 PREPARE_E2E_K8S_OPTIONS=$(echo "$PREPARE_E2E_K8S_OPTIONS" | xargs)
 
-$(path2msys "$EVOTING_INFRASTRUCTURE_HOME")/kubernetes/local/prepare-e2e-k8s.sh $PREPARE_E2E_K8S_OPTIONS
+$(buildOsPathToScriptPath "$EVOTING_INFRASTRUCTURE_HOME")/kubernetes/local/prepare-e2e-k8s.sh $PREPARE_E2E_K8S_OPTIONS
 
 info "The kubernetes cluster is ready".
 
-read -p "Do you want to prepare the local computers? [y/n]: " response
+read -p "Do you want to prepare the local computers? [y/N]: " response
 case "$response" in
     [yY]|[yY][eE][sS])
         info "Preparing $COMPUTERS folder. Please wait..."
-        $(path2msys "$EVOTING_INFRASTRUCTURE_HOME")/scripts/prepare-computers-e2e.sh
+        $(buildOsPathToScriptPath "$EVOTING_INFRASTRUCTURE_HOME")/scripts/prepare-computers-e2e.sh
         ;;
     *)
         info "Do not create the local computers"
