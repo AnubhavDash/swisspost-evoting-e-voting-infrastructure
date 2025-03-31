@@ -1,4 +1,4 @@
-FROM postgres:17.2
+FROM postgres:17.4
 
 COPY ./resources/* /var/lib/postgresql
 
