@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# (c) Copyright 2024 Swiss Post Ltd.
+# (c) Copyright 2025 Swiss Post Ltd.
 #
 
 # Script to setup the docker dev environment for an end to end.
