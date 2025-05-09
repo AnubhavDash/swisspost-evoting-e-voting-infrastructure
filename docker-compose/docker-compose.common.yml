@@ -1,7 +1,7 @@
 services:
 
   jaeger:
-    image: jaegertracing/all-in-one:1.47.0
+    image: jaegertracing/all-in-one:1.68.0@sha256:6279882637ae03e70f519965d2ba5ca84cb785f4baf4f0d7237e827a37c33a42
     hostname: jaegertracing
     container_name: jaegertracing
     ports:
