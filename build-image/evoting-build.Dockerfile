@@ -1,4 +1,4 @@
-FROM docker.io/eclipse-temurin:21.0.7_6-jdk-jammy
+FROM docker.io/eclipse-temurin:21.0.7_6-jdk-jammy@sha256:f6a8c1fa599b87204767b60c77d656331ce2460b57880d791114d842afd4b548
 
 USER root
 
@@ -53,14 +53,14 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     # Install node
     install xz-utils
     mkdir -p /opt/customtools/node
-    curl -ksSL -o node.tar.xz https://nodejs.org/dist/v20.17.0/node-v20.17.0-linux-x64.tar.xz
+    curl -ksSL -o node.tar.xz https://nodejs.org/dist/v20.19.1/node-v20.19.1-linux-x64.tar.xz
     tar xvJf node.tar.xz -C /opt/customtools/node
     rm node.tar.xz
 
 EOF
 
 ENV MAVEN_HOME="/opt/customtools/maven/apache-maven-3.9.9/"
-ENV NODE_HOME="/opt/customtools/node/node-v20.17.0-linux-x64/"
+ENV NODE_HOME="/opt/customtools/node/node-v20.19.1-linux-x64/"
 ENV PATH="${MAVEN_HOME}bin/:${NODE_HOME}bin:${PATH}"
 
 USER baseuser
