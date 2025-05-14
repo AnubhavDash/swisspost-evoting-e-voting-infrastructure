@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# (c) Copyright 2025 Swiss Post Ltd.
+# (c) Copyright 2024 Swiss Post Ltd.
+#
 #
 
 # Exit if any line failed
@@ -8,12 +9,11 @@ set -e
 
 # Global variables.
 PC_NAME="PC-TALLY"
-DC_STICKS_NAME="DC-STICKS"
 
 # Secure Data Manager folders.
 DIRECT_TRUST_TALLY="direct-trust-tally"
 SDM="secure-data-manager"
-SDM_WORKSPACE="SDM-Workspace"
+SDM_WORKSPACE="SDM-workspace"
 VERIFIER_OUTPUT="VERIFIER-Output"
 
 DEBUG_CONFIG=''
@@ -23,7 +23,7 @@ SEED=''
 SETTINGS_JSON=''
 DIRECT_TRUST_KEYSTORE=''
 DIRECT_TRUST_PASSWORD=''
-STOP_CONTAINER=false
+STOP_DOCKER=false
 CREATE_SHORTCUTS=false
 SKIP_UNZIP_SDM=false
 SKIP_DELETE_UNZIP_SDM=false
@@ -116,8 +116,8 @@ prepare_secure_data_manager() {
   PC_TALLY_WORKSPACE="$PC_TALLY_SEED/$SDM_WORKSPACE"
   mkdir -p "$PC_TALLY_WORKSPACE"
 
-  DC_STICKS_VERIFIER_OUTPUT="$DC_STICKS_SEED/$VERIFIER_OUTPUT"
-  mkdir -p "$DC_STICKS_VERIFIER_OUTPUT"
+  PC_TALLY_VERIFIER_OUTPUT="$PC_TALLY_SEED/$VERIFIER_OUTPUT"
+  mkdir -p "$PC_TALLY_VERIFIER_OUTPUT"
 
   PC_TALLY_DIRECT_TRUST_TALLY="$PC_TALLY/$DIRECT_TRUST_TALLY"
   mkdir -p "$PC_TALLY_DIRECT_TRUST_TALLY"
@@ -128,26 +128,26 @@ prepare_secure_data_manager() {
   PC_TALLY_SDM="$PC_TALLY/$SDM"
   cp -R "$DIR_SDM" "$PC_TALLY"
 
-  COMPATIBLE_SDM_PATH="$(compatibleSdmAppPath "$PC_TALLY_SDM/resources/app/electron")"
+  cp "$DEBUG_CONFIG" "$PC_TALLY_SDM/resources/app/electron"
+  cp "$SETTINGS_JSON" "$PC_TALLY_SDM/resources/app/electron"
 
-  cp "$DEBUG_CONFIG" "$COMPATIBLE_SDM_PATH"
-  cp "$SETTINGS_JSON" "$COMPATIBLE_SDM_PATH"
-  PC_TALLY_SETTINGS_FILE="$COMPATIBLE_SDM_PATH/settings.json"
-
-  _sed "s#\"value\": \"OUTPUT_VERIFIER_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $DC_STICKS_VERIFIER_OUTPUT)\"#" "$PC_TALLY_SETTINGS_FILE"
-  _sed "s#\"value\": \"TALLY_WORKSPACE_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_TALLY_WORKSPACE)\"#" "$PC_TALLY_SETTINGS_FILE"
-  _sed "s#\"value\": \"DIRECT_TRUST_TALLY_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_TALLY_DIRECT_TRUST_TALLY/local_direct_trust_keystore_sdm_tally.p12)\"#" "$PC_TALLY_SETTINGS_FILE"
-  _sed "s#\"value\": \"DIRECT_TRUST_PWD_TALLY_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_TALLY_DIRECT_TRUST_TALLY/local_direct_trust_pw_sdm_tally.txt)\"#" "$PC_TALLY_SETTINGS_FILE"
+  PC_TALLY_SETTINGS_FILE="$PC_TALLY_SDM/resources/app/electron/settings.json"
+  sed -i "s#\"value\": \"OUTPUT_VERIFIER_PATH_TO_REPLACE\"#\"value\": \"$PC_TALLY_VERIFIER_OUTPUT\"#" "$PC_TALLY_SETTINGS_FILE"
+  sed -i "s#\"value\": \"TALLY_WORKSPACE_TO_REPLACE\"#\"value\": \"$PC_TALLY_WORKSPACE\"#" "$PC_TALLY_SETTINGS_FILE"
+  PC_TALLY_DIRECT_TRUST_TALLY_PATH="$PC_TALLY_DIRECT_TRUST_TALLY/local_direct_trust_keystore_sdm_tally.p12"
+  PC_TALLY_DIRECT_TRUST_TALLY_PWD_TALLY_PATH="$PC_TALLY_DIRECT_TRUST_TALLY/local_direct_trust_pw_sdm_tally.txt"
+  sed -i "s#\"value\": \"DIRECT_TRUST_TALLY_PATH_TO_REPLACE\"#\"value\": \"$PC_TALLY_DIRECT_TRUST_TALLY_PATH\"#" "$PC_TALLY_SETTINGS_FILE"
+  sed -i "s#\"value\": \"DIRECT_TRUST_PWD_TALLY_PATH_TO_REPLACE\"#\"value\": \"$PC_TALLY_DIRECT_TRUST_TALLY_PWD_TALLY_PATH\"#" "$PC_TALLY_SETTINGS_FILE"
 
   if [ "$SKIP_DELETE_UNZIP_SDM" = false ] ; then
     info "Removing originally extracted Secure Data Manager package..."
     rm -rf "$DIR_SDM"
   fi
 
-  if [ "$STOP_CONTAINER" = true ] ; then
+  if [ "$STOP_DOCKER" = true ] ; then
     # Stop Secure Data Manager dockerized instance if exist.
-    info "Stopping Docker Secure Data Manager tally..."
-    kubectl -n local scale --replicas=0 deployment/secure-data-manager-tally > /dev/null 2>&1 || true
+    info "Stopping Docker Secure Data Manager tally container..."
+    docker stop secure-data-manager-tally > /dev/null 2>&1 || true
   fi
 
   create_secure_data_manager_shortcut
@@ -160,17 +160,17 @@ prepare_secure_data_manager() {
 while [[ $# -gt 0 ]]; do
   case $1 in
     --debug-config)
-      DEBUG_CONFIG=$(buildOsPathToScriptPath "$2")
+      DEBUG_CONFIG="$2"
       shift
       shift
       ;;
     --path)
-      DIR=$(buildOsPathToScriptPath "$2")
+      DIR=$(cygpath.exe --mixed -a "$2")
       shift
       shift
       ;;
     --secure-data-manager)
-      SECURE_DATA_MANAGER_PACKAGE=$(buildOsPathToScriptPath "$2")
+      SECURE_DATA_MANAGER_PACKAGE="$2"
       shift
       shift
       ;;
@@ -180,22 +180,22 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     --settings)
-      SETTINGS_JSON=$(buildOsPathToScriptPath "$2")
+      SETTINGS_JSON="$2"
       shift
       shift
       ;;
     --direct-trust-keystore)
-      DIRECT_TRUST_KEYSTORE=$(buildOsPathToScriptPath "$2")
+      DIRECT_TRUST_KEYSTORE="$2"
       shift
       shift
       ;;
     --direct-trust-password)
-      DIRECT_TRUST_PASSWORD=$(buildOsPathToScriptPath "$2")
+      DIRECT_TRUST_PASSWORD="$2"
       shift
       shift
       ;;
-    --stop-container)
-      STOP_CONTAINER=true
+    --stop-docker)
+      STOP_DOCKER=true
       shift
       ;;
     --create-shortcuts)
@@ -223,7 +223,7 @@ while [[ $# -gt 0 ]]; do
       echo -e '--settings [FILE] \t\t Provide the path to the settings file to be used in the Secure Data Manager.'
       echo -e '--direct-trust-keystore [FILE] \t Provide the path to the direct trust keystore file to be used in the Secure Data Manager.'
       echo -e '--direct-trust-password [FILE] \t Provide the path to the direct trust password file to be used in the Secure Data Manager.'
-      echo -e '--stop-container \t\t\t Optional: stop the Secure Data Manager tally container.'
+      echo -e '--stop-docker \t\t\t Optional: stop the Docker Secure Data Manager tally container.'
       echo -e '--create-shortcuts \t\t Optional: create shortcuts for the applications in provided path directory.'
       echo -e '--skip-unzip-sdm \t\t Optional: skip the unzip of the Secure Data Manager package.'
       echo -e '--skip-delete-unzip-sdm \t Optional: skip the deletion of the unzipped Secure Data Manager package.'
@@ -240,7 +240,6 @@ done
 check_mandatory_options
 
 PC_TALLY="$DIR/$PC_NAME"
-DC_STICKS="$DIR/$DC_STICKS_NAME"
 
 # Prepare target directory (exist or create, is empty)
 if [ -d "$DIR" ]
@@ -259,10 +258,5 @@ mkdir "$PC_TALLY"
 
 PC_TALLY_SEED="$PC_TALLY/$SEED"
 mkdir "$PC_TALLY_SEED"
-
-mkdir -p "$DC_STICKS"
-
-DC_STICKS_SEED="$DC_STICKS/$SEED"
-mkdir -p "$DC_STICKS_SEED"
 
 prepare_secure_data_manager
