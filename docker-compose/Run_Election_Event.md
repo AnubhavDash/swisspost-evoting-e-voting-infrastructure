@@ -4,7 +4,7 @@
 **In order to facilitate the testing in a local development environment this guide simplifies certain configurations.**\
 **All keys, certificates and passwords provided are pre-generated for the purpose of these tests only.**\
 **In real election events the transfers between the air-gapped machines are performed with USB Sticks.**\
-**Make sure the system is ready using the ```docker ps``` command to check that all docker containers are healthy.**
+**Make sure the system is ready using the ```docker ps``` command to check that all docker containers are healthy (except message-broker-2).**
 
 **Placeholders:**
 
@@ -218,9 +218,9 @@ tag `<votingCard>...</votingCard>`. For each voting card, the last 3 pieces of i
     + the date of birth (`01.06.1944`).
 4. Click on **Start**.
 5. Make your selection and click on **Next**.
-6. Review your selection, click on **Seal ballot**, click on **Yes, seal vote** and wait for the process to finish successfully.
+6. Review your selection, click on **Encrypt and transmit vote**, click on **Yes, encrypt and transmit vote** and wait for the process to finish successfully.
 7. Confirm your selection and enter your `confirmation code`.
-8. Click on **Cast vote** and wait for the process to finish successfully.
+8. Click on **Vote** and wait for the process to finish successfully.
 9. Verify that the displayed `finalization code` matches yours.
 10. Click on **Quit**.
 11. Repeat the process for another voting card or close the browser when you want to proceed.
