@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# (c) Copyright 2024 Swiss Post Ltd.
+# (c) Copyright 2025 Swiss Post Ltd.
 #
 
 set -o errexit
@@ -129,8 +129,8 @@ find . \
   -exec sed -i '/"resolved": "http.*/d' {} \;
 
 # Build
-# Maven options to clean install while skipping tests execution.
-maven_options="clean install -DskipTests $mvn_settings"
+# Maven options to clean install while skipping tests execution and ensuring parallel build with 1.5 threads per CPU where possible.
+maven_options="clean install -DskipTests -T 1.5C $mvn_settings"
 for module in "crypto-primitives" "crypto-primitives-ts" "e-voting-libraries" "e-voting" "verifier" "data-integration-service"; do
     info "Building $module. Please wait..."
     mvn $maven_options -f "$module"

@@ -72,7 +72,7 @@ The following table indicates the versions of the e-voting system that can be us
 
 - **Install Docker Desktop on Windows**
 
-  The e-voting end-to-end test environment requires Docker to deploy services in Docker containers. Therefore, you need to install Docker on the
+  The e-voting end-to-end test environment requires Docker and Kubernetes to deploy services in Docker containers. Therefore, you need to install Docker on the
   machine that will run the end-to-end.
 
   Follow the instructions here: [Install Docker Desktop on Windows](https://docs.docker.com/desktop/install/windows-install/)
@@ -93,7 +93,7 @@ The following table indicates the versions of the e-voting system that can be us
 
 ## Build, configure and start all services
 
-Once you fulfill all prerequisites, you can run the `e2e.sh` script in an **administrative Unix shell under your Windows machine**. If you don't want to run the script in an
+Once you fulfill all prerequisites, you can run the `e2e.sh` script in an administrative Unix shell under your Windows machine. If you don't want to run the script in an
 administrative shell, you can also run the script as a normal user. In this case, the script will not create shortcuts for easy access to the
 different services.
 
@@ -101,19 +101,17 @@ different services.
 ./e2e.sh
 ```
 
-This script builds and deploys all services of the e-voting system within a few minutes.
+This script builds and deploys all services of the e-voting system. It also creates, in the folder containing the e2e.sh script, a
+folder `secure-data-manager` containing the preconfigured Secure Data Manager instance.
 
-Once the script has built and deployed all e-voting services, you will be asked about which dataset to use for running an Election Event. You should select the first (`Post_E2E_DEV`).
+Moreover, once the script has built and deployed all e-voting services, it starts to listen to the output logs of the Docker containers.
 
-Once chosen, the script will create a `computers` folder with the preconfigured Secure Data Manager, Data Integration Service and Verifier instances.
+As soon as all services are healthy, you can go to the next section. To check if all services are healthy, you can inspect the result of the following
+command:
 
-Finally, it starts to listen to the output logs of the Docker containers.
-
-Before going to the next section, check if the services ar healthy using the following command:
 ```sh
 docker ps
 ```
-All services, except message-broker-2, must be healthy before going any further.
 
 ### Extra Information: Additional manual configuration of the Secure Data Manager (ONLINE mode) when running the docker services on a different machine
 
@@ -127,4 +125,4 @@ http://DOCKER_SERVER_INSTANCE_IP:7000
 
 ## Run an Election Event
 
-In order to carry out an election event, please follow the [Run Election Event-Guide.](docker-compose/Run_Election_Event.md)
+In order to carry out an election event, please follow the [Run Election Event-Guide.](Run_Election_Event.md)

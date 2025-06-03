@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 #
-# (c) Copyright 2024 Swiss Post Ltd.
-#
+# (c) Copyright 2025 Swiss Post Ltd.
 #
 
 # Exit if any line failed
@@ -78,10 +77,10 @@ prepare_verifier() {
 
   # Validate the Verifier assembly is present
   if compgen -G "$VERIFIER_PACKAGE" > /dev/null; then
-    info "Verifier assembly found with version $(basename $VERIFIER_PACKAGE | sed 's/verifier-assembly-\(.*\)\.zip/\1/')."
+      info "Verifier assembly found with version $(basename "$VERIFIER_PACKAGE" | sed -E 's/verifier-assembly-(.*)\.zip/\1/')."
   else
-    warn "Impossible to find the assembled Verifier. Please run the Verifier assembly to be able to install the Verifier in ${PC_NAME}. Ignoring."
-    exit 0
+      warn "Impossible to find the assembled Verifier. Please run the Verifier assembly to be able to install the Verifier in ${PC_NAME}. Ignoring."
+      exit 0
   fi
 
   # Unzip verifier
@@ -104,13 +103,14 @@ prepare_verifier() {
   PC_VERIFIER_VERIFIER="$PC_VERIFIER/$VERIFIER"
   cp -R "$DIR_VERIFIER" "$PC_VERIFIER"
 
-  PC_VERIFIER_APPLICATION_PROPERTIES_FILE="$PC_VERIFIER_VERIFIER/resources/application.properties"
-  sed -i "s|import\.zip\.decryption\.password=|import\.zip\.decryption\.password=$DECRYPTION_PASSWORD|g" "$PC_VERIFIER_APPLICATION_PROPERTIES_FILE"
-  sed -i "s|^#dataset\.unzip\.location=$|dataset\.unzip\.location=${PC_VERIFIER_WORKSPACE}|g" "$PC_VERIFIER_APPLICATION_PROPERTIES_FILE"
-  PC_VERIFIER_DIRECT_TRUST_PATH="$PC_VERIFIER_DIRECT_TRUST/local_direct_trust_keystore_verifier.p12"
-  PC_VERIFIER_DIRECT_TRUST_PWD_PATH="$PC_VERIFIER_DIRECT_TRUST/local_direct_trust_pw_verifier.txt"
-  sed -i "s|./direct-trust/public_keys_keystore_verifier\.p12|${PC_VERIFIER_DIRECT_TRUST_PATH}|g" "$PC_VERIFIER_APPLICATION_PROPERTIES_FILE"
-  sed -i "s|./direct-trust/public_keys_keystore_verifier_pw\.txt|${PC_VERIFIER_DIRECT_TRUST_PWD_PATH}|g" "$PC_VERIFIER_APPLICATION_PROPERTIES_FILE"
+  PC_VERIFIER_APPLICATION_YAML_FILE="$PC_VERIFIER_VERIFIER/resources/application.yaml"
+
+  _sed -e "/^#dataset:/,/^#.*location:.*$/{s|^#||;s|location:.*|location: $(scriptPathToExecutionOsPath $PC_VERIFIER_WORKSPACE)|}" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+  _sed -e "s|password: # example: LongPassword_Encryption1|password: $DECRYPTION_PASSWORD|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+  PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH="$(scriptPathToExecutionOsPath $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_keystore_verifier.p12)"
+  _sed -e "s|location: # example: ./direct-trust/local_direct_trust_keystore_verifier.p12|location: $PC_VERIFIER_DIRECT_TRUST_KEYSTORE_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
+  PC_VERIFIER_DIRECT_TRUST_PASSWORD_PATH="$(scriptPathToExecutionOsPath $PC_VERIFIER_DIRECT_TRUST/local_direct_trust_pw_verifier.txt)"
+  _sed -e "s|location: # example: ./direct-trust/local_direct_trust_pw_verifier.txt|location: $PC_VERIFIER_DIRECT_TRUST_PASSWORD_PATH|g" "$PC_VERIFIER_APPLICATION_YAML_FILE"
 
   info "Removing originally extracted Verifier assembly..."
   rm -rf "$DIR_VERIFIER"
@@ -125,12 +125,12 @@ prepare_verifier() {
 while [[ $# -gt 0 ]]; do
   case $1 in
     --path)
-      DIR=$(cygpath.exe --mixed -a "$2")
+      DIR=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --verifier)
-      VERIFIER_PACKAGE="$2"
+      VERIFIER_PACKAGE=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
@@ -140,12 +140,12 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     --direct-trust-keystore)
-      DIRECT_TRUST_KEYSTORE="$2"
+      DIRECT_TRUST_KEYSTORE=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
     --direct-trust-password)
-      DIRECT_TRUST_PASSWORD="$2"
+      DIRECT_TRUST_PASSWORD=$(buildOsPathToScriptPath "$2")
       shift
       shift
       ;;
@@ -190,10 +190,6 @@ else
   mkdir -p "$DIR"
 	info "Directory $DIR created."
 fi
-
-############
-### Main ###
-############
 
 info "Creating $PC_VERIFIER..."
 mkdir "$PC_VERIFIER"

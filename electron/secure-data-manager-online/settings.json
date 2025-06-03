@@ -1,0 +1,57 @@
+[
+  {
+    "id": 0,
+    "mode": "ONLINE",
+    "defaultWorkspace": false,
+    "properties": [
+      {
+        "key": "sdm.election-event-seed",
+        "value": "NE_20231124_TT05"
+      },
+      {
+        "key": "sdm.path.workspace",
+        "value": "ONLINE_WORKSPACE_TO_REPLACE"
+      },
+      {
+        "key": "sdm.path.voter-portal-configuration",
+        "value": "ONLINE_VP_CONFIGURATION_TO_REPLACE"
+      },
+      {
+        "key": "voter-portal.host",
+        "value": "http://localhost:7000"
+      },
+      {
+        "key": "voting-server.host",
+        "value": "http://localhost:8016"
+      },
+      {
+        "key": "role.isSetup",
+        "value": "false"
+      },
+      {
+        "key": "role.isTally",
+        "value": "false"
+      },
+      {
+        "key": "server.port",
+        "value": "8092"
+      },
+      {
+        "key": "sdm.path.export",
+        "value": "OUTPUT_PATH_TO_REPLACE"
+      },
+      {
+        "key": "sdm.process.data-exchange.zip-password",
+        "value": "LongPassword_Encryption1"
+      },
+      {
+        "key": "sdm.process.collect-data-verifier.zip-password",
+        "value": "LongPassword_Encryption1"
+      },
+      {
+        "key": "database.password",
+        "value": "LongPassword_Encryption1"
+      }
+    ]
+  }
+]

@@ -1,7 +1,6 @@
 #!/bin/bash
 #
-# (c) Copyright 2024 Swiss Post Ltd.
-#
+# (c) Copyright 2025 Swiss Post Ltd.
 #
 
 # Define color codes
@@ -26,7 +25,12 @@ error() {
 open_explorer() {
   (CURRENT_DIR=$(pwd)
   cd "${DIR}" || exit 1
-  explorer .
+
+  if [[ "$OSTYPE" == "darwin"* ]]; then open .
+  elif [[ "$OSTYPE" == "msys" || "$OSTYPE" == "win32" ]]; then explorer .
+  else echo "Unsupported operating system." >&2
+  fi
+
   cd "${CURRENT_DIR}")  || exit 1 &
 }
 
@@ -36,7 +40,7 @@ prompt_for_deletion() {
     case "$response" in
         [yY]|[yY][eE][sS])
             info "Deleting content..."
-            rm -rf "$DIR"
+            $(cd "$DIR" && rm -rf * )
             ;;
         *)
             error "Exiting without deleting. Consider deleting the content manually it before retrying."
@@ -45,9 +49,74 @@ prompt_for_deletion() {
     esac
 }
 
-reset_test_data() {
-  rm -rf "${EVOTING_INFRASTRUCTURE_HOME}"/docker-compose/testdata
-  cp -r "${EVOTING_INFRASTRUCTURE_HOME}"/testdata "${EVOTING_INFRASTRUCTURE_HOME}"/docker-compose/testdata
-  mkdir -p "$EVOTING_INFRASTRUCTURE_HOME"/docker-compose/testdata/message-broker
-  find "$EVOTING_HOME/message-broker/" -type d -name "node*" -exec cp -r {}  "$EVOTING_INFRASTRUCTURE_HOME"/docker-compose/testdata/message-broker \;
+# Convert a path from your build OS to a path compatible with the build scripts (mysys format).
+#
+# - On a Windows platform, your environment variables for HOMES may be in Windows format and need to be adapted.
+# - On a macOS platform, the path must be enforced to be absolute.
+# - On a WSL Linux, nothing needs to be done.
+buildOsPathToScriptPath() {
+  local path="$1"
+
+  # Otherwise, process the path normally based on the operating system.
+  case "$(uname -s)" in
+    Darwin)
+      echo "$(realpath $path)"  # Convert to absolute path on macOS.
+      ;;
+    Linux)
+      echo "$path"  # Return the path as-is on Linux.
+      ;;
+    CYGWIN*|MINGW32*|MINGW64*|MSYS*)
+      echo "$(cygpath.exe --mixed -a $path)"  # Convert to mixed format (Windows-style) on Cygwin/MinGW/MSYS.
+      ;;
+    *)
+      echo "Unknown operating system."
+      exit 1
+      ;;
+  esac
+}
+
+# Convert a path from the build scripts (mysys format) to a path that the execution OS can understand.
+#
+# - On a Windows and OSX the mysys format is compatible, so nothing to do
+# - On a wsl linux, we need to change the mount path by the disk itself.
+scriptPathToExecutionOsPath() {
+  case "$(uname -s)" in
+      Linux)
+        echo "$(echo "$1" | sed 's|/mnt/\([a-z]\)|\U\1:|')"
+        ;;
+      Darwin|CYGWIN*|MINGW32*|MINGW64*|MSYS*)
+        echo "$1"
+        ;;
+      *)
+        echo "Unknown system."
+        exit 1
+        ;;
+    esac
+}
+
+# Convert a path related to the sdm application (mysys format) into an OSX application path (mysys format).
+#
+# OSX need the app to have a special bundled structure to be able to run it.
+compatibleSdmAppPath() {
+  case "$(uname -s)" in
+      Darwin)
+        echo "$(echo "$1" | sed 's|/resources/|/SecureDataManager.app/Contents/Resources/|')"
+        ;;
+      Linux|CYGWIN*|MINGW32*|MINGW64*|MSYS*)
+        echo "$1"
+        ;;
+      *)
+        echo "Unknown system."
+        ;;
+    esac
+
+}
+
+# Use a custom sed depending on th OS (because of OSX)
+_sed() {
+  if [[ "$(uname -s)" == "Darwin" ]]; then
+    sed -i '' "$@"
+  else
+    sed -i "$@"
+  fi
 }
