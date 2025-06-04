@@ -1,0 +1,50 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: voter-portal
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: voter-portal
+  strategy: {}
+  template:
+    metadata:
+      labels:
+          app: voter-portal
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: voter-portal
+      containers:
+      - env:
+        - name: TZ
+          value: Europe/Zurich
+        image: localhost:5222/e-voting/voter-portal:1.5.0.0-SNAPSHOT
+        imagePullPolicy: Always
+        name: voter-portal
+        ports:
+        - containerPort: 7000
+        resources:
+          limits:
+            memory: 300Mi
+          requests:
+            cpu: 2m
+            memory: 100Mi
+        volumeMounts:
+          - name: http-config
+            mountPath: /usr/local/apache2/conf/httpd.conf
+            subPath: httpd.conf
+
+      hostname: voter-portal
+      restartPolicy: Always
+      serviceAccountName: ""
+      volumes:
+        - name: http-config
+          configMap:
+            name: vp-httpd-configmap

@@ -1,0 +1,17 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: voter-portal
+spec:
+  rules:
+    - host: "localhost"
+      http:
+        paths:
+        - backend:
+            service:
+              name: voter-portal
+              port:
+                number: 7000
+          pathType: Prefix
+          path: /vote

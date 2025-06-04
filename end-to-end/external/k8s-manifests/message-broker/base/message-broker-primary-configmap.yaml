@@ -1,0 +1,291 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: message-broker-primary-configmap
+data:
+  artemis-roles.properties: |-
+    admin=artemis
+    voting-server=user-voting-server
+    control-component-1=user-control-component-1
+    control-component-2=user-control-component-2
+    control-component-3=user-control-component-3
+    control-component-4=user-control-component-4
+  artemis-users.properties: |-
+    artemis=ENC(1024:AE95FB8FDE1C47FB2A9053836DB840FC94F3A1758F5AA6B5E3B21C0E251C90AA:D37AAF5A5DC15163108301B96E09C066AD503CAF847B5CC79F9037F93870ED2A86E22A81A86C4F05376425E1D17C21FCA046F2D1AEB407C50EBBCE889303368B)
+    user-voting-server=ENC(1024:72D00220D2C7DB65991A97C08448F81A174CED993943D8AC2EBFC5AAA3F770EA:92EED2426A43081E0632D581E82BDA6DA05D077C323A00B8B4F1CCA4BFD5AAFAE707D0ACED4582117E3BECA1E284A9D15F73A6D633D8C5833FAD2A83ECE5A5B7)
+    user-control-component-1=ENC(1024:D2FEA2F27DEF1A292AC4D383C676EE2DB476EA1808B92B04388B1EC7A8006784:5A568D8BA000756F428253001153A0C503604B6DF9D3D363E8AEEB1E8388AFD24E302AF3032B0365C5094054DD3F402715FE02A41BE9C8F29E674198FE3CA5B2)
+    user-control-component-2=ENC(1024:59F877044939966E4338AAEE3FA02CD1CB672C96C76EC8AF4A16401907943ABD:0193ED25EFB77C19066FFBBC2B7C3772E43D1C923FAAE68CFA46289D0F94B07A9C9FF3407A1A7EB913652D6EF7B6F4445919669AB377F6BB7F2738FBDBC7CA75)
+    user-control-component-3=ENC(1024:7446F6EEF50340513D3A409FE5E5723D3763D3A0703A5DDD11DE8457044FC2D7:9ACD454404D78FA1A67BC5E15D3FB2B58BEECC7AAEC26AA416FE210623D62768D0BB9AA78E5B76CF871BC70E8A0387AE3BCE1F6966EA9C17ECF1D6831CAA4A38)
+    user-control-component-4=ENC(1024:8CB665ADCA38A9FB7450521DE56E51F9BE2DA6ED283E63FDC14FADAD968496C9:3E4921916927722D774A2B13D2F6D740269FDBDB15362BE7F36E6C60B081EEEEE6E7066F8C8556A71DBCDA3044E0EDDCB1A790DDFE91B365C868ADB60B3682EC)
+  artemis.profile: |
+    ARTEMIS_HOME='/opt/activemq-artemis'
+    ARTEMIS_INSTANCE='/var/lib/artemis-instance'
+    ARTEMIS_DATA_DIR='/var/lib/artemis-instance/data'
+    ARTEMIS_ETC_DIR='/var/lib/artemis-instance/etc'
+    ARTEMIS_OOME_DUMP='/var/lib/artemis-instance/log/oom_dump.hprof'
+    ARTEMIS_INSTANCE_URI='file:/var/lib/artemis-instance/./'
+    ARTEMIS_INSTANCE_ETC_URI='file:/var/lib/artemis-instance/./etc/'
+    HAWTIO_ROLE='admin'
+
+    if [ -z "$JAVA_ARGS" ]; then
+      JAVA_ARGS="-XX:AutoBoxCacheMax=20000 -XX:+PrintClassHistogram -XX:+UseG1GC -XX:+UseStringDeduplication -Xms512M -Xmx2G -Dhawtio.disableProxy=true -Dhawtio.realm=activemq -Dhawtio.offline=true -Dhawtio.rolePrincipalClasses=org.apache.activemq.artemis.spi.core.security.jaas.RolePrincipal -Dhawtio.http.strictTransportSecurity=max-age=31536000;includeSubDomains;preload -Djolokia.policyLocation=${ARTEMIS_INSTANCE_ETC_URI}jolokia-access.xml -Dlog4j2.disableJmx=true "
+    fi
+  bootstrap.xml: |
+    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <broker xmlns="http://activemq.apache.org/schema">
+      <security-manager class-name="org.apache.activemq.artemis.spi.core.security.ActiveMQBasicSecurityManager">
+        <property key="bootstrapUserFile" value="artemis-users.properties"/>
+        <property key="bootstrapRoleFile" value="artemis-roles.properties"/>
+      </security-manager>
+      <server configuration="file:/var/lib/artemis-instance/etc/broker.xml"/>
+      <web path="web" rootRedirectLocation="console">
+            <binding name="artemis" uri="http://0.0.0.0:8161">
+      
+          <app name="branding" url="activemq-branding" war="activemq-branding.war"/>
+          <app name="plugin" url="artemis-plugin" war="artemis-plugin.war"/>
+          <app name="console" url="console" war="console.war"/>
+        </binding>
+      </web>
+    </broker>
+  broker.xml: |
+    <?xml version='1.0'?>
+    <configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns="urn:activemq" xsi:schemaLocation="urn:activemq /schema/artemis-configuration.xsd">
+    
+      <core xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:activemq:core" xsi:schemaLocation="urn:activemq:core ">
+      
+        <name>primary</name>
+        <persistence-enabled>true</persistence-enabled>
+        <max-redelivery-records>1</max-redelivery-records>
+        <journal-type>ASYNCIO</journal-type>
+        <paging-directory>/var/lib/artemis-instance/shared-store/paging</paging-directory>
+        <bindings-directory>/var/lib/artemis-instance/shared-store/bindings</bindings-directory>
+        <journal-directory>/var/lib/artemis-instance/shared-store/journal</journal-directory>
+        <large-messages-directory>/var/lib/artemis-instance/shared-store/large-messages</large-messages-directory>
+        <journal-datasync>true</journal-datasync>
+        <journal-min-files>2</journal-min-files>
+        <journal-pool-files>10</journal-pool-files>
+        <journal-device-block-size>4096</journal-device-block-size>
+        <journal-file-size>10M</journal-file-size>
+        <journal-buffer-timeout>100000</journal-buffer-timeout>
+        <journal-max-io>4096</journal-max-io>
+        <disk-scan-period>5000</disk-scan-period>
+        <max-disk-usage>90</max-disk-usage>
+        <critical-analyzer>true</critical-analyzer>
+        <critical-analyzer-timeout>120000</critical-analyzer-timeout>
+        <critical-analyzer-check-period>60000</critical-analyzer-check-period>
+        <critical-analyzer-policy>HALT</critical-analyzer-policy>
+        <page-sync-timeout>2600000</page-sync-timeout>
+        <global-max-size>-1</global-max-size>
+        <global-max-messages>-1</global-max-messages>
+        
+        <ha-policy>
+          <shared-store>
+            <primary>
+              <failover-on-shutdown>true</failover-on-shutdown>
+            </primary>
+          </shared-store>
+        </ha-policy>
+        
+        <acceptors>
+          <acceptor name="primary">tcp://message-broker-1:61616?protocols=CORE</acceptor>
+        </acceptors>
+        
+        <connectors>
+          <connector name="primary">tcp://message-broker-1:61616</connector>
+          <connector name="backup">tcp://message-broker-2:61616</connector>
+        </connectors>
+      				
+        <cluster-user>admin</cluster-user>
+        <cluster-password>admin</cluster-password>
+        
+        <cluster-connections>
+          <cluster-connection name="dev-cluster">
+            <connector-ref>primary</connector-ref>
+            <static-connectors>
+              <connector-ref>backup</connector-ref>
+            </static-connectors>
+          </cluster-connection>
+        </cluster-connections>
+        
+        <security-settings>
+          <security-setting match="voting-server">
+            <permission type="consume" roles="voting-server,admin"/>
+            <permission type="send" roles="control-component-1,control-component-2,control-component-3,control-component-4,admin"/>
+          </security-setting>
+          <security-setting match="voting-server-aggregation">
+            <permission type="consume" roles="voting-server,admin"/>
+            <permission type="send" roles="voting-server,admin"/>
+          </security-setting>
+          <security-setting match="broadcast-topic-exchange">
+            <permission type="consume" roles="voting-server,admin"/>
+            <permission type="send" roles="voting-server,admin"/>
+            <permission type="createNonDurableQueue" roles="voting-server,admin"/>
+          </security-setting>
+          <security-setting match="control-components::control-component-1">
+            <permission type="consume" roles="control-component-1,admin"/>
+          </security-setting>
+            <security-setting match="control-components::control-component-2">
+            <permission type="consume" roles="control-component-2,admin"/>
+          </security-setting>
+          <security-setting match="control-components::control-component-3">
+            <permission type="consume" roles="control-component-3,admin"/>
+          </security-setting>
+          <security-setting match="control-components::control-component-4">
+            <permission type="consume" roles="control-component-4,admin"/>
+          </security-setting>
+            <security-setting match="control-components">
+            <permission type="send" roles="voting-server,admin"/>
+          </security-setting>
+          <security-setting match="#">
+            <permission type="createNonDurableQueue" roles="admin"/>
+            <permission type="deleteNonDurableQueue" roles="admin"/>
+            <permission type="createDurableQueue" roles="admin"/>
+            <permission type="deleteDurableQueue" roles="admin"/>
+            <permission type="createAddress" roles="admin"/>
+            <permission type="deleteAddress" roles="admin"/>
+            <permission type="consume" roles="admin"/>
+            <permission type="browse" roles="admin"/>
+            <permission type="send" roles="admin"/>
+            <!-- we need this otherwise ./artemis data imp wouldn't work -->
+            <permission type="manage" roles="admin"/>
+          </security-setting>
+        </security-settings>
+        
+        <address-settings>
+          <!-- if you define auto-create on certain queues, management has to be auto-create -->
+          <address-setting match="activemq.management#">
+            <dead-letter-address>DLQ</dead-letter-address>
+            <expiry-address>ExpiryQueue</expiry-address>
+            <redelivery-delay>0</redelivery-delay>
+            <!-- with -1 only the global-max-size is in use for limiting -->
+            <max-size-bytes>-1</max-size-bytes>
+            <message-counter-history-day-limit>10</message-counter-history-day-limit>
+            <address-full-policy>PAGE</address-full-policy>
+            <auto-create-queues>true</auto-create-queues>
+            <auto-create-addresses>true</auto-create-addresses>
+          </address-setting>
+          
+          <address-setting match="voting-server">
+            <dead-letter-address>DLA.voting-server</dead-letter-address>
+          </address-setting>
+          <address-setting match="control-components">
+            <dead-letter-address>DLA.control-components</dead-letter-address>
+          </address-setting>
+          
+          <!--default for catch all-->
+          <address-setting match="#">
+            <dead-letter-address>DLQ</dead-letter-address>
+            <expiry-address>ExpiryQueue</expiry-address>
+            
+            <redelivery-delay>20000</redelivery-delay>
+            <redelivery-delay-multiplier>2.0</redelivery-delay-multiplier>
+            <max-redelivery-delay>120000</max-redelivery-delay>
+            <max-delivery-attempts>8</max-delivery-attempts>
+            
+            <auto-create-queues>false</auto-create-queues>
+            <auto-create-addresses>false</auto-create-addresses>
+            <auto-delete-queues>false</auto-delete-queues>
+            <auto-delete-addresses>false</auto-delete-addresses>
+            
+            <!-- When we start applying the address-full-policy, e.g paging -->
+            <!-- Both are disabled by default, which means we will use the global-max-size/global-max-messages  -->
+            <max-size-bytes>-1</max-size-bytes>
+            <max-size-messages>-1</max-size-messages>
+            <address-full-policy>PAGE</address-full-policy>
+            <page-size-bytes>10M</page-size-bytes>
+            
+            <!-- When we read from paging into queues (memory) -->
+            <max-read-page-messages>-1</max-read-page-messages>
+            <max-read-page-bytes>20M</max-read-page-bytes>
+            
+            <!-- Limit on paging capacity before starting to throw errors -->
+            <page-limit-bytes>-1</page-limit-bytes>
+            <page-limit-messages>-1</page-limit-messages>
+            <management-browse-page-size>200</management-browse-page-size>
+            <management-message-attribute-size-limit>5242880</management-message-attribute-size-limit>
+          </address-setting>
+        </address-settings>
+        
+        <addresses>
+          <!-- Default addresses -->
+          <address name="DLQ">
+            <anycast>
+              <queue name="DLQ"/>
+            </anycast>
+          </address>
+          <address name="ExpiryQueue">
+            <anycast>
+              <queue name="ExpiryQueue"/>
+            </anycast>
+          </address>
+          <!-- Dead Letter Addresses -->
+          <address name="DLA.voting-server">
+            <anycast>
+              <queue name="DLA.voting-server"/>
+            </anycast>
+          </address>
+          <address name="DLA.control-components">
+            <anycast>
+              <queue name="DLA.control-components"/>
+            </anycast>
+          </address>
+          <!-- Addresses -->
+          <address name="voting-server">
+            <anycast>
+              <queue name="voting-server"/>
+            </anycast>
+          </address>
+          <address name="control-components">
+            <multicast>
+              <queue name="control-component-1">
+                <filter string="(nodeId IS NULL) OR (nodeId='1')"/>
+              </queue>
+              <queue name="control-component-2">
+                <filter string="(nodeId IS NULL) OR (nodeId='2')"/>
+              </queue>
+              <queue name="control-component-3">
+                <filter string="(nodeId IS NULL) OR (nodeId='3')"/>
+              </queue>
+              <queue name="control-component-4">
+                <filter string="(nodeId IS NULL) OR (nodeId='4')"/>
+              </queue>
+            </multicast>
+          </address>
+          <address name="broadcast-topic-exchange">
+            <multicast/>
+          </address>
+          <address name="voting-server-aggregation">
+            <anycast>
+              <queue name="voting-server-aggregation"/>
+            </anycast>
+          </address>
+        </addresses>
+      </core>
+    </configuration>
+  management.xml: |
+    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <management-context xmlns="http://activemq.apache.org/schema">
+      <authorisation>
+        <allowlist>
+          <entry domain="hawtio"/>
+        </allowlist>
+        <default-access>
+          <access method="list*" roles="admin"/>
+          <access method="get*" roles="admin"/>
+          <access method="is*" roles="admin"/>
+        </default-access>
+        <role-access>
+          <match domain="org.apache.activemq.artemis">
+            <access method="list*" roles="admin"/>
+            <access method="get*" roles="admin"/>
+            <access method="is*" roles="admin"/>
+            <access method="set*" roles="admin"/>
+            <!-- Note count and browse are need to access the browse tab in the console -->
+            <access method="browse*" roles="admin"/>
+            <access method="count*" roles="admin"/>
+            <access method="*" roles="admin"/>
+          </match>
+        </role-access>
+      </authorisation>
+    </management-context>

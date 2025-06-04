@@ -1,0 +1,115 @@
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: voting-server
+  annotations:
+    collectord.io/logs-type: ev_ovp_app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: voting-server
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        collectord.io/logs-escapeterminalsequences: "true"
+        collectord.io/logs-extraction: '(?:description: (?P<ev_description>[^,]+), isTest: (?P<ev_is_test>[^,]+), )?(?:alias: (?P<ev_alias>[^,]+), )?startTime: (?P<ev_start_time>[^,]+), finishTime: (?P<ev_finish_time>[^\]]+)'
+      labels:
+        app: voting-server
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: voting-server
+      containers:
+      - env:
+        - name: SPRING_ARTEMIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: voting-server-secret
+              key: voting_server_message_broker_password
+        - name: JAVA_TOOL_OPTIONS
+          value: |-
+            -Xms512m -Xmx5g -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/home/evote/logs
+            -Xlog:gc=info:file=/home/evote/logs/gc.log:time,uptime,pid,level,tags:filecount=5,filesize=20m
+            -Dserver.port=8016
+            -Dreactor.netty.http.server.accessLogEnabled=true
+            -Dlogging.level.com.zaxxer.hikari.HikariConfig=DEBUG
+            -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:6016
+        - name: ACCESS_TIMEOUT
+          value: "60"
+        - name: TZ
+          value: Europe/Zurich
+        - name: SPRING_ARTEMIS_BROKER_URL
+          value: (tcp://message-broker-1:61616,tcp://message-broker-2:61616)?ha=true
+        - name: SPRING_ARTEMIS_USER
+          value: artemis
+        - name: SPRING_DATASOURCE_HIKARI_MAXLIFETIME
+          value: "540000"
+        - name: SPRING_OUTPUT_ANSI_ENABLED
+          value: always
+        - name: SPRING_QUARTZ_PROPERTIES_ORG_QUARTZ_JOBSTORE_DRIVERDELEGATECLASS
+          value: org.quartz.impl.jdbcjobstore.PostgreSQLDelegate
+        - name: SPRING_FLYWAY_ENABLED
+          value: "True"
+
+
+        - name: MULTITENANCY_TENANTS_IT_DATASOURCE_URL
+          value: jdbc:postgresql://database-standalone:5432/it?currentSchema=voting_server
+        - name: MULTITENANCY_TENANTS_IT_DATASOURCE_USERNAME
+          value: it_voting_server
+        - name: MULTITENANCY_TENANTS_IT_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+                name: voting-server-secret
+                key: it_voting_server_database_password
+        - name: MULTITENANCY_TENANTS_IT_DIRECT_TRUST_KEYSTORE_LOCATION
+          value: /keystore-ro/it_direct_trust_keystore_voting_server.p12
+        - name: MULTITENANCY_TENANTS_IT_DIRECT_TRUST_PASSWORD_LOCATION
+          value: /keystore-ro/it_direct_trust_pw_voting_server.txt
+
+        livenessProbe:
+          httpGet:
+            path: "/vs-ws-rest/actuator/health/liveness"
+            port: 8016
+          failureThreshold: 5
+          initialDelaySeconds: 30
+        readinessProbe:
+          httpGet:
+            path: "/vs-ws-rest/actuator/health/readiness"
+            port: 8016
+          failureThreshold: 5
+          initialDelaySeconds: 30
+        image: localhost:5222/e-voting/voting-server:1.5.0.0-SNAPSHOT
+        imagePullPolicy: Always
+        name: voting-server
+        ports:
+          - containerPort: 8016
+          - containerPort: 6016
+        resources:
+          limits:
+            memory: 10000Mi
+          requests:
+            cpu: 300m
+            memory: 1Gi
+        volumeMounts:
+          - name: voting-server-td-volume
+            mountPath: "/keystore-ro"
+            readOnly: true
+      serviceAccountName: ""
+      volumes:
+        - name: voting-server-td-volume
+          secret:
+            secretName: voting-server-td-secret
+      securityContext:
+        runAsUser: 1000
+        fsGroup: 1000
+      restartPolicy: Always
+      serviceAccountName: ""

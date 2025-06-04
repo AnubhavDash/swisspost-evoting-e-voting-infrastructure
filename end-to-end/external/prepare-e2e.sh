@@ -11,7 +11,11 @@ verifier="verifier"
 data_integration_service="data-integration-service"
 evoting_e2e_dev="evoting-e2e-dev"
 
-source "$EVOTING_INFRASTRUCTURE_HOME"/scripts/utils.sh
+# Import utils.sh in a way that it works independently of the filesystem and the shell.
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd | sed -E 's|(.*?/end-to-end).*|\1/shared/utils.sh|')"
+
+# Rewrite the env var path to be compatible with the script.
+EVOTING_INFRASTRUCTURE_HOME=$(buildOsPathToScriptPath "$EVOTING_INFRASTRUCTURE_HOME")
 
 while [[ $# -gt 0 ]]; do
   case $1 in
@@ -54,13 +58,12 @@ else
   info "Folders $e_voting and $evoting_e2e_dev are already present."
 fi
 
-current_dir=$(pwd)
 
-export EVOTING_INFRASTRUCTURE_HOME=$current_dir/$evoting_e2e_dev
-export DOCKER_REGISTRY=registry.gitlab.com/swisspost-evoting/e-voting/$evoting_e2e_dev/
-export DATA_INTEGRATION_SERVICE_HOME=$current_dir/$data_integration_service
-export EVOTING_HOME=$current_dir/$e_voting
-export VERIFIER_HOME=$current_dir/$verifier
-export EVOTING_COMPUTERS_HOME="computers"
+"$EVOTING_INFRASTRUCTURE_HOME"/end-to-end/shared/prepare-images.sh
 
-$EVOTING_INFRASTRUCTURE_HOME/scripts/prepare-e2e.sh
+"$EVOTING_INFRASTRUCTURE_HOME"/end-to-end/external/deploy-k8s.sh
+
+info "The kubernetes cluster is ready".
+
+info "Preparing computers folder. Please wait..."
+"$EVOTING_INFRASTRUCTURE_HOME"/end-to-end/shared/computers/prepare-computers.sh

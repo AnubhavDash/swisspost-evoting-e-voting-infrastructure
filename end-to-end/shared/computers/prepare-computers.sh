@@ -8,21 +8,21 @@ set -o errexit
 DIR=''
 DATASET='Post_E2E_DEV'
 
-source "${EVOTING_INFRASTRUCTURE_HOME}"/scripts/utils.sh
+# Import utils.sh in a way that it works independently of the filesystem and the shell.
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd | sed -E 's|(.*?/end-to-end).*|\1/shared/utils.sh|')"
+
+# Rewrite the env var path to be compatible with the script.
+EVOTING_COMPUTERS_HOME=$(buildOsPathToScriptPath "$EVOTING_COMPUTERS_HOME")
+EVOTING_HOME=$(buildOsPathToScriptPath "$EVOTING_HOME")
+DATA_INTEGRATION_SERVICE_HOME=$(buildOsPathToScriptPath "$DATA_INTEGRATION_SERVICE_HOME")
+VERIFIER_HOME=$(buildOsPathToScriptPath "$VERIFIER_HOME")
+EVOTING_INFRASTRUCTURE_HOME=$(buildOsPathToScriptPath "$EVOTING_INFRASTRUCTURE_HOME")
+EVOTING_TESTDATA_HOME=$(buildOsPathToScriptPath "$EVOTING_TESTDATA_HOME")
 
 if [[ "$(uname -s)" == "Darwin" ]]; then
   info "Ensure critical directories exist for environment variable on OSX."
-  mkdir -p $EVOTING_COMPUTERS_HOME
+  mkdir -p "$EVOTING_COMPUTERS_HOME"
 fi
-
-# rewrite the env var path to be compatible with the script
-EVOTING_COMPUTERS_HOME=$(buildOsPathToScriptPath $EVOTING_COMPUTERS_HOME)
-EVOTING_HOME=$(buildOsPathToScriptPath $EVOTING_HOME)
-DATA_INTEGRATION_SERVICE_HOME=$(buildOsPathToScriptPath $DATA_INTEGRATION_SERVICE_HOME)
-VERIFIER_HOME=$(buildOsPathToScriptPath $VERIFIER_HOME)
-EVOTING_INFRASTRUCTURE_HOME=$(buildOsPathToScriptPath $EVOTING_INFRASTRUCTURE_HOME)
-EVOTING_TESTDATA_HOME=$(buildOsPathToScriptPath $EVOTING_TESTDATA_HOME)
-
 
 check_mandatory_options() {
 
@@ -157,7 +157,7 @@ HA_PROXY_PORT=$(kubectl get svc --namespace=haproxy-controller -o=jsonpath='{.it
 
 info "Preparing computers to perform an end-to-end. Please wait..."
 
-$EVOTING_INFRASTRUCTURE_HOME/scripts/prepare-pc-online.sh \
+$EVOTING_INFRASTRUCTURE_HOME/end-to-end/shared/computers/prepare-pc-online.sh \
 --path "$DIR" \
 --debug-config "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-online/debug-config.json" \
 --secure-data-manager "$EVOTING_HOME/secure-data-manager/secure-data-manager-packaging/target/secure-data-manager-package-*.zip" \
@@ -169,7 +169,7 @@ $EVOTING_INFRASTRUCTURE_HOME/scripts/prepare-pc-online.sh \
 --skip-delete-unzip-sdm \
 --ha-proxy-port "$HA_PROXY_PORT"
 
-$EVOTING_INFRASTRUCTURE_HOME/scripts/prepare-pc-setup.sh \
+$EVOTING_INFRASTRUCTURE_HOME/end-to-end/shared/computers/prepare-pc-setup.sh \
 --path "$DIR" \
 --debug-config "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-setup/debug-config.json" \
 --secure-data-manager "$EVOTING_HOME/secure-data-manager/secure-data-manager-packaging/target/secure-data-manager-package-*.zip" \
@@ -187,7 +187,7 @@ $EVOTING_INFRASTRUCTURE_HOME/scripts/prepare-pc-setup.sh \
 --skip-unzip-sdm \
 --skip-delete-unzip-sdm
 
-$EVOTING_INFRASTRUCTURE_HOME/scripts/prepare-pc-tally.sh \
+$EVOTING_INFRASTRUCTURE_HOME/end-to-end/shared/computers/prepare-pc-tally.sh \
 --path "$DIR" \
 --debug-config "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-tally/debug-config.json" \
 --secure-data-manager "$EVOTING_HOME/secure-data-manager/secure-data-manager-packaging/target/secure-data-manager-package-*.zip" \
@@ -199,7 +199,7 @@ $EVOTING_INFRASTRUCTURE_HOME/scripts/prepare-pc-tally.sh \
 --create-shortcuts \
 --skip-unzip-sdm
 
-$EVOTING_INFRASTRUCTURE_HOME/scripts/prepare-pc-verifier.sh \
+$EVOTING_INFRASTRUCTURE_HOME/end-to-end/shared/computers/prepare-pc-verifier.sh \
 --path "$DIR" \
 --verifier "$VERIFIER_HOME/verifier-assembly/target/verifier-assembly-*.zip" \
 --decryption-password "$(grep -A1 '"key": "sdm\.process\.collect-data-verifier\.zip-password"' "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-tally/settings.json" | grep -o '"value": "[^"]*' | grep -o '[^"]*$')" \

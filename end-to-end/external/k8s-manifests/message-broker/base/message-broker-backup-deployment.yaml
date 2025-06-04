@@ -1,0 +1,82 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: message-broker-backup
+  annotations:
+    collectord.io/message-broker--logs-type: ev_mb_logs
+    collectord.io/monitoring--logs-type: ev_telegraf_logs
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: message-broker-backup
+  strategy: {}
+  template:
+    metadata:
+      annotations:
+        collectord.io/logs-escapeterminalsequences: "true"
+      labels:
+        app: message-broker-backup
+    spec:
+      hostname: message-broker-2
+      containers:
+        - name: message-broker
+          image: localhost:5222/e-voting/message-broker:1.5.0.0-SNAPSHOT
+          env:
+            - name: TZ
+              value: Europe/Zurich
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 61616
+              protocol: TCP
+            - containerPort: 8161
+              protocol: TCP
+          resources:
+            limits:
+              memory: 10000Mi
+            requests:
+              cpu: 300m
+              memory: 1Gi
+          volumeMounts:
+            - name: shared-store
+              mountPath: "/var/lib/artemis-instance/shared-store"
+            - name: broker-configuration
+              mountPath: "/var/lib/artemis-instance/etc-override"
+        - name: monitoring
+          image: telegraf:alpine
+          env:
+            - name: TELEGRAF_INSTANCE
+              value: message-broker-2
+          ports:
+            - containerPort: 9273
+              protocol: TCP
+          resources:
+            limits:
+              memory: 600Mi
+            requests:
+              cpu: 2m
+              memory: 100Mi
+          volumeMounts:
+            - name: telegraf-configuration
+              mountPath: /etc/telegraf/telegraf.conf
+              subPath: telegraf.conf
+              readOnly: true
+      volumes:
+        - name: shared-store
+          persistentVolumeClaim:
+            claimName: message-broker-shared-store
+        - name: broker-configuration
+          configMap:
+            name: message-broker-backup-configmap
+            defaultMode: 420
+        - name: telegraf-configuration
+          configMap:
+            name: message-broker-monitoring-configmap
+            items:
+              - key: telegraf.conf
+                path: telegraf.conf
+            defaultMode: 422
+      securityContext:
+        runAsUser: 1001
+        fsGroup: 1001

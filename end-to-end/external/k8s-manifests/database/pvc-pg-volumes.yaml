@@ -1,0 +1,30 @@
+
+    
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+  name: "postgres-pg-data-standalone"
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: "10G"
+  storageClassName: "hostpath"
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+  name: "postgres-pg-backup-standalone"
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: "10G"
+  storageClassName: "hostpath"
+  volumeMode: Filesystem
