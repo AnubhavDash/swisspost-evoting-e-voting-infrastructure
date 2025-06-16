@@ -22,7 +22,7 @@ spec:
       hostname: message-broker-2
       containers:
         - name: message-broker
-          image: localhost:5222/e-voting/message-broker:1.5.0.0-SNAPSHOT
+          image: localhost:5222/e-voting/message-broker:1.5.0.0
           env:
             - name: TZ
               value: Europe/Zurich

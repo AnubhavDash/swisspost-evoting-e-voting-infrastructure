@@ -29,7 +29,7 @@ spec:
           name: postgres-pg-backup
       containers:
       - name: database-standalone
-        image: "localhost:5222/e-voting/database:1.5.0.0-SNAPSHOT"
+        image: "localhost:5222/e-voting/database:1.5.0.0"
         env:
         - name: PGDATA
           value: '/var/lib/postgresql/data/pgdata'
@@ -45,6 +45,10 @@ spec:
           value: --auth-host=scram-sha-256
         - name: TENANTS
           value: it ca cb cc
+        - name: SCHEMAS
+          value: voting_card_manager_iam voting_card_manager_app
+        - name: TENANT_SCHEMAS
+          value: voting_server control_component_1 control_component_2 control_component_3 control_component_4
         - name: REPLICATION_SLOT_NAMES
           value: standalone
         - name: REPLICATION_SLOT_NAME
@@ -68,6 +72,15 @@ spec:
             name: postgres-pg-data
           - mountPath: /var/lib/postgresql/backup
             name: postgres-pg-backup
+          - name: pg-users-volume
+            mountPath: /etc/pg-users
+            readOnly: true
+        readinessProbe:
+          exec:
+            command: ["/usr/bin/bash", "-c", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB || exit 1"] 
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          failureThreshold: 3
       hostname: database-standalone
       restartPolicy: Always
       serviceAccountName: ""
@@ -78,3 +91,6 @@ spec:
         - name: postgres-pg-backup
           persistentVolumeClaim:
             claimName: postgres-pg-backup-standalone
+        - name: pg-users-volume
+          secret:
+            secretName: database-user-secrets
