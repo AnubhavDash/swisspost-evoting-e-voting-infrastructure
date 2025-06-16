@@ -1,0 +1,96 @@
+
+    
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: database-standalone
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: database-standalone
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: database-standalone
+    spec:
+      initContainers:
+      - name: init-permissions
+        image: busybox
+        command: ["sh", "-c", "chown -R 999:999 /var/lib/postgresql/data /var/lib/postgresql/backup"]
+        volumeMounts:
+        - mountPath: /var/lib/postgresql/data
+          name: postgres-pg-data
+        - mountPath: /var/lib/postgresql/backup
+          name: postgres-pg-backup
+      containers:
+      - name: database-standalone
+        image: "localhost:5222/e-voting/database:1.5.0.0"
+        env:
+        - name: PGDATA
+          value: '/var/lib/postgresql/data/pgdata'
+        - name: POSTGRES_USER
+          value: postgres
+        - name: POSTGRES_PASSWORD
+          value: postgres
+        - name: POSTGRES_DB
+          value: postgres
+        - name: POSTGRES_HOST_AUTH_METHOD
+          value: scram-sha-256
+        - name: POSTGRES_INITDB_ARGS
+          value: --auth-host=scram-sha-256
+        - name: TENANTS
+          value: it ca cb cc
+        - name: SCHEMAS
+          value: voting_card_manager_iam voting_card_manager_app
+        - name: TENANT_SCHEMAS
+          value: voting_server control_component_1 control_component_2 control_component_3 control_component_4
+        - name: REPLICATION_SLOT_NAMES
+          value: standalone
+        - name: REPLICATION_SLOT_NAME
+          value: standalone
+        - name: REPLICATION_USERNAME
+          value: replicator_user
+        - name: REPLICATION_PASSWORD
+          value: DefineHereAStrongPassword
+        - name: REPLICATION_SUBNET
+          value: 0.0.0.0/0
+        - name: MODE
+          value: standalone
+        ports:
+        - containerPort: 5432
+        args:
+        - -c
+        - max_connections=1000
+        resources: {}
+        volumeMounts:
+          - mountPath: /var/lib/postgresql/data
+            name: postgres-pg-data
+          - mountPath: /var/lib/postgresql/backup
+            name: postgres-pg-backup
+          - name: pg-users-volume
+            mountPath: /etc/pg-users
+            readOnly: true
+        readinessProbe:
+          exec:
+            command: ["/usr/bin/bash", "-c", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB || exit 1"] 
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          failureThreshold: 3
+      hostname: database-standalone
+      restartPolicy: Always
+      serviceAccountName: ""
+      volumes:
+        - name: postgres-pg-data
+          persistentVolumeClaim:
+            claimName: postgres-pg-data-standalone
+        - name: postgres-pg-backup
+          persistentVolumeClaim:
+            claimName: postgres-pg-backup-standalone
+        - name: pg-users-volume
+          secret:
+            secretName: database-user-secrets

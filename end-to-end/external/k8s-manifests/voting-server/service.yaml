@@ -1,0 +1,17 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: voting-server
+spec:
+  selector:
+    app: voting-server
+  ports:
+     - name: "8016"
+       port: 8016
+       targetPort: 8016
+       protocol: TCP
+     - name: "6016"
+       port: 6016
+       targetPort: 6016
+       protocol: TCP

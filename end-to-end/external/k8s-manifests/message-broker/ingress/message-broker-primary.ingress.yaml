@@ -1,0 +1,19 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: message-broker-primary
+  annotations:
+    kubernetes.io/ingress.class: haproxy
+spec:
+  rules:
+    - host: "message-broker-1-local-lite.dev.evoting.pnet.ch"
+      http:
+        paths:
+        - backend:
+            service:
+              name: message-broker-1
+              port:
+                number: 8161
+          path: /
+          pathType: Prefix

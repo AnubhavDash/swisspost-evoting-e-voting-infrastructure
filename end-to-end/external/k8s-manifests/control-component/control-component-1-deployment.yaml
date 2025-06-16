@@ -1,0 +1,92 @@
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: control-component-1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: control-component-1
+  strategy: { }
+  template:
+    metadata:
+      annotations:
+        collectord.io/logs-escapeterminalsequences: "true"
+      labels:
+        app: control-component-1
+    spec:
+      containers:
+        - env:
+            - name: JAVA_TOOL_OPTIONS
+              value: >-
+                -Xms512m -Xmx5g -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/home/evote/logs
+                -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:6025
+            - name: SPRING_ARTEMIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: control-component-1-secret
+                  key: control_component_message_broker_password
+            - name: NODEID
+              value: "1"
+            - name: SPRING_ARTEMIS_BROKER_URL
+              value: (tcp://message-broker-1:61616,tcp://message-broker-2:61616)?ha=true
+            - name: SPRING_ARTEMIS_USER
+              value: artemis
+            - name: SPRING_OUTPUT_ANSI_ENABLED
+              value: always
+
+            - name: SPRING_FLYWAY_ENABLED
+              value: "true"
+            - name: SPRING_PROFILES_ACTIVE
+              value: dispute-resolution
+
+            - name: MULTITENANCY_TENANTS_IT_DATASOURCE_URL
+              value: jdbc:postgresql://database-standalone:5432/it?currentSchema=control_component_1
+            - name: MULTITENANCY_TENANTS_IT_DATASOURCE_USERNAME
+              value: it_control_component_1
+            - name: MULTITENANCY_TENANTS_IT_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: control-component-1-secret
+                  key: it_cc1_spring_datasource_password
+            - name: MULTITENANCY_TENANTS_IT_DIRECT_TRUST_KEYSTORE_LOCATION
+              value: /keystore-ro/it_direct_trust_keystore_control_component_1.p12
+            - name: MULTITENANCY_TENANTS_IT_DIRECT_TRUST_PASSWORD_LOCATION
+              value: /keystore-ro/it_direct_trust_pw_control_component_1.txt
+
+          livenessProbe:
+            httpGet:
+              path: "/actuator/health/liveness"
+              port: 8025
+            failureThreshold: 5
+            initialDelaySeconds: 30
+          readinessProbe:
+            httpGet:
+              path: "/actuator/health/readiness"
+              port: 8025
+            failureThreshold: 5
+            initialDelaySeconds: 30
+          image: localhost:5222/e-voting/control-component:1.5.0.0
+          imagePullPolicy: Always
+          command: [ 'sh', '-c', "mkdir -p /home/evote/keystore && cp /keystore-ro/* /home/evote/keystore && chown -R evote:evote /home/evote/keystore && java -Dloader.path=\"libs\" -jar control-component.jar" ]
+          name: control-component-1
+          resources:
+            limits:
+              memory: 10000Mi
+            requests:
+              cpu: 300m
+              memory: 1Gi
+          ports:
+            - containerPort: 8025
+            - containerPort: 6025
+          volumeMounts:
+          - name: control-component-1-td-volume
+            mountPath: "/keystore-ro"
+      hostname: control-component-1
+      serviceAccountName: ""
+      volumes:
+        - name: control-component-1-td-volume
+          secret:
+            secretName: control-component-1-td-secret

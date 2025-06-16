@@ -41,7 +41,8 @@ CREATE_SHORTCUTS=false
 SKIP_UNZIP_SDM=false
 SKIP_DELETE_UNZIP_SDM=false
 
-source "${EVOTING_INFRASTRUCTURE_HOME}"/scripts/utils.sh
+# Import utils.sh in a way that it works independently of the filesystem and the shell.
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd | sed -E 's|(.*?/end-to-end).*|\1/shared/utils.sh|')"
 
 check_mandatory_options() {
   if [ -z "$DEBUG_CONFIG" ]; then

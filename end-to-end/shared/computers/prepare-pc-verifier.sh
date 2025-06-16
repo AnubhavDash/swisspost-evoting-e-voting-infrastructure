@@ -18,7 +18,8 @@ DIRECT_TRUST_KEYSTORE=''
 DIRECT_TRUST_PASSWORD=''
 CREATE_SHORTCUTS=false
 
-source "${EVOTING_INFRASTRUCTURE_HOME}"/scripts/utils.sh
+# Import utils.sh in a way that it works independently of the filesystem and the shell.
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd | sed -E 's|(.*?/end-to-end).*|\1/shared/utils.sh|')"
 
 check_mandatory_options() {
   if [ -z "$DIR" ]; then

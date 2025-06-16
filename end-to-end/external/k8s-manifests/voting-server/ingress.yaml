@@ -1,0 +1,27 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: voting-server
+spec:
+  rules:
+    - host: "localhost"
+      http:
+        paths:
+        - backend:
+            service:
+              name: voting-server
+              port:
+                number: 8016
+          path: /vs-ws-rest
+          pathType: Prefix
+    - host: "it-admin.dev.evoting.pnet.ch"
+      http:
+        paths:
+        - backend:
+            service:
+              name: voting-server
+              port:
+                number: 8016
+          path: /vs-ws-rest
+          pathType: Prefix
