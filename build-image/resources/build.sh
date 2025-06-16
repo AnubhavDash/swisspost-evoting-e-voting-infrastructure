@@ -176,7 +176,7 @@ if [ -n "$evoting_e2e_dev_tagInfo" ]; then
   info "A compatible version of the end-to-end is available. Cloning, please wait..."
   git clone -b infrastructure-$evoting_e2e_dev_version ${repository_base_url}e-voting/evoting-e2e-dev.git
   export_default_folders="${export_default_folders} evoting-e2e-dev/"
-  mv evoting-e2e-dev/scripts/e2e.sh ${export_dir}
+  mv evoting-e2e-dev/end-to-end/external/prepare-e2e.sh ${export_dir}
 else
   info "WARN: A compatible version of end-to-end is not available. Skipping the clone of the end-to-end."
 fi
