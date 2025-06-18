@@ -84,7 +84,7 @@ docker build \
   --build-arg DOCKER_REGISTRY=${DOCKER_REGISTRY} \
   --build-arg EVOTING_VERSION="${EVOTING_VERSION}" \
   -t ${DOCKER_REGISTRY_LOCAL}e-voting/voter-portal:${PROJECT_VERSION} \
-  -f $EVOTING_HOME/voter-portal/Dockerfile $EVOTING_HOME/voter-portal/ && \
+  -f $EVOTING_HOME/voter-portal/apps/voter-portal/Dockerfile $EVOTING_HOME/voter-portal/target/dist/apps/voter-portal/ && \
 docker push ${DOCKER_REGISTRY_LOCAL}e-voting/voter-portal:${PROJECT_VERSION} &
 
 # SDM BACKEND
