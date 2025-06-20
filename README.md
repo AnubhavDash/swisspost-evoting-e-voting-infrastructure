@@ -12,15 +12,6 @@ The following table indicates the versions of the e-voting system that can be us
 
 | [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) version                  |
 |---------------------------------------------------------------------------------------------|
-| [0.15.2.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-0.15.2.1) |
-| [0.15.3.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-0.15.3.0) |
-| [1.0.0.2](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.0.0.2)   |
-| [1.2.0.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.2.0.0)   |
-| [1.3.0.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.3.0.0)   |
-| [1.3.1.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.3.1.0)   |
-| [1.3.2.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.3.2.1)   |
-| [1.3.3.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.3.3.0)   |
-| [1.3.4.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.3.4.0)   |
 | [1.4.0.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.0.1)   |
 | [1.4.2.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.2.1)   |
 | [1.4.3.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.3.0)   |
