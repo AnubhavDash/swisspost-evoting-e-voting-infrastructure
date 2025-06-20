@@ -112,4 +112,3 @@ spec:
         runAsUser: 1000
         fsGroup: 1000
       restartPolicy: Always
-      serviceAccountName: ""
