@@ -129,6 +129,14 @@ ONLINE mode, replace the default configuration of the setting from `localhost` w
 http://DOCKER_SERVER_INSTANCE_IP:7000
 ```
 
+## Testdata
+
+The test data needed to perform end-to-end tests or to test individual components is located
+in [testdata](https://gitlab.com/swisspost-evoting/e-voting/testdata).
+
+The `prepare-e2e.sh` script described above will automatically download the test data needed for the end-to-end test and place it in the `testdata`
+folder.
+
 ## Run an Election Event
 
 In order to carry out an election event, please follow the [Run Election Event-Guide.](Run_Election_Event.md)
