@@ -30,6 +30,7 @@ kubectl config set-context --current --namespace="$NAMESPACE"
 
 # Apply k8s manifests in correct order.
 info "🐘 Applying database..."
+kubectl apply -f $K8S_MANIFESTS_DIR/database/secrets.yaml
 kubectl apply -f $K8S_MANIFESTS_DIR/database/pvc-pg-volumes.yaml
 kubectl apply -f $K8S_MANIFESTS_DIR/database/service.yaml
 kubectl apply -f $K8S_MANIFESTS_DIR/database/deployment.yaml

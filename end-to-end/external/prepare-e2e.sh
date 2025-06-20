@@ -10,12 +10,27 @@ e_voting="e-voting"
 verifier="verifier"
 data_integration_service="data-integration-service"
 evoting_e2e_dev="evoting-e2e-dev"
+computers="computers"
+testdata="testdata"
 
-# Import utils.sh in a way that it works independently of the filesystem and the shell.
-source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd | sed -E 's|(.*?/end-to-end).*|\1/shared/utils.sh|')"
+# Define color codes
+RED='\033[0;31m'
+YELLOW='\033[0;33m'
+BLUE='\033[0;34m'
+GREY='\033[0;90m'
+RESET='\033[0m'  # Reset text formatting
 
-# Rewrite the env var path to be compatible with the script.
-EVOTING_INFRASTRUCTURE_HOME=$(buildOsPathToScriptPath "$EVOTING_INFRASTRUCTURE_HOME")
+info() {
+    echo -e "${GREY}$(date +"%T")${RESET} [${BLUE}INFO${RESET}] $1"
+}
+
+warn() {
+    echo -e "${GREY}$(date +"%T")${RESET} [${YELLOW}WARN${RESET}] $1${RESET}"
+}
+
+error() {
+    echo -e "${RED}$(date +"%T") [ERROR] $1${RESET}"
+}
 
 while [[ $# -gt 0 ]]; do
   case $1 in
@@ -58,6 +73,16 @@ else
   info "Folders $e_voting and $evoting_e2e_dev are already present."
 fi
 
+
+current_dir=$(pwd)
+export EVOTING_INFRASTRUCTURE_HOME=$current_dir/${evoting_e2e_dev}
+export DOCKER_REGISTRY=registry.gitlab.com/swisspost-evoting-int/e-voting/${evoting_e2e_dev}/
+export DOCKER_REGISTRY_LOCAL=localhost:5222/
+export DATA_INTEGRATION_SERVICE_HOME=$current_dir/${data_integration_service}
+export EVOTING_HOME=$current_dir/${e_voting}
+export VERIFIER_HOME=$current_dir/${verifier}
+export EVOTING_COMPUTERS_HOME=$current_dir/${computers}
+export EVOTING_TESTDATA_HOME=$current_dir/${testdata}
 
 "$EVOTING_INFRASTRUCTURE_HOME"/end-to-end/shared/prepare-images.sh
 

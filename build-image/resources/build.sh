@@ -24,11 +24,12 @@ info() {
 # Function to clean the workspace.
 clean() {
   rm -rf e-voting
-  rm -rf evoting-e2e-dev
   rm -rf crypto-primitives*
+  rm -rf testdata
   rm -rf e-voting-libraries
   rm -rf verifier
   rm -rf data-integration-service
+  rm -rf evoting-e2e-dev
 }
 
 while [[ $# -gt 0 ]]; do
@@ -96,7 +97,8 @@ else
 fi
 
 crypto_primitives_version=$(grep -oP "(?<=<crypto-primitives.version\>).*(?=</crypto-primitives.version>)" e-voting/evoting-dependencies/pom.xml)
-crypto_primitives_ts_version=$(grep -oP "(?<=<crypto-primitives-ts.version\>).*(?=</crypto-primitives-ts.version>)" e-voting/evoting-dependencies/pom.xml)
+crypto_primitives_ts_version=$(grep -oP "(?<=<crypto-primitives-ts.version\>).*(?=</crypto-primitives-ts.version>)" e-voting/voting-client/pom.xml)
+testdata_version=$(grep -oP "(?<=<testdata.version\>).*(?=</testdata.version>)" e-voting/evoting-dependencies/pom.xml)
 e_voting_libraries_version=$(grep -oP "(?<=<e-voting-libraries.version\>).*(?=</e-voting-libraries.version>)" e-voting/evoting-dependencies/pom.xml)
 evoting_e2e_dev_version=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout -f e-voting/pom.xml)
 
@@ -110,14 +112,25 @@ git clone -b crypto-primitives-$crypto_primitives_version ${repository_base_url}
 # crypto-primitives-ts
 git clone -b crypto-primitives-ts-$crypto_primitives_ts_version ${repository_base_url}crypto-primitives/crypto-primitives-ts.git
 
-# Clone e-voting-libraries
+# testdata
+git clone -b testdata-$testdata_version ${repository_base_url}e-voting/testdata.git
+
+# e-voting-libraries
 git clone -b e-voting-libraries-$e_voting_libraries_version ${repository_base_url}e-voting/e-voting-libraries.git
 
-# Clone verifier
-git clone -b verifier-$verifier_version ${repository_base_url}verifier/verifier.git
+# verifier
+if [ $verifier_version != "master" ]; then
+  git clone -b verifier-$verifier_version ${repository_base_url}verifier/verifier.git
+else
+  git clone -b $verifier_version ${repository_base_url}verifier/verifier.git
+fi
 
-# Clone data-integration-service
-git clone -b data-integration-service-$data_integration_service_version ${repository_base_url}e-voting/data-integration-service.git
+# data-integration-service
+if [ $data_integration_service_version != "master" ]; then
+  git clone -b data-integration-service-$data_integration_service_version ${repository_base_url}e-voting/data-integration-service.git
+else
+  git clone -b $data_integration_service_version ${repository_base_url}e-voting/data-integration-service.git
+fi
 
 # Clean the package lock
 find . \
@@ -131,7 +144,7 @@ find . \
 # Build
 # Maven options to clean install while skipping tests execution and ensuring parallel build with 1.5 threads per CPU where possible.
 maven_options="clean install -DskipTests -T 1.5C $mvn_settings"
-for module in "crypto-primitives" "crypto-primitives-ts" "e-voting-libraries" "e-voting" "verifier" "data-integration-service"; do
+for module in "crypto-primitives" "crypto-primitives-ts" "testdata" "e-voting-libraries" "e-voting" "verifier" "data-integration-service"; do
     info "Building $module. Please wait..."
     mvn $maven_options -f "$module"
     info "$module successfully built!"
@@ -169,7 +182,7 @@ find_file_selection=" -not -path "*/.m2/*" -not -path "*/archive-tmp/*" -a
 )"
 find data-integration-service \( $find_file_selection \) -exec sha256sum {} >> $hash_filename \;
 
-export_default_folders="e-voting/ $hash_filename verifier/ data-integration-service/"
+export_default_folders="e-voting/ $hash_filename verifier/ data-integration-service/ testdata/"
 
 # Check if compatible end-to-end is available and clone it if so.
 if [ -n "$evoting_e2e_dev_tagInfo" ]; then

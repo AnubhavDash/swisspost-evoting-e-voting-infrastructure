@@ -5,7 +5,7 @@ on Linux or macOS is currently not supported.**\
 **In order to facilitate the testing in a local development environment this guide simplifies certain configurations.**\
 **All keys, certificates and passwords provided are pre-generated for the purpose of these tests only.**\
 **In real election events the transfers between the air-gapped machines are performed with USB Sticks.**\
-**Make sure the system is ready using the ```kubectl get pods -n local``` command to check that all kubernetes pods are
+**Make sure the system is ready using the ```kubectl get pods -n external-e2e``` command to check that all kubernetes pods are
 healthy**
 
 **Placeholders:**
@@ -242,7 +242,7 @@ The codes can be found inside the tag:
 
 **Workflow:**
 
-1. Paste the previously copied URL in your browser:
+1. Paste the previously copied URL in your browser (recommended: use a private/incognito browser window).
    (e.g. `http://localhost:31685/vote/#/init/14EBB899C96E8B482D9E6022E6181B97`).
 2. Acknowledge the two **Legal Terms** and click on **Next**.
 3. In order to authenticate yourself as a voter, enter:

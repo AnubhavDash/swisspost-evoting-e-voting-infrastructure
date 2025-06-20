@@ -12,15 +12,6 @@ source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd | sed -E 's|(.*?/end-to-end
 EVOTING_HOME=$(buildOsPathToScriptPath "$EVOTING_HOME")
 EVOTING_INFRASTRUCTURE_HOME=$(buildOsPathToScriptPath "$EVOTING_INFRASTRUCTURE_HOME")
 
-getEvotingVersion3Digits() {
-  local evotingVersion4Digits=$1
-  local regex="^([0-9]+\.[0-9]+\.[0-9]+)"
-
-  if [[ $evotingVersion4Digits =~ $regex ]]; then
-    echo "${BASH_REMATCH[1]}"
-  fi
-}
-
 DEPLOY_GATLING=false
 DEPLOY_VCM=false
 
@@ -61,20 +52,18 @@ HA_PROXY_PORT=$(kubectl get svc --namespace=haproxy-controller -o=jsonpath='{.it
 
 info "Building docker images and pushing to local repository"
 
-PROJECT_VERSION=$(mvn help:evaluate -s $EVOTING_HOME/.mvn/settings.xml -Dexpression=project.version -q -DforceStdout -f $EVOTING_HOME/pom.xml)
+PROJECT_VERSION=$(grep -m 1 '<version>' ${EVOTING_HOME}/pom.xml | sed 's/.*<version>\(.*\)<\/version>.*/\1/')
 export PROJECT_VERSION
-EVOTING_VERSION=$(getEvotingVersion3Digits "$PROJECT_VERSION")
-export EVOTING_VERSION
 
-docker pull ${DOCKER_REGISTRY}e-voting/base-java:"$EVOTING_VERSION" &
-docker pull ${DOCKER_REGISTRY}e-voting/base-apache:"$EVOTING_VERSION" &
+docker pull ${DOCKER_REGISTRY}e-voting/base-java:"$PROJECT_VERSION" &
+docker pull ${DOCKER_REGISTRY}e-voting/base-apache:"$PROJECT_VERSION" &
 
 wait
 
 # VOTING SERVER
 docker build \
   --build-arg DOCKER_REGISTRY=${DOCKER_REGISTRY} \
-  --build-arg EVOTING_VERSION="${EVOTING_VERSION}" \
+  --build-arg PROJECT_VERSION="${PROJECT_VERSION}" \
   -t ${DOCKER_REGISTRY_LOCAL}e-voting/voting-server:${PROJECT_VERSION} \
   -f $EVOTING_HOME/voting-server/Dockerfile $EVOTING_HOME/voting-server/ && \
 docker push ${DOCKER_REGISTRY_LOCAL}e-voting/voting-server:${PROJECT_VERSION} &
@@ -82,7 +71,7 @@ docker push ${DOCKER_REGISTRY_LOCAL}e-voting/voting-server:${PROJECT_VERSION} &
 # VOTER PORTAL
 docker build \
   --build-arg DOCKER_REGISTRY=${DOCKER_REGISTRY} \
-  --build-arg EVOTING_VERSION="${EVOTING_VERSION}" \
+  --build-arg PROJECT_VERSION="${PROJECT_VERSION}" \
   -t ${DOCKER_REGISTRY_LOCAL}e-voting/voter-portal:${PROJECT_VERSION} \
   -f $EVOTING_HOME/voter-portal/apps/voter-portal/Dockerfile $EVOTING_HOME/voter-portal/target/dist/apps/voter-portal/ && \
 docker push ${DOCKER_REGISTRY_LOCAL}e-voting/voter-portal:${PROJECT_VERSION} &
@@ -90,7 +79,7 @@ docker push ${DOCKER_REGISTRY_LOCAL}e-voting/voter-portal:${PROJECT_VERSION} &
 # SDM BACKEND
 docker build \
   --build-arg DOCKER_REGISTRY=${DOCKER_REGISTRY} \
-  --build-arg EVOTING_VERSION="${EVOTING_VERSION}" \
+  --build-arg PROJECT_VERSION="${PROJECT_VERSION}" \
   -t ${DOCKER_REGISTRY_LOCAL}e-voting/secure-data-manager-backend:${PROJECT_VERSION} \
   -f $EVOTING_HOME/secure-data-manager/Dockerfile $EVOTING_HOME/secure-data-manager/ && \
 docker push ${DOCKER_REGISTRY_LOCAL}e-voting/secure-data-manager-backend:${PROJECT_VERSION} &
@@ -98,7 +87,7 @@ docker push ${DOCKER_REGISTRY_LOCAL}e-voting/secure-data-manager-backend:${PROJE
 # CONTROL COMPONENT
 docker build \
   --build-arg DOCKER_REGISTRY=${DOCKER_REGISTRY} \
-  --build-arg EVOTING_VERSION="${EVOTING_VERSION}" \
+  --build-arg PROJECT_VERSION="${PROJECT_VERSION}" \
   -t ${DOCKER_REGISTRY_LOCAL}e-voting/control-component:${PROJECT_VERSION} \
   -f $EVOTING_HOME/control-component/Dockerfile $EVOTING_HOME/control-component/ && \
 docker push ${DOCKER_REGISTRY_LOCAL}e-voting/control-component:${PROJECT_VERSION} &
@@ -132,14 +121,14 @@ if [ "$DEPLOY_VCM" = true ]; then
 
   docker build \
     --build-arg DOCKER_REGISTRY=${DOCKER_REGISTRY} \
-    --build-arg EVOTING_VERSION=${EVOTING_VERSION} \
+    --build-arg PROJECT_VERSION=${PROJECT_VERSION} \
     -t ${DOCKER_REGISTRY_LOCAL}e-voting/voting-card-manager-app:${VCM_VERSION} \
     -f $VCM_HOME/voting-card-manager-app/Dockerfile $VCM_HOME/voting-card-manager-app/ && \
   docker push ${DOCKER_REGISTRY_LOCAL}e-voting/voting-card-manager-app:${VCM_VERSION}
 
   docker build \
     --build-arg DOCKER_REGISTRY=${DOCKER_REGISTRY} \
-    --build-arg EVOTING_VERSION=${EVOTING_VERSION} \
+    --build-arg PROJECT_VERSION=${PROJECT_VERSION} \
     -t ${DOCKER_REGISTRY_LOCAL}e-voting/voting-card-manager-iam:${VCM_VERSION} \
     -f $VCM_HOME/voting-card-manager-iam/Dockerfile $VCM_HOME/voting-card-manager-iam/ && \
   docker push ${DOCKER_REGISTRY_LOCAL}e-voting/voting-card-manager-iam:${VCM_VERSION}

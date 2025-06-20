@@ -43,7 +43,7 @@ prompt_for_deletion() {
             $(cd "$DIR" && rm -rf * )
             ;;
         *)
-            error "Exiting without deleting. Consider deleting the content manually it before retrying."
+            warn "Exiting without deleting. Consider deleting the content manually it before retrying."
             exit 1
             ;;
     esac
