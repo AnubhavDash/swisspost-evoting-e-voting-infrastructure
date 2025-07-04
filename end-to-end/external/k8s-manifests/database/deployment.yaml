@@ -1,5 +1,5 @@
 
-    
+
 
 ---
 apiVersion: apps/v1
@@ -29,7 +29,7 @@ spec:
           name: postgres-pg-backup
       containers:
       - name: database-standalone
-        image: "localhost:5222/e-voting/database:1.5.0.0"
+        image: "localhost:5222/e-voting/database:1.5.0.1"
         env:
         - name: PGDATA
           value: '/var/lib/postgresql/data/pgdata'
@@ -77,7 +77,7 @@ spec:
             readOnly: true
         readinessProbe:
           exec:
-            command: ["/usr/bin/bash", "-c", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB || exit 1"] 
+            command: ["/usr/bin/bash", "-c", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB || exit 1"]
           initialDelaySeconds: 10
           periodSeconds: 5
           failureThreshold: 3

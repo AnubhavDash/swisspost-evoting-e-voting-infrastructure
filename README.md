@@ -10,19 +10,20 @@ and omits numerous security elements such as HTTP security headers, separate net
 
 The following table indicates the versions of the e-voting system that can be used to run these end-to-end tests.
 
-| [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) version                  |
-|---------------------------------------------------------------------------------------------|
-| [1.4.0.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.0.1)   |
-| [1.4.2.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.2.1)   |
-| [1.4.3.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.3.0)   |
-| [1.4.3.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.3.1)   |
-| [1.4.4.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.4.0)   |
-| [1.4.4.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.4.1)   |
-| [1.4.4.2](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.4.2)   |
-| [1.4.4.3](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.4.3)   |
-| [1.4.4.4](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.4.4)   |
-| [1.4.5.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.5.0)   |
-| [1.5.0.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.5.0.0)   |
+| [E-voting](https://gitlab.com/swisspost-evoting/e-voting/e-voting) version                |
+|-------------------------------------------------------------------------------------------|
+| [1.4.0.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.0.1) |
+| [1.4.2.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.2.1) |
+| [1.4.3.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.3.0) |
+| [1.4.3.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.3.1) |
+| [1.4.4.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.4.0) |
+| [1.4.4.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.4.1) |
+| [1.4.4.2](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.4.2) |
+| [1.4.4.3](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.4.3) |
+| [1.4.4.4](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.4.4) |
+| [1.4.5.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.4.5.0) |
+| [1.5.0.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.5.0.0) |
+| [1.5.0.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.5.0.1) |
 
 ## Prerequisites
 
