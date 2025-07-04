@@ -13,12 +13,17 @@ EVOTING_HOME=$(buildOsPathToScriptPath "$EVOTING_HOME")
 EVOTING_INFRASTRUCTURE_HOME=$(buildOsPathToScriptPath "$EVOTING_INFRASTRUCTURE_HOME")
 
 DEPLOY_GATLING=false
+DEPLOY_LANDING_PAGE=false
 DEPLOY_VCM=false
 
 while [[ $# -gt 0 ]]; do
   case $1 in
     -g|--with-gatling)
       DEPLOY_GATLING=true
+      shift
+      ;;
+    -lp|--with-landing-page)
+      DEPLOY_LANDING_PAGE=true
       shift
       ;;
     -v|--with-vcm)
@@ -31,6 +36,7 @@ while [[ $# -gt 0 ]]; do
       echo
       echo "Options:"
       echo -e '-g, --with-gatling \t\t Optional: build and push the Gatling as well.'
+      echo -e '-lp, --with-landing-page \t\t Optional: build and push the landing page as well.'
       echo -e '-v, --with-vcm \t\t Optional: build and push the VCM as well.'
       echo
       exit 0
@@ -106,6 +112,16 @@ if [ "$DEPLOY_GATLING" = true ]; then
     -t ${DOCKER_REGISTRY_LOCAL}e-voting/gatling:${PROJECT_VERSION} \
     -f $EVOTING_HOME/end-to-end/Dockerfile $EVOTING_HOME/end-to-end/ && \
   docker push ${DOCKER_REGISTRY_LOCAL}e-voting/gatling:${PROJECT_VERSION} &
+fi
+
+# LANDING PAGE
+if [ "$DEPLOY_LANDING_PAGE" = true ]; then
+docker build \
+  --build-arg DOCKER_REGISTRY=${DOCKER_REGISTRY} \
+  --build-arg PROJECT_VERSION="${PROJECT_VERSION}" \
+  -t ${DOCKER_REGISTRY_LOCAL}e-voting/landing-page:${PROJECT_VERSION} \
+  -f $EVOTING_HOME/voter-portal/apps/landing-page/Dockerfile $EVOTING_HOME/voter-portal/target/dist/apps/landing-page/ && \
+docker push ${DOCKER_REGISTRY_LOCAL}e-voting/landing-page:${PROJECT_VERSION} &
 fi
 
 # MESSAGE BROKER
