@@ -53,9 +53,6 @@ sh "$EVOTING_INFRASTRUCTURE_HOME"/end-to-end/shared/start-registry.sh
 
 sh "$EVOTING_INFRASTRUCTURE_HOME"/end-to-end/shared/haproxy/install-haproxy-controller.sh
 
-# get the k8s ha-proxy port if any
-HA_PROXY_PORT=$(kubectl get svc --namespace=haproxy-controller -o=jsonpath='{.items[0].spec.ports[?(@.port==80)].nodePort}' 2>/dev/null || echo "")
-
 info "Building docker images and pushing to local repository"
 
 PROJECT_VERSION=$(grep -m 1 '<version>' ${EVOTING_HOME}/pom.xml | sed 's/.*<version>\(.*\)<\/version>.*/\1/')
