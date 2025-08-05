@@ -154,7 +154,7 @@ hash_filename="hashes_256.txt"
 info "Creating $hash_filename file. Please wait..."
 find_file_selection=" -not -path "*/.m2/*" -not -path "*/archive-tmp/*" -a
 (
--name "control-component-runnable*.jar"
+-name "control-component-*-runnable.jar"
 -o -name "voting-server-*-runnable.jar"
 -o -name "secure-data-manager-package*.zip"
 -o -name "voter-portal-*.zip"
