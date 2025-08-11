@@ -1,4 +1,4 @@
-FROM docker.io/eclipse-temurin:21.0.7_6-jdk-jammy@sha256:5fdd5f11eb03c9c4474de0383d883fc8f1b2dd67f4440f39f7a2595f443569ef
+FROM docker.io/eclipse-temurin:21.0.8_9-jdk-jammy@sha256:238d74ec4ec9422d416fa98805ba375eecd8bc8f971bd0c61a21051a4fe42db8
 
 USER root
 
@@ -46,7 +46,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 
     # Install maven
     mkdir -p /opt/customtools/maven
-    curl -ksSL -o maven.tar.gz https://archive.apache.org/dist/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.tar.gz
+    curl -ksSL -o maven.tar.gz https://archive.apache.org/dist/maven/maven-3/3.9.11/binaries/apache-maven-3.9.11-bin.tar.gz
     tar xvzf maven.tar.gz -C /opt/customtools/maven
     rm maven.tar.gz
 
@@ -59,7 +59,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 
 EOF
 
-ENV MAVEN_HOME="/opt/customtools/maven/apache-maven-3.9.9/"
+ENV MAVEN_HOME="/opt/customtools/maven/apache-maven-3.9.11/"
 ENV NODE_HOME="/opt/customtools/node/node-v22.15.0-linux-x64/"
 ENV PATH="${MAVEN_HOME}bin/:${NODE_HOME}bin:${PATH}"
 
