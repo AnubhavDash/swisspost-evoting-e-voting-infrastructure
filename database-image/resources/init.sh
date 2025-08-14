@@ -85,6 +85,10 @@ EOF1
   # Lazy Update of postgres configuration file just db creation
   cat <<-'EOF' > "/docker-entrypoint-initdb.d/10_lazy_creation_of_access_file.sh"
   # Create postgres access control file
+
+  echo "local all all scram-sha-256" >  ${PGDATA}/pg_hba.conf
+  echo "host all all all scram-sha-256" >>  ${PGDATA}/pg_hba.conf
+
   readarray -d : -t strarr < <(printf '%s' "${REPLICATION_SUBNET}")
   for (( n=0; n < ${#strarr[*]}; n++ ))
   do

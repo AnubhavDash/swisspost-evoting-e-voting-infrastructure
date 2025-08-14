@@ -15,6 +15,7 @@ DIRECT_TRUST_TALLY="direct-trust-tally"
 SDM="secure-data-manager"
 SDM_WORKSPACE="SDM-Workspace"
 VERIFIER_OUTPUT="VERIFIER-Output"
+TALLY_OUTPUT="TALLY-Output"
 
 DEBUG_CONFIG=''
 DIR=''
@@ -120,6 +121,9 @@ prepare_secure_data_manager() {
   DC_STICKS_VERIFIER_OUTPUT="$DC_STICKS_SEED/$VERIFIER_OUTPUT"
   mkdir -p "$DC_STICKS_VERIFIER_OUTPUT"
 
+  DC_STICKS_TALLY_OUTPUT="$DC_STICKS_SEED/$TALLY_OUTPUT"
+  mkdir -p "$DC_STICKS_TALLY_OUTPUT"
+
   PC_TALLY_DIRECT_TRUST_TALLY="$PC_TALLY/$DIRECT_TRUST_TALLY"
   mkdir -p "$PC_TALLY_DIRECT_TRUST_TALLY"
 
@@ -136,6 +140,7 @@ prepare_secure_data_manager() {
   PC_TALLY_SETTINGS_FILE="$COMPATIBLE_SDM_PATH/settings.json"
 
   _sed "s#\"value\": \"OUTPUT_VERIFIER_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $DC_STICKS_VERIFIER_OUTPUT)\"#" "$PC_TALLY_SETTINGS_FILE"
+  _sed "s#\"value\": \"OUTPUT_TALLY_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $DC_STICKS_TALLY_OUTPUT)\"#" "$PC_TALLY_SETTINGS_FILE"
   _sed "s#\"value\": \"TALLY_WORKSPACE_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_TALLY_WORKSPACE)\"#" "$PC_TALLY_SETTINGS_FILE"
   _sed "s#\"value\": \"DIRECT_TRUST_TALLY_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_TALLY_DIRECT_TRUST_TALLY/local_direct_trust_keystore_sdm_tally.p12)\"#" "$PC_TALLY_SETTINGS_FILE"
   _sed "s#\"value\": \"DIRECT_TRUST_PWD_TALLY_PATH_TO_REPLACE\"#\"value\": \"$(scriptPathToExecutionOsPath $PC_TALLY_DIRECT_TRUST_TALLY/local_direct_trust_pw_sdm_tally.txt)\"#" "$PC_TALLY_SETTINGS_FILE"

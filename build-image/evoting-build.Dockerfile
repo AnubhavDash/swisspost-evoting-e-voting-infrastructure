@@ -1,4 +1,4 @@
-FROM docker.io/eclipse-temurin:21.0.7_6-jdk-jammy@sha256:f6a8c1fa599b87204767b60c77d656331ce2460b57880d791114d842afd4b548
+FROM docker.io/eclipse-temurin:21.0.8_9-jdk-jammy@sha256:b9a8943e5b4f6f0c6b3cd3031b49cc5f0cc7dd8dd0beb9ac36551632054d509a
 
 USER root
 
@@ -46,21 +46,21 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 
     # Install maven
     mkdir -p /opt/customtools/maven
-    curl -ksSL -o maven.tar.gz https://archive.apache.org/dist/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.tar.gz
+    curl -ksSL -o maven.tar.gz https://archive.apache.org/dist/maven/maven-3/3.9.11/binaries/apache-maven-3.9.11-bin.tar.gz
     tar xvzf maven.tar.gz -C /opt/customtools/maven
     rm maven.tar.gz
 
     # Install node
     install xz-utils
     mkdir -p /opt/customtools/node
-    curl -ksSL -o node.tar.xz https://nodejs.org/dist/v20.19.1/node-v20.19.1-linux-x64.tar.xz
+    curl -ksSL -o node.tar.xz https://nodejs.org/dist/v22.15.0/node-v22.15.0-linux-x64.tar.xz
     tar xvJf node.tar.xz -C /opt/customtools/node
     rm node.tar.xz
 
 EOF
 
-ENV MAVEN_HOME="/opt/customtools/maven/apache-maven-3.9.9/"
-ENV NODE_HOME="/opt/customtools/node/node-v20.19.1-linux-x64/"
+ENV MAVEN_HOME="/opt/customtools/maven/apache-maven-3.9.11/"
+ENV NODE_HOME="/opt/customtools/node/node-v22.15.0-linux-x64/"
 ENV PATH="${MAVEN_HOME}bin/:${NODE_HOME}bin:${PATH}"
 
 USER baseuser
