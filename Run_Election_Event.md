@@ -249,12 +249,12 @@ The codes can be found inside the tag:
     + the `initialization code`.
     + the date of birth (`01.06.1944`).
 4. Click on **Start**.
-5. Make your selection and click on **Next**.
-6. Review your selection, click on **Seal ballot**, click on **Yes, seal and send vote** and wait for the process to finish
+5. Make your selection and click on **Control the choice**.
+6. Review your selection, click on **Seal and transmit the ballot**, click on **Yes, seal and transmit the vote** and wait for the process to finish
    successfully.
 7. Verify that the displayed `return code` for each selection matches yours.
 8. Click on **The codes match, continue**.
-9. Enter your `confirmation code`, click on **Cast vote** and wait for the process to finish successfully.
+9. Enter your `confirmation code`, click on **Enter your confirmation code** and wait for the process to finish successfully.
 10. Verify that the displayed `finalization code` matches yours.
 11. Click on **The code matches, continue**.
 12. Repeat the process for another voting card or close the browser when you want to proceed.
