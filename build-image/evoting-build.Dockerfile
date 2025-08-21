@@ -36,6 +36,9 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     # Install vim
     install vim
 
+    # Install unzip
+    install unzip
+
     # Install wine
     dpkg --add-architecture i386
     mkdir -pm755 /etc/apt/keyrings

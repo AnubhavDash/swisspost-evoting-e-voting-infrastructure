@@ -91,9 +91,9 @@ info "Cloning repositories. Please wait..."
 
 # Get into e-voting and get associated internal projects versions
 if [ $evoting_version != "master" ]; then
-  git clone -b e-voting-$evoting_version ${repository_base_url}e-voting/e-voting.git
+  git clone --depth 1 -b e-voting-$evoting_version ${repository_base_url}e-voting/e-voting.git
 else
-  git clone -b $evoting_version ${repository_base_url}e-voting/e-voting.git
+  git clone --depth 1 -b $evoting_version ${repository_base_url}e-voting/e-voting.git
 fi
 
 crypto_primitives_version=$(grep -oP "(?<=<crypto-primitives.version\>).*(?=</crypto-primitives.version>)" e-voting/evoting-dependencies/pom.xml)
@@ -107,29 +107,29 @@ evoting_e2e_dev_tagInfo="$(git ls-remote --tags ${repository_base_url}e-voting/e
 # Clone each associated crypto-primitives libraries in associated versions
 
 # crypto-primitives
-git clone -b crypto-primitives-$crypto_primitives_version ${repository_base_url}crypto-primitives/crypto-primitives.git
+git clone --depth 1 -b crypto-primitives-$crypto_primitives_version ${repository_base_url}crypto-primitives/crypto-primitives.git
 
 # crypto-primitives-ts
-git clone -b crypto-primitives-ts-$crypto_primitives_ts_version ${repository_base_url}crypto-primitives/crypto-primitives-ts.git
+git clone --depth 1 -b crypto-primitives-ts-$crypto_primitives_ts_version ${repository_base_url}crypto-primitives/crypto-primitives-ts.git
 
 # testdata
-git clone -b testdata-$testdata_version ${repository_base_url}e-voting/testdata.git
+git clone --depth 1 -b testdata-$testdata_version ${repository_base_url}e-voting/testdata.git
 
 # e-voting-libraries
-git clone -b e-voting-libraries-$e_voting_libraries_version ${repository_base_url}e-voting/e-voting-libraries.git
+git clone --depth 1 -b e-voting-libraries-$e_voting_libraries_version ${repository_base_url}e-voting/e-voting-libraries.git
 
 # verifier
 if [ $verifier_version != "master" ]; then
-  git clone -b verifier-$verifier_version ${repository_base_url}verifier/verifier.git
+  git clone --depth 1 -b verifier-$verifier_version ${repository_base_url}verifier/verifier.git
 else
-  git clone -b $verifier_version ${repository_base_url}verifier/verifier.git
+  git clone --depth 1 -b $verifier_version ${repository_base_url}verifier/verifier.git
 fi
 
 # data-integration-service
 if [ $data_integration_service_version != "master" ]; then
-  git clone -b data-integration-service-$data_integration_service_version ${repository_base_url}e-voting/data-integration-service.git
+  git clone --depth 1 -b data-integration-service-$data_integration_service_version ${repository_base_url}e-voting/data-integration-service.git
 else
-  git clone -b $data_integration_service_version ${repository_base_url}e-voting/data-integration-service.git
+  git clone --depth 1 -b $data_integration_service_version ${repository_base_url}e-voting/data-integration-service.git
 fi
 
 # Clean the package lock
@@ -150,44 +150,12 @@ for module in "crypto-primitives" "crypto-primitives-ts" "testdata" "e-voting-li
     info "$module successfully built!"
 done
 
-hash_filename="hashes_256.txt"
-info "Creating $hash_filename file. Please wait..."
-find_file_selection=" -not -path "*/.m2/*" -not -path "*/archive-tmp/*" -a
-(
--name "control-component-*-runnable.jar"
--o -name "voting-server-*-runnable.jar"
--o -name "secure-data-manager-package*.zip"
--o -name "voter-portal-*.zip"
--o -name "direct-trust-tool-*.zip"
--o -name "dispute-resolver-*-runnable.jar"
--o -name "file-cryptor-*-runnable.jar"
--o -name "xml-signature-*-runnable.jar"
--o -wholename "*/voter-portal/dist/crypto.ov-api.js"
--o -wholename "*/voter-portal/dist/crypto.ov-worker.js"
--o -wholename "*/voter-portal/dist/main.js"
--o -wholename "*/voter-portal/dist/polyfills.js"
--o -wholename "*/voter-portal/dist/runtime.js"
-)"
-true > $hash_filename
-find e-voting \( $find_file_selection \) -exec sha256sum {} >> $hash_filename \;
-
-find_file_selection=" -not -path "*/.m2/*" -not -path "*/archive-tmp/*" -a
-(
--name "verifier-assembly-*.zip"
-)"
-find verifier \( $find_file_selection \) -exec sha256sum {} >> $hash_filename \;
-find_file_selection=" -not -path "*/.m2/*" -not -path "*/archive-tmp/*" -a
-(
--name "data-integration-service-*.zip"
-)"
-find data-integration-service \( $find_file_selection \) -exec sha256sum {} >> $hash_filename \;
-
-export_default_folders="e-voting/ $hash_filename verifier/ data-integration-service/ testdata/"
+export_default_folders="e-voting/ verifier/ data-integration-service/ testdata/"
 
 # Check if compatible end-to-end is available and clone it if so.
 if [ -n "$evoting_e2e_dev_tagInfo" ]; then
   info "A compatible version of the end-to-end is available. Cloning, please wait..."
-  git clone -b infrastructure-$evoting_e2e_dev_version ${repository_base_url}e-voting/evoting-e2e-dev.git
+  git clone --depth 1 -b infrastructure-$evoting_e2e_dev_version ${repository_base_url}e-voting/evoting-e2e-dev.git
   export_default_folders="${export_default_folders} evoting-e2e-dev/"
   mv evoting-e2e-dev/end-to-end/external/prepare-e2e.sh ${export_dir}
 else
