@@ -8,17 +8,19 @@ set -m -e
 function initializeReplicationSlots() {
   echo "Initialize replication slots"
 
-  # Ensure required env variables are present
+  # Ensure required env variables are present.
   [ -z "$REPLICATION_SLOT_NAMES" ] && { echo "REPLICATION_SLOT_NAMES is not set or empty"; exit 1; }
   [ -z "$REPLICATION_SLOT_NAME" ] && { echo "REPLICATION_SLOT_NAME is not set or empty"; exit 1; }
+  [ -z "$REPLICATION_USERNAME" ] && { echo "REPLICATION_USERNAME is not set or empty"; exit 1; }
+  [ -z "$REPLICATION_PASSWORD" ] && { echo "REPLICATION_PASSWORD is not set or empty"; exit 1; }
 
-  # Ensure required volume/directory are present
+  # Ensure required volume/directory are present.
   [ -d "/var/lib/postgresql/data" ] || { echo "Directory '/var/lib/postgresql/data' does not exist, exiting."; exit 1; }
   [ -d "/var/lib/postgresql/backup" ] || { echo "Directory '/var/lib/postgresql/backup' does not exist, exiting."; exit 1; }
 
   echo "Check replication slots"
 
-  IFS=',' # Bash variable, stand for Internal Field Separator
+  local IFS=',' # Bash variable, stand for Internal Field Separator.
   found=false
   for slot_name in $REPLICATION_SLOT_NAMES; do
     if [ "$slot_name" == "$REPLICATION_SLOT_NAME" ]; then
@@ -37,7 +39,6 @@ function initializeReplicationSlots() {
   echo "Create replication slots"
 
   RESULT=""
-  IFS=',' # Bash variable, stand for Internal Field Separator
   for slot_name in $REPLICATION_SLOT_NAMES; do
       RESULT+="SELECT pg_create_physical_replication_slot('$slot_name');"
   done
@@ -51,17 +52,21 @@ function initializeReplicationSlots() {
 
   COMMIT;
 EOF
+
+  # Add replication user credential to connect to primary.
+  echo "*:*:*:${REPLICATION_USERNAME}:${REPLICATION_PASSWORD}" > /var/lib/postgresql/.pgpass
+  chmod 0600 /var/lib/postgresql/.pgpass
 }
 
 function initializeAsPrimary() {
   echo "Initialize as primary"
 
-  # Ensure required env variables are present
+  # Ensure required env variables are present.
   [ -z "$REPLICATION_USERNAME" ] && { echo "REPLICATION_USERNAME is not set or empty"; exit 1; }
   [ -z "$REPLICATION_PASSWORD" ] && { echo "REPLICATION_PASSWORD is not set or empty"; exit 1; }
   [ -z "$REPLICATION_SUBNET" ] && { echo "REPLICATION_SUBNET is not set or empty"; exit 1; }
 
-  # Lazy Update of postgres configuration file just db creation
+  # Lazy Update of postgres configuration file just db creation.
   cat <<-EOF1 > "/docker-entrypoint-initdb.d/00_lazy_configuration_update.sh"
   mkdir -p ${PGDATA}/archivedir
   cat <<EOF >> ${PGDATA}/postgresql.conf
@@ -82,7 +87,7 @@ function initializeAsPrimary() {
 EOF
 EOF1
 
-  # Lazy Update of postgres configuration file just db creation
+  # Lazy Update of postgres configuration file just db creation.
   cat <<-'EOF' > "/docker-entrypoint-initdb.d/10_lazy_creation_of_access_file.sh"
   # Create postgres access control file
 
@@ -103,33 +108,28 @@ EOF
       COMMIT;
 EOF
 
-  # Add the initialization script of the e-voting DB
+  # Add the initialization script of the e-voting DB.
   mv /var/lib/postgresql/100_create_evoting_db.sh /docker-entrypoint-initdb.d/100_create_evoting_db.sh
 }
 
 function initializeAsSecondary() {
   echo "Initialize as secondary"
 
-  # Ensure required env variables are present
+  # Ensure required env variables are present.
   [ -z "$REPLICATION_USERNAME" ] && { echo "REPLICATION_USERNAME is not set or empty"; exit 1; }
-  [ -z "$REPLICATION_PASSWORD" ] && { echo "REPLICATION_PASSWORD is not set or empty"; exit 1; }
   [ -z "$REPLICATION_SUBNET" ] && { echo "REPLICATION_SUBNET is not set or empty"; exit 1; }
   [ -z "$REPLICATION_PRIMARY_HOST_NAME" ] && { echo "REPLICATION_PRIMARY_HOST_NAME is not set or empty"; exit 1; }
   [ -z "$REPLICATION_PRIMARY_HOST_PORT" ] && { echo "REPLICATION_PRIMARY_HOST_PORT is not set or empty"; exit 1; }
 
-  # Add replication user credential to connect to primary
-  echo "*:*:*:${REPLICATION_USERNAME}:${REPLICATION_PASSWORD}" > /var/lib/postgresql/.pgpass
-  chmod 0600 /var/lib/postgresql/.pgpass
-
-  # Backup local postgresql data if any
+  # Backup local postgresql data if any.
   if [ -f $PGDATA/postgresql.conf ]; then
     cp -r $PGDATA Rta-$(date +%Y%m%d%H%M%S)
   fi
 
-  # Clean any existing local postgresql data
+  # Clean any existing local postgresql data.
   rm -rf $PGDATA/*
 
-  # Download postgresql data from the primary node
+  # Download postgresql data from the primary node.
   until pg_basebackup -U ${REPLICATION_USERNAME} --pgdata=$PGDATA -R -X stream --slot=${REPLICATION_SLOT_NAME} --host=${REPLICATION_PRIMARY_HOST_NAME} --port=${REPLICATION_PRIMARY_HOST_PORT}
   do
     echo 'Waiting for primary to connect...'
