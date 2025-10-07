@@ -1,17 +1,29 @@
-
-    
-
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: database-standalone
+  name: database-0
 spec:
   selector:
-    app: database-standalone
-  type: ClusterIP
+    # This "-0" is because pods in a StatefulSet are suffixed by their replica index.
+    statefulset.kubernetes.io/pod-name: "database-0-0"
+  clusterIP: None
   ports:
-    - name: "5432"
+  - name: postgres
+    port: 5432
+    targetPort: 5432
+    protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: database-primary
+spec:
+  selector:
+    role: primary
+  clusterIP: None
+  ports:
+    - name: postgres
       port: 5432
       targetPort: 5432
       protocol: TCP

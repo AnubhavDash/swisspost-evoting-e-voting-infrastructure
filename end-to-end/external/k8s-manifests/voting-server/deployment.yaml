@@ -50,7 +50,7 @@ spec:
         - name: SPRING_ARTEMIS_BROKER_URL
           value: (tcp://message-broker-1:61616,tcp://message-broker-2:61616)?ha=true
         - name: SPRING_ARTEMIS_USER
-          value: artemis
+          value: voting-server
         - name: SPRING_DATASOURCE_HIKARI_MAXLIFETIME
           value: "540000"
         - name: SPRING_OUTPUT_ANSI_ENABLED
@@ -62,7 +62,7 @@ spec:
 
 
         - name: MULTITENANCY_TENANTS_IT_DATASOURCE_URL
-          value: jdbc:postgresql://database-standalone:5432/it?currentSchema=voting_server
+          value: jdbc:postgresql://database-0:5432/it?currentSchema=voting_server
         - name: MULTITENANCY_TENANTS_IT_DATASOURCE_USERNAME
           value: it_voting_server
         - name: MULTITENANCY_TENANTS_IT_DATASOURCE_PASSWORD
@@ -87,7 +87,7 @@ spec:
             port: 8016
           failureThreshold: 5
           initialDelaySeconds: 30
-        image: localhost:5222/e-voting/voting-server:1.5.1.0
+        image: localhost:5222/e-voting/voting-server:1.5.2.0-b0
         imagePullPolicy: Always
         name: voting-server
         ports:
