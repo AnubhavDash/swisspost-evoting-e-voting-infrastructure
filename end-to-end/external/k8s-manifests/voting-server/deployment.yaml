@@ -55,8 +55,6 @@ spec:
           value: "540000"
         - name: SPRING_OUTPUT_ANSI_ENABLED
           value: always
-        - name: SPRING_QUARTZ_PROPERTIES_ORG_QUARTZ_JOBSTORE_DRIVERDELEGATECLASS
-          value: org.quartz.impl.jdbcjobstore.PostgreSQLDelegate
         - name: SPRING_FLYWAY_ENABLED
           value: "True"
 
