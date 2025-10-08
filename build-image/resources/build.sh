@@ -142,8 +142,8 @@ find . \
   -exec sed -i '/"resolved": "http.*/d' {} \;
 
 # Build
-# Maven options to clean install while skipping tests execution and ensuring parallel build with 1.5 threads per CPU where possible.
-maven_options="clean install -DskipTests -T 1.5C $mvn_settings"
+# Maven options to clean install while skipping tests execution.
+maven_options="clean install -DskipTests $mvn_settings"
 for module in "crypto-primitives" "crypto-primitives-ts" "testdata" "e-voting-libraries" "e-voting" "verifier" "data-integration-service"; do
     info "Building $module. Please wait..."
     mvn $maven_options -f "$module"

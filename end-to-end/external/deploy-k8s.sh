@@ -33,7 +33,7 @@ info "🐘 Applying database..."
 kubectl apply -f $K8S_MANIFESTS_DIR/database/secrets.yaml
 kubectl apply -f $K8S_MANIFESTS_DIR/database/pvc-pg-volumes.yaml
 kubectl apply -f $K8S_MANIFESTS_DIR/database/service.yaml
-kubectl apply -f $K8S_MANIFESTS_DIR/database/deployment.yaml
+kubectl apply -f $K8S_MANIFESTS_DIR/database/statefulset.yaml
 
 info "📨 Applying message-broker..."
 kubectl apply -f $K8S_MANIFESTS_DIR/message-broker/base/message-broker-pvc.yaml
