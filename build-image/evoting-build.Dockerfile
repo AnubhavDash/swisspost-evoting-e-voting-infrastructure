@@ -1,4 +1,4 @@
-FROM docker.io/eclipse-temurin:21.0.8_9-jdk-jammy@sha256:b9a8943e5b4f6f0c6b3cd3031b49cc5f0cc7dd8dd0beb9ac36551632054d509a
+FROM docker.io/eclipse-temurin:21.0.8_9-jdk-jammy@sha256:70da9d4ce05ebfdb10d78b57d8cdc90ec58867a0e256e486f4bbb07de336bd3e
 
 USER root
 
@@ -35,6 +35,9 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 
     # Install vim
     install vim
+
+    # Install unzip
+    install unzip
 
     # Install wine
     dpkg --add-architecture i386

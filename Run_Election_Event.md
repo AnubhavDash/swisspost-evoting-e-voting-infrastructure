@@ -253,10 +253,10 @@ The codes can be found inside the tag:
 6. Review your selection, click on **Seal and transmit the ballot**, click on **Yes, seal and transmit the vote** and wait for the process to finish
    successfully.
 7. Verify that the displayed `return code` for each selection matches yours.
-8. Click on **The codes match, continue**.
-9. Enter your `confirmation code`, click on **Enter your confirmation code** and wait for the process to finish successfully.
+8. Click on **All codes match**.
+9. Enter your `confirmation code`, click on **Confirm the vote** and wait for the process to finish successfully.
 10. Verify that the displayed `finalization code` matches yours.
-11. Click on **The code matches, continue**.
+11. Click on **The code match**.
 12. Repeat the process for another voting card or close the browser when you want to proceed.
 
 ---
