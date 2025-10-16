@@ -1,4 +1,4 @@
-FROM docker.io/eclipse-temurin:21.0.8_9-jdk-jammy@sha256:70da9d4ce05ebfdb10d78b57d8cdc90ec58867a0e256e486f4bbb07de336bd3e
+FROM docker.io/eclipse-temurin:25_36-jdk-jammy@sha256:1b714ef53e0cb72b510554231839ddbfd9568ffa7be55a6a6bc56c41207b5e37
 
 USER root
 
@@ -38,6 +38,12 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 
     # Install unzip
     install unzip
+
+    # Install wget
+    install wget
+
+    # Install curl
+    install curl
 
     # Install wine
     dpkg --add-architecture i386
