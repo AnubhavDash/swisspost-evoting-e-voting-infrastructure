@@ -1,4 +1,4 @@
-FROM docker.io/eclipse-temurin:25_36-jdk-jammy@sha256:1b714ef53e0cb72b510554231839ddbfd9568ffa7be55a6a6bc56c41207b5e37
+FROM docker.io/eclipse-temurin:25.0.1_8-jdk-jammy@sha256:5356687674e288eccf423791dd374ae45261913449e3f9bd1762bfe0fef0b6ec
 
 USER root
 
