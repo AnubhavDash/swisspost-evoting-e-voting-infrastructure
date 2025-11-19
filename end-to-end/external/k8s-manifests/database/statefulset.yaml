@@ -28,7 +28,7 @@ spec:
             name: postgres-pg-backup
       containers:
       - name: "database-0"
-        image: "localhost:5222/e-voting/database:1.5.2.1-RC1"
+        image: "localhost:5222/e-voting/database:1.5.2.1"
         env:
           - name: PGDATA
             value: '/var/lib/postgresql/data/pgdata'
