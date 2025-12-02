@@ -43,7 +43,7 @@ data:
     #################
 
     [[inputs.jolokia2_agent]]
-      urls                 = ["https://$TELEGRAF_INSTANCE.pnet.ch:8161/console/jolokia"]
+      urls                 = ["http://$TELEGRAF_INSTANCE:8161/console/jolokia"]
       username             = "artemis"
       password             = "artemis"
       name_prefix          = "artemis_"
