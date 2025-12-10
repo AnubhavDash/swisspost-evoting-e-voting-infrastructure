@@ -82,7 +82,7 @@ function initializeAsPrimary() {
   # Archiving settings
   archive_mode=always
   archive_command='cp %p ${PGDATA}/archivedir/%f'
-  archive_timeout=600
+  archive_timeout=300
   restore_command='test -f ${PGDATA}/archivedir/%f && cp ${PGDATA}/archivedir/%f %p'
 EOF
 EOF1

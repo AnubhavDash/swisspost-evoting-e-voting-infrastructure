@@ -27,8 +27,19 @@ spec:
           - mountPath: /var/lib/postgresql/backup
             name: postgres-pg-backup
       containers:
+      - name: monitoring
+        image: prometheuscommunity/postgres-exporter:v0.18.0
+        env:
+          - name: DATA_SOURCE_URI
+            value: "database-0:5432/postgres?sslmode=disable"
+          - name: DATA_SOURCE_USER
+            value: "postgres"
+          - name: DATA_SOURCE_PASS
+            value: "postgres"
+        ports:
+          - containerPort: 9187
       - name: "database-0"
-        image: "localhost:5222/e-voting/database:1.5.2.1"
+        image: "localhost:5222/e-voting/database:1.5.2.2"
         env:
           - name: PGDATA
             value: '/var/lib/postgresql/data/pgdata'
@@ -72,25 +83,27 @@ spec:
           - containerPort: 5432
         resources: {}
         volumeMounts:
-          - mountPath: /var/lib/postgresql/data
-            name: postgres-pg-data
-          - mountPath: /var/lib/postgresql/backup
-            name: postgres-pg-backup
+          - name: postgres-pg-data
+            mountPath: /var/lib/postgresql/data
           - name: pg-users-volume
             mountPath: /etc/pg-users
             readOnly: true
         readinessProbe:
           exec:
-            command: ["/usr/bin/bash", "-c", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB || exit 1"]
+            command: ["/usr/bin/bash", "-c", "pg_isready -q || exit 1"]
           initialDelaySeconds: 10
           periodSeconds: 5
           failureThreshold: 3
       restartPolicy: Always
       serviceAccountName: ""
+      securityContext:
+        fsGroup: 999
+        fsGroupChangePolicy: "OnRootMismatch"
       volumes:
         - name: pg-users-volume
           secret:
             secretName: database-user-secrets
+            defaultMode: 416
   volumeClaimTemplates:
       - metadata:
           name: postgres-pg-data
