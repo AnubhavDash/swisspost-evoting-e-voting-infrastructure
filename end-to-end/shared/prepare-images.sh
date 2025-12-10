@@ -98,7 +98,7 @@ docker push ${DOCKER_REGISTRY_LOCAL}e-voting/control-component:${PROJECT_VERSION
 # DATABASE
 docker build \
   -t ${DOCKER_REGISTRY_LOCAL}e-voting/database:${PROJECT_VERSION} \
-  -f $EVOTING_INFRASTRUCTURE_HOME/database-image/Dockerfile $EVOTING_INFRASTRUCTURE_HOME/database-image/ && \
+  -f $EVOTING_INFRASTRUCTURE_HOME/database-image/database-image.dockerfile $EVOTING_INFRASTRUCTURE_HOME/database-image/ && \
 docker push ${DOCKER_REGISTRY_LOCAL}e-voting/database:${PROJECT_VERSION} &
 
 # GATLING
