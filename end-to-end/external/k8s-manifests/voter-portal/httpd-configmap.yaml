@@ -60,6 +60,14 @@ data:
 
     RewriteEngine On
     RewriteOptions InheritBefore
+    # HTTP/2 Configuration for request smuggling prevention
+    Protocols h2c http/1.1
+
+    # Request timeout configuration to prevent slow-request attacks
+    RequestReadTimeout header=10-20,MinRate=500 body=20,MinRate=500
+
+    # Strict HTTP header validation to prevent request smuggling
+    HttpProtocolOptions Strict
 
     #-------------------------------------------------------------------------------
     # Listeners (generic snippet: 110_listeners.txt)
@@ -110,6 +118,11 @@ data:
     LoadModule lbmethod_byrequests_module modules/mod_lbmethod_byrequests.so
 
     LoadModule negotiation_module modules/mod_negotiation.so
+    # HTTP/2 module for request smuggling prevention
+    LoadModule http2_module modules/mod_http2.so
+
+    # Request timeout module for request smuggling prevention
+    LoadModule reqtimeout_module modules/mod_reqtimeout.so
 
 
     # put additional modules here
