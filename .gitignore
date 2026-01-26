@@ -93,3 +93,7 @@ fabric.properties
 
 # JPA buddy
 .idea/jpa-buddy.xml
+
+# macOS
+**/.DS_Store
+
