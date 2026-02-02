@@ -308,13 +308,10 @@ def checkAppVersionValidity(workspace, newversion) {
 
 	def iNewVersion = newversion.replace("-SNAPSHOT", "").replaceAll("\\.", "").toInteger()
 
-	def iOldVersion = '';
-
-	if (oldversion.contains("-SNAPSHOT")) {
-		iOldVersion = oldversion.replace("-SNAPSHOT", "").replaceAll("\\.", "").toInteger()
-	} else if (oldversion.contains("-RC")) {
-		iOldVersion = oldversion.replace("-RC", "").replaceAll("\\.", "").toInteger()
-	}
+	def iOldVersion = oldversion
+			.replace("-SNAPSHOT", "")
+			.replace("-RC", "")
+			.replaceAll("\\.", "").toInteger()
 
 	// new version must be greater than snapshot version
 	commonBuildPipeline.LOGGER('app version', 'check app version')
