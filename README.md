@@ -28,6 +28,7 @@ The following table indicates the versions of the e-voting system that can be us
 | [1.5.2.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.5.2.0) |
 | [1.5.2.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.5.2.1) |
 | [1.5.2.2](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.5.2.2) |
+| [1.5.3.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.5.3.0) |
 
 ## Prerequisites
 

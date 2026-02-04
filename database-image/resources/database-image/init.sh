@@ -83,7 +83,6 @@ function initializeAsPrimary() {
   archive_mode=always
   archive_command='cp %p ${PGDATA}/archivedir/%f'
   archive_timeout=300
-  restore_command='test -f ${PGDATA}/archivedir/%f && cp ${PGDATA}/archivedir/%f %p'
 EOF
 EOF1
 
@@ -136,6 +135,15 @@ function initializeAsSecondary() {
     sleep 1s
   done
   echo 'Backup done.'
+
+  # Disables WAL archiving for secondary members and marks as initialized before forced reboot by exit 0.
+  if grep -Pq 'archive_mode=(on|always)' $PGDATA/postgresql.conf; then
+    sed -i'' "s/archive_mode=.*$/archive_mode=off/" $PGDATA/postgresql.conf
+    sed -i'' "s/archive_command=.*$/archive_command=''/" $PGDATA/postgresql.conf
+    echo 'archive_mode and archive_command disabled.'
+    touch /var/lib/postgresql/.initialized
+    exit 0
+  fi
 }
 
 function initializeAsStandalone() {
