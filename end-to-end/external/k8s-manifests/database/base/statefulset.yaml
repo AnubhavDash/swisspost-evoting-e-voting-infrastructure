@@ -39,7 +39,7 @@ spec:
         ports:
           - containerPort: 9187
       - name: "database-0"
-        image: "localhost:5222/e-voting/database:1.5.3.0"
+        image: "localhost:5222/e-voting/database:1.5.3.2"
         env:
           - name: PGDATA
             value: '/var/lib/postgresql/data/pgdata'
