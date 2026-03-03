@@ -39,6 +39,12 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     # Install unzip
     install unzip
 
+    # Install wget
+    install wget
+
+    # Install curl
+    install curl
+
     # Install wine
     dpkg --add-architecture i386
     mkdir -pm755 /etc/apt/keyrings
