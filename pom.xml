@@ -17,6 +17,7 @@
 		<exec-maven-plugin.version>3.5.0</exec-maven-plugin.version>
 		<maven-clean-plugin.version>3.4.0</maven-clean-plugin.version>
 		<reproducible-build-maven-plugin.version>0.17.0</reproducible-build-maven-plugin.version>
+		<maven-enforcer-plugin.requiredJavaVersion>[25.0.2]</maven-enforcer-plugin.requiredJavaVersion>
 		<maven-enforcer-plugin.requiredMavenVersion>[3.9.11]</maven-enforcer-plugin.requiredMavenVersion>
 
 		<!-- Plugins versions -->
@@ -57,6 +58,9 @@
 						</goals>
 						<configuration>
 							<rules>
+								<requireJavaVersion>
+									<version>${maven-enforcer-plugin.requiredJavaVersion}</version>
+								</requireJavaVersion>
 								<requireMavenVersion>
 									<version>${maven-enforcer-plugin.requiredMavenVersion}</version>
 								</requireMavenVersion>
