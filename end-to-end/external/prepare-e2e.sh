@@ -76,7 +76,7 @@ fi
 
 current_dir=$(pwd)
 export EVOTING_INFRASTRUCTURE_HOME=$current_dir/${evoting_e2e_dev}
-export DOCKER_REGISTRY=registry.gitlab.com/swisspost-evoting-int/e-voting/${evoting_e2e_dev}/
+export DOCKER_REGISTRY=registry.gitlab.com/swisspost-evoting/e-voting/${evoting_e2e_dev}/
 export DOCKER_REGISTRY_LOCAL=localhost:5222/
 export DATA_INTEGRATION_SERVICE_HOME=$current_dir/${data_integration_service}
 export EVOTING_HOME=$current_dir/${e_voting}
