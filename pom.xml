@@ -8,7 +8,7 @@
 
 	<groupId>ch.post.it.evoting.infrastructure</groupId>
 	<artifactId>infrastructure</artifactId>
-	<version>1.5.3.2</version>
+	<version>1.5.4.0-RC1</version>
 	<packaging>pom</packaging>
 	<name>Infrastructure</name>
 
@@ -17,12 +17,13 @@
 		<exec-maven-plugin.version>3.5.0</exec-maven-plugin.version>
 		<maven-clean-plugin.version>3.4.0</maven-clean-plugin.version>
 		<reproducible-build-maven-plugin.version>0.17.0</reproducible-build-maven-plugin.version>
+		<maven-enforcer-plugin.requiredJavaVersion>[25.0.2]</maven-enforcer-plugin.requiredJavaVersion>
 		<maven-enforcer-plugin.requiredMavenVersion>[3.9.11]</maven-enforcer-plugin.requiredMavenVersion>
 
 		<!-- Plugins versions -->
 		<maven-deploy-plugin.version>3.1.4</maven-deploy-plugin.version>
 		<maven-enforcer-plugin.version>3.6.2</maven-enforcer-plugin.version>
-		<maven-release-plugin.version>3.2.0</maven-release-plugin.version>
+		<maven-release-plugin.version>3.3.1</maven-release-plugin.version>
 		<maven-assembly-plugin.version>3.7.1</maven-assembly-plugin.version>
 		<maven-dependency-check.version>11.1.0</maven-dependency-check.version>
 	</properties>
@@ -57,6 +58,9 @@
 						</goals>
 						<configuration>
 							<rules>
+								<requireJavaVersion>
+									<version>${maven-enforcer-plugin.requiredJavaVersion}</version>
+								</requireJavaVersion>
 								<requireMavenVersion>
 									<version>${maven-enforcer-plugin.requiredMavenVersion}</version>
 								</requireMavenVersion>
