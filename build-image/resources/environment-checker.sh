@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# (c) Copyright 2025 Swiss Post Ltd.
+# (c) Copyright 2026 Swiss Post Ltd.
 #
 
 while [[ $# -gt 0 ]]; do
@@ -35,8 +35,8 @@ info() {
 
 info "Checking tools and versions. Please wait..."
 
-check_version "$(java -version 2>&1)" 'version "25.0.1' 2 'java version'
+check_version "$(java -version 2>&1)" 'version "25.0.2' 2 'java version'
 check_version "$(mvn -v)" 'Apache Maven 3.9.11' 3 'maven version'
-check_version "$(node -v)" 'v22.21.1' 3 'node version'
+check_version "$(node -v)" 'v22.22.2' 3 'node version'
 
 info "All needed tools in expected versions are installed."
