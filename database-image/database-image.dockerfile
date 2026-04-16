@@ -1,4 +1,4 @@
-FROM postgres:17.9@sha256:2cd82735a36356842d5eb1ef80db3ae8f1154172f0f653db48fde079b2a0b7f7
+FROM postgres:17.9
 
 COPY ./resources/database-image/* /var/lib/postgresql
 
