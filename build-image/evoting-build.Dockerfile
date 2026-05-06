@@ -1,4 +1,4 @@
-FROM docker.io/eclipse-temurin:25.0.2_10-jdk-jammy
+FROM docker.io/eclipse-temurin:25.0.3_9-jdk-jammy
 
 USER root
 
