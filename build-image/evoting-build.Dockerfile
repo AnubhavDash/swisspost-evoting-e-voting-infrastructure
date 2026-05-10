@@ -1,4 +1,4 @@
-FROM docker.io/eclipse-temurin:21.0.9_10-jdk-jammy@sha256:64b357d346c69a55eef8ef014cad2b83a6a8608b4c9352b2fed9367ca9a0407f
+FROM docker.io/eclipse-temurin:25.0.3_9-jdk-jammy
 
 USER root
 
@@ -39,6 +39,12 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     # Install unzip
     install unzip
 
+    # Install wget
+    install wget
+
+    # Install curl
+    install curl
+
     # Install wine
     dpkg --add-architecture i386
     mkdir -pm755 /etc/apt/keyrings
@@ -56,14 +62,14 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     # Install node
     install xz-utils
     mkdir -p /opt/customtools/node
-    curl -ksSL -o node.tar.xz https://nodejs.org/dist/v22.21.1/node-v22.21.1-linux-x64.tar.xz
+    curl -ksSL -o node.tar.xz https://nodejs.org/dist/v22.22.2/node-v22.22.2-linux-x64.tar.xz
     tar xvJf node.tar.xz -C /opt/customtools/node
     rm node.tar.xz
 
 EOF
 
 ENV MAVEN_HOME="/opt/customtools/maven/apache-maven-3.9.11/"
-ENV NODE_HOME="/opt/customtools/node/node-v22.21.1-linux-x64/"
+ENV NODE_HOME="/opt/customtools/node/node-v22.22.2-linux-x64/"
 ENV PATH="${MAVEN_HOME}bin/:${NODE_HOME}bin:${PATH}"
 
 USER baseuser
