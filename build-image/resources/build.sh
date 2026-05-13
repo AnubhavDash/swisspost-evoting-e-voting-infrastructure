@@ -142,8 +142,8 @@ find . \
   -exec sed -i '/"resolved": "http.*/d' {} \;
 
 # Build
-# Maven options to clean install while skipping tests execution.
-maven_options="clean install -DskipTests $mvn_settings"
+# Maven options to clean install while skipping tests execution and hash generation.
+maven_options="clean install -DskipTests -DskipHashGeneration $mvn_settings"
 for module in "crypto-primitives" "crypto-primitives-ts" "testdata" "e-voting-libraries" "e-voting" "verifier" "data-integration-service"; do
     info "Building $module. Please wait..."
     mvn $maven_options -f "$module"
@@ -162,8 +162,8 @@ else
   info "WARN: A compatible version of end-to-end is not available. Skipping the clone of the end-to-end."
 fi
 
-# Archive result of builds, computed hashes and (if available) end-to-end into a build.tar.gz file.
-info "Creating the archive of builds and hashes into build.tar.gz. Please wait..."
+# Archive result of builds and (if available) end-to-end into a build.tar.gz file.
+info "Creating the archive of builds into build.tar.gz. Please wait..."
 
 if [ $fullexport == "true" ]; then
   tar czfh build.tar.gz $export_default_folders crypto-primitives/ crypto-primitives-ts/ e-voting-libraries/
