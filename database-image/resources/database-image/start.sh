@@ -16,7 +16,7 @@ case "$MODE" in
     echo "Start as $MODE"
     bash /usr/local/bin/docker-ensure-initdb.sh
     echo "run the command 'postgres $@'"
-    postgres "$@"
+    exec postgres "$@"
     ;;
   maintenance)
     tail -f /dev/null
