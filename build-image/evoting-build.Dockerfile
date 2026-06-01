@@ -1,10 +1,12 @@
-FROM docker.io/eclipse-temurin:25.0.2_10-jdk-jammy
+ARG DOCKER_REGISTRY
+
+FROM ${DOCKER_REGISTRY}eclipse-temurin:25.0.2_10-jdk-jammy
 
 USER root
 
 ENV JAVA_HOME=/opt/java/openjdk
-ENV PATH "${JAVA_HOME}/bin:${PATH}"
-ENV LANG en_US.UTF-8
+ENV PATH="${JAVA_HOME}/bin:${PATH}"
+ENV LANG=en_US.UTF-8
 ENV TIMEZONE='Europe/Zurich'
 
 ARG DEBIAN_FRONTEND=noninteractive

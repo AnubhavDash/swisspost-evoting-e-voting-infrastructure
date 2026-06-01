@@ -98,3 +98,6 @@ fabric.properties
 **/.DS_Store
 
 /.idea/dataSources.xml
+
+# Mise-en-place.
+.idea/mise.xml
