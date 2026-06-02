@@ -17,7 +17,7 @@ EVOTING_HOME=$(buildOsPathToScriptPath "$EVOTING_HOME")
 DATA_INTEGRATION_SERVICE_HOME=$(buildOsPathToScriptPath "$DATA_INTEGRATION_SERVICE_HOME")
 VERIFIER_HOME=$(buildOsPathToScriptPath "$VERIFIER_HOME")
 EVOTING_INFRASTRUCTURE_HOME=$(buildOsPathToScriptPath "$EVOTING_INFRASTRUCTURE_HOME")
-EVOTING_TESTDATA_HOME=$(buildOsPathToScriptPath "$EVOTING_TESTDATA_HOME")
+EVOTING_TESTDATA_HOME=$(buildOsPathToScriptPath "$EVOTING_HOME/evoting-dependencies/target/test-classes/testdata")
 
 if [[ "$(uname -s)" == "Darwin" ]]; then
   info "Ensure critical directories exist for environment variable on OSX."
@@ -48,11 +48,6 @@ check_mandatory_options() {
 
   if [ -z "$EVOTING_INFRASTRUCTURE_HOME" ]; then
       error "EVOTING_INFRASTRUCTURE_HOME environment variable is required. See --help for more information."
-      exit 1
-  fi
-
-  if [ -z "$EVOTING_TESTDATA_HOME" ]; then
-      error "EVOTING_TESTDATA_HOME environment variable is required. See --help for more information."
       exit 1
   fi
 }
@@ -122,7 +117,6 @@ while [[ $# -gt 0 ]]; do
       echo -e "- The DATA_INTEGRATION_SERVICE_HOME environment variable must be set."
       echo -e "- The VERIFIER_HOME environment variable must be set."
       echo -e "- The EVOTING_INFRASTRUCTURE_HOME environment variable must be set."
-      echo -e "- The EVOTING_TESTDATA_HOME environment variable must be set."
       echo -e "- The EVOTING_COMPUTERS_HOME environment variable can optionally be set and is required in case the --path option is not provided."
       echo
       echo "Options:"

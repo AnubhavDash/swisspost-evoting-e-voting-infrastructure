@@ -11,7 +11,6 @@ verifier="verifier"
 data_integration_service="data-integration-service"
 evoting_e2e_dev="evoting-e2e-dev"
 computers="computers"
-testdata="testdata"
 
 # Define color codes
 RED='\033[0;31m'
@@ -82,7 +81,6 @@ export DATA_INTEGRATION_SERVICE_HOME=$current_dir/${data_integration_service}
 export EVOTING_HOME=$current_dir/${e_voting}
 export VERIFIER_HOME=$current_dir/${verifier}
 export EVOTING_COMPUTERS_HOME=$current_dir/${computers}
-export EVOTING_TESTDATA_HOME=$current_dir/${testdata}
 
 "$EVOTING_INFRASTRUCTURE_HOME"/end-to-end/shared/prepare-images.sh
 
