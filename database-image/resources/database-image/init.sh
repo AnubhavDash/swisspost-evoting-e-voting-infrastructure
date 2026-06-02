@@ -65,6 +65,7 @@ function initializeAsPrimary() {
   [ -z "$REPLICATION_USERNAME" ] && { echo "REPLICATION_USERNAME is not set or empty"; exit 1; }
   [ -z "$REPLICATION_PASSWORD" ] && { echo "REPLICATION_PASSWORD is not set or empty"; exit 1; }
   [ -z "$REPLICATION_SUBNET" ] && { echo "REPLICATION_SUBNET is not set or empty"; exit 1; }
+  TLS_ENABLED="${TLS_ENABLED:-false}"
 
   # Lazy Update of postgres configuration file just db creation.
   cat <<-EOF1 > "/docker-entrypoint-initdb.d/00_lazy_configuration_update.sh"
@@ -72,31 +73,53 @@ function initializeAsPrimary() {
   cat <<EOF >> ${PGDATA}/postgresql.conf
   # Replication settings
   wal_level=replica
-  hot_standby=on
   max_wal_senders=10
   max_replication_slots=10
-  hot_standby_feedback=on
   synchronous_commit=remote_apply
   synchronous_standby_names='*'
+  hot_standby=on
+  hot_standby_feedback=on
 
   # Archiving settings
   archive_mode=always
   archive_command='cp %p ${PGDATA}/archivedir/%f'
   archive_timeout=300
 EOF
+
+  if [ "${TLS_ENABLED,,}" = "true" ]; then
+    cat <<EOF >> ${PGDATA}/postgresql.conf
+
+  # TLS settings
+  ssl = on
+  ssl_cert_file = '/etc/postgresql/tls/server.crt'
+  ssl_key_file  = '/etc/postgresql/tls/server.key'
+  ssl_ca_file   = '/etc/postgresql/tls/ca.crt'
+  ssl_min_protocol_version = 'TLSv1.3'
+EOF
+  fi
 EOF1
 
   # Lazy Update of postgres configuration file just db creation.
   cat <<-'EOF' > "/docker-entrypoint-initdb.d/10_lazy_creation_of_access_file.sh"
   # Create postgres access control file
 
-  echo "local all all scram-sha-256" >  ${PGDATA}/pg_hba.conf
-  echo "host all all all scram-sha-256" >>  ${PGDATA}/pg_hba.conf
+  echo "local all all scram-sha-256" > ${PGDATA}/pg_hba.conf
+  if [ "${TLS_ENABLED,,}" = "true" ]; then
+    echo "hostnossl all all 0.0.0.0/0 reject" >> ${PGDATA}/pg_hba.conf
+    echo "hostnossl all all ::/0 reject" >> ${PGDATA}/pg_hba.conf
+    echo "hostssl all all all scram-sha-256 clientcert=verify-ca" >> ${PGDATA}/pg_hba.conf
+  else
+    echo "host all all all scram-sha-256" >> ${PGDATA}/pg_hba.conf
+  fi
 
   readarray -d : -t strarr < <(printf '%s' "${REPLICATION_SUBNET}")
   for (( n=0; n < ${#strarr[*]}; n++ ))
   do
-    echo "host replication ${REPLICATION_USERNAME} ${strarr[n]} scram-sha-256" >>  ${PGDATA}/pg_hba.conf
+    if [ "${TLS_ENABLED,,}" = "true" ]; then
+      echo "hostssl replication ${REPLICATION_USERNAME} ${strarr[n]} scram-sha-256 clientcert=verify-ca" >> ${PGDATA}/pg_hba.conf
+    else
+      echo "host replication ${REPLICATION_USERNAME} ${strarr[n]} scram-sha-256" >> ${PGDATA}/pg_hba.conf
+    fi
   done
 EOF
 
@@ -119,6 +142,7 @@ function initializeAsSecondary() {
   [ -z "$REPLICATION_SUBNET" ] && { echo "REPLICATION_SUBNET is not set or empty"; exit 1; }
   [ -z "$REPLICATION_PRIMARY_HOST_NAME" ] && { echo "REPLICATION_PRIMARY_HOST_NAME is not set or empty"; exit 1; }
   [ -z "$REPLICATION_PRIMARY_HOST_PORT" ] && { echo "REPLICATION_PRIMARY_HOST_PORT is not set or empty"; exit 1; }
+  TLS_ENABLED="${TLS_ENABLED:-false}"
 
   # Backup local postgresql data if any.
   if [ -f $PGDATA/postgresql.conf ]; then
@@ -128,8 +152,26 @@ function initializeAsSecondary() {
   # Clean any existing local postgresql data.
   rm -rf $PGDATA/*
 
+  # Set TLS option if it's enabled.
+  if [ "${TLS_ENABLED,,}" = "true" ]; then
+    TLS_OPTIONS="sslmode=verify-full \
+                 sslrootcert=/etc/postgresql/tls/ca.crt \
+                 sslcert=/etc/postgresql/tls/client.crt \
+                 sslkey=/etc/postgresql/tls/client.key"
+  else
+    TLS_OPTIONS=""
+  fi
+
   # Download postgresql data from the primary node.
-  until pg_basebackup -U ${REPLICATION_USERNAME} --pgdata=$PGDATA -R -X stream --slot=${REPLICATION_SLOT_NAME} --host=${REPLICATION_PRIMARY_HOST_NAME} --port=${REPLICATION_PRIMARY_HOST_PORT}
+  until pg_basebackup \
+    --pgdata=$PGDATA \
+    -R -X stream \
+    --slot=${REPLICATION_SLOT_NAME} \
+    --dbname=" \
+      host=${REPLICATION_PRIMARY_HOST_NAME} \
+      port=${REPLICATION_PRIMARY_HOST_PORT} \
+      user=${REPLICATION_USERNAME} \
+      ${TLS_OPTIONS}"
   do
     echo 'Waiting for primary to connect...'
     sleep 1s
