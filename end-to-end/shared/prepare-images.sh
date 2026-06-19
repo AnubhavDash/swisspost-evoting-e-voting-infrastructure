@@ -134,14 +134,14 @@ if [ "$DEPLOY_VCM" = true ]; then
 
   docker build \
     --build-arg DOCKER_REGISTRY=${DOCKER_REGISTRY} \
-    --build-arg PROJECT_VERSION=${PROJECT_VERSION} \
+    --build-arg PROJECT_VERSION="1.5.4.2" \
     -t ${DOCKER_REGISTRY_LOCAL}e-voting/voting-card-manager-app:${VCM_VERSION} \
     -f $VCM_HOME/voting-card-manager-app/Dockerfile $VCM_HOME/voting-card-manager-app/ && \
   docker push ${DOCKER_REGISTRY_LOCAL}e-voting/voting-card-manager-app:${VCM_VERSION}
 
   docker build \
     --build-arg DOCKER_REGISTRY=${DOCKER_REGISTRY} \
-    --build-arg PROJECT_VERSION=${PROJECT_VERSION} \
+    --build-arg PROJECT_VERSION="1.5.4.2" \
     -t ${DOCKER_REGISTRY_LOCAL}e-voting/voting-card-manager-iam:${VCM_VERSION} \
     -f $VCM_HOME/voting-card-manager-iam/Dockerfile $VCM_HOME/voting-card-manager-iam/ && \
   docker push ${DOCKER_REGISTRY_LOCAL}e-voting/voting-card-manager-iam:${VCM_VERSION}
