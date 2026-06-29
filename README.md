@@ -95,7 +95,7 @@ different services.
 ```
 
 The script will ask questions during the execution:
-1. "Which dataset do you want to use? [1/2/3/4] (empty answer falls back on choice 1): "
+1. "Which dataset do you want to use?"
    Please, type "1" with your keyboard and press enter. This will use the default dataset.
 2. "Please confirm by pressing any key..."
    Please, press enter to continue.
