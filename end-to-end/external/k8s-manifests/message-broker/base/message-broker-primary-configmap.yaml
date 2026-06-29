@@ -5,6 +5,7 @@ metadata:
 data:
   artemis-roles.properties: |-
     admin=artemis
+    monitoring=j7pu28uxtv
     voting-server=voting-server
     control-component-1=control-component-1
     control-component-2=control-component-2
@@ -12,6 +13,7 @@ data:
     control-component-4=control-component-4
   artemis-users.properties: |-
     artemis=ENC(1024:44EF48273280110B7C8466829CB32F45106CDA1C576783859A55CA0CE23DB52C:C101C848ED8AAC5428A727DD9A6327C746F3498CDE497AB28A2FCB1047815CFBAF328D51470B20E1EA22CE4DEC05DA390758237BE422A73711045AD43A37FAE4)
+    j7pu28uxtv=ENC(1024:AC2F013058B8931A87F2B6F5C696298047E3FF8659A590A03F71540AFD84E68C:DAF6B833295A41D324B053744117A2A031393CC7AD2CF4A59B05C474D6FF2625755D6C4DAA3A8C4783A823C957897566087C9B708B5CAA5D22C0F756B701D352)
     voting-server=ENC(1024:72D00220D2C7DB65991A97C08448F81A174CED993943D8AC2EBFC5AAA3F770EA:92EED2426A43081E0632D581E82BDA6DA05D077C323A00B8B4F1CCA4BFD5AAFAE707D0ACED4582117E3BECA1E284A9D15F73A6D633D8C5833FAD2A83ECE5A5B7)
     control-component-1=ENC(1024:D2FEA2F27DEF1A292AC4D383C676EE2DB476EA1808B92B04388B1EC7A8006784:5A568D8BA000756F428253001153A0C503604B6DF9D3D363E8AEEB1E8388AFD24E302AF3032B0365C5094054DD3F402715FE02A41BE9C8F29E674198FE3CA5B2)
     control-component-2=ENC(1024:59F877044939966E4338AAEE3FA02CD1CB672C96C76EC8AF4A16401907943ABD:0193ED25EFB77C19066FFBBC2B7C3772E43D1C923FAAE68CFA46289D0F94B07A9C9FF3407A1A7EB913652D6EF7B6F4445919669AB377F6BB7F2738FBDBC7CA75)
@@ -25,7 +27,7 @@ data:
     ARTEMIS_OOME_DUMP='/var/lib/artemis-instance/log/oom_dump.hprof'
     ARTEMIS_INSTANCE_URI='file:/var/lib/artemis-instance/./'
     ARTEMIS_INSTANCE_ETC_URI='file:/var/lib/artemis-instance/./etc/'
-    HAWTIO_ROLES='admin'
+    HAWTIO_ROLES='admin,monitoring'
 
     if [ -z "$JAVA_ARGS" ]; then
       JAVA_ARGS="-XX:AutoBoxCacheMax=20000 -XX:+PrintClassHistogram -XX:+UseG1GC -XX:+UseStringDeduplication -Xms512M -Xmx2G -Dhawtio.disableProxy=true -Dhawtio.realm=activemq -Dhawtio.offline=true -Dhawtio.rolePrincipalClasses=org.apache.activemq.artemis.spi.core.security.jaas.RolePrincipal -Dhawtio.http.strictTransportSecurity=max-age=31536000;includeSubDomains;preload -Djolokia.policyLocation=${ARTEMIS_INSTANCE_ETC_URI}jolokia-access.xml -Dlog4j2.disableJmx=true "
@@ -273,10 +275,14 @@ data:
           <access method="is*" roles="admin"/>
         </default-access>
         <role-access>
+          <match domain="java.lang">
+            <access method="get*" roles="admin,monitoring"/>
+            <access method="is*" roles="admin,monitoring"/>
+          </match>
           <match domain="org.apache.activemq.artemis">
-            <access method="list*" roles="admin"/>
-            <access method="get*" roles="admin"/>
-            <access method="is*" roles="admin"/>
+            <access method="list*" roles="admin,monitoring"/>
+            <access method="get*" roles="admin,monitoring"/>
+            <access method="is*" roles="admin,monitoring"/>
             <access method="set*" roles="admin"/>
             <!-- Note count and browse are need to access the browse tab in the console -->
             <access method="browse*" roles="admin"/>

@@ -83,10 +83,8 @@ spec:
           - containerPort: 5432
         resources: {}
         volumeMounts:
-          - mountPath: /var/lib/postgresql/data
-            name: postgres-pg-data
-          - mountPath: /var/lib/postgresql/backup
-            name: postgres-pg-backup
+          - name: postgres-pg-data
+            mountPath: /var/lib/postgresql/data
           - name: pg-users-volume
             mountPath: /etc/pg-users
             readOnly: true
@@ -98,10 +96,14 @@ spec:
           failureThreshold: 3
       restartPolicy: Always
       serviceAccountName: ""
+      securityContext:
+        fsGroup: 999
+        fsGroupChangePolicy: "OnRootMismatch"
       volumes:
         - name: pg-users-volume
           secret:
             secretName: database-user-secrets
+            defaultMode: 416
   volumeClaimTemplates:
       - metadata:
           name: postgres-pg-data
