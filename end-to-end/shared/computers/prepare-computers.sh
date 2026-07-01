@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# (c) Copyright 2025 Swiss Post Ltd.
+# (c) Copyright 2026 Swiss Post Ltd.
 #
 
 set -o errexit
@@ -17,7 +17,8 @@ EVOTING_HOME=$(buildOsPathToScriptPath "$EVOTING_HOME")
 DATA_INTEGRATION_SERVICE_HOME=$(buildOsPathToScriptPath "$DATA_INTEGRATION_SERVICE_HOME")
 VERIFIER_HOME=$(buildOsPathToScriptPath "$VERIFIER_HOME")
 EVOTING_INFRASTRUCTURE_HOME=$(buildOsPathToScriptPath "$EVOTING_INFRASTRUCTURE_HOME")
-EVOTING_TESTDATA_HOME=$(buildOsPathToScriptPath "$EVOTING_TESTDATA_HOME")
+EVOTING_TESTDATA_HOME=$(buildOsPathToScriptPath "$EVOTING_HOME/evoting-dependencies/target/test-classes/testdata")
+DIS_TESTDATA_HOME=$(buildOsPathToScriptPath "$DATA_INTEGRATION_SERVICE_HOME/target/test-classes/testdata")
 
 if [[ "$(uname -s)" == "Darwin" ]]; then
   info "Ensure critical directories exist for environment variable on OSX."
@@ -50,32 +51,104 @@ check_mandatory_options() {
       error "EVOTING_INFRASTRUCTURE_HOME environment variable is required. See --help for more information."
       exit 1
   fi
-
-  if [ -z "$EVOTING_TESTDATA_HOME" ]; then
-      error "EVOTING_TESTDATA_HOME environment variable is required. See --help for more information."
-      exit 1
-  fi
 }
 
-# Function to prompt the user for which dataset to use
+# Function to prompt the user for which dataset to use. Datasets are discovered dynamically as the intersection of the election-events folders
+# available in DIS_TESTDATA_HOME and EVOTING_TESTDATA_HOME. Datasets present in only one of the two are reported as a warning and are not selectable.
 prompt_for_dataset() {
-    info "Multiple datasets are available to perform the end-to-end test:\n\t[1] Post_E2E_DEV\n\t[2] Post_E2E_DEV_1000\n\t[3] Post_E2E_DEV_10000\n\t[4] Post_E2E_DEV_1000_primary_secondary"
-    read -p "Which dataset do you want to use? [1/2/3/4] (empty answer falls back on choice 1): " response
-    case "$response" in
-        2)
-            DATASET='Post_E2E_DEV_1000'
-            ;;
-        3)
-            DATASET='Post_E2E_DEV_10000'
-            ;;
-        4)
-            DATASET='Post_E2E_DEV_primary_secondary'
-            ;;
-        *)
-            ;;
-    esac
+    local evoting_election_events="$EVOTING_TESTDATA_HOME/election-events"
+    local dis_election_events="$DIS_TESTDATA_HOME/election-events"
 
+    if [ ! -d "$evoting_election_events" ]; then
+        error "e-voting election-events directory not found: $evoting_election_events"
+        exit 1
+    fi
+    if [ ! -d "$dis_election_events" ]; then
+        error "DIS election-events directory not found: $dis_election_events"
+        exit 1
+    fi
+
+    local evoting_only dis_only common evoting_sorted dis_sorted
+    evoting_sorted=$(ls -1 "$evoting_election_events" | sort)
+    dis_sorted=$(ls -1 "$dis_election_events" | sort)
+    evoting_only=$(comm -23 <(echo "$evoting_sorted") <(echo "$dis_sorted"))
+    dis_only=$(comm -13 <(echo "$evoting_sorted") <(echo "$dis_sorted"))
+    common=$(comm -12 <(echo "$evoting_sorted") <(echo "$dis_sorted"))
+
+    if [ -n "$evoting_only" ]; then
+        warn "The following dataset(s) only exist in the e-voting testdata and will not be selectable:\n$(echo "$evoting_only" | sed 's/^/\t- /')"
+    fi
+    if [ -n "$dis_only" ]; then
+        warn "The following dataset(s) only exist in the Data Integration Service testdata and will not be selectable:\n$(echo "$dis_only" | sed 's/^/\t- /')"
+    fi
+
+    if [ -z "$common" ]; then
+        error "No dataset is available in both Data Integration Service and e-voting testdata. Aborting."
+        exit 1
+    fi
+
+    local datasets=()
+    while IFS= read -r line; do
+        datasets+=("$line")
+    done <<< "$common"
+
+    local message="Multiple datasets are available to perform the end-to-end test:"
+    local i=1
+    for ds in "${datasets[@]}"; do
+        message="$message\n\t[$i] $ds"
+        i=$((i + 1))
+    done
+    info "$message"
+
+    local max=$((i - 1))
+    read -p "Which dataset do you want to use? [1-$max] (empty answer falls back on choice 1): " response
+
+    if [ -z "$response" ]; then
+        response=1
+    fi
+
+    if ! [[ "$response" =~ ^[0-9]+$ ]] || [ "$response" -lt 1 ] || [ "$response" -gt "$max" ]; then
+        error "Invalid choice '$response'. Expected a number between 1 and $max."
+        exit 1
+    fi
+
+    DATASET="${datasets[$((response - 1))]}"
     info "Dataset $DATASET selected."
+}
+
+# Function to verify that every concrete testdata path consumed downstream exists, so that the script fails fast before starting to prepare the PCs.
+# prompt_for_dataset only guarantees the existence of the election-events dataset folder on both sides; the required sub-paths inside that folder and
+# the dataset-independent direct-trust / voter-portal-configuration artifacts are checked here.
+check_testdata_paths_exist() {
+    local required=(
+        "$DIS_TESTDATA_HOME/election-events/$DATASET/D0|Data Integration Service election event input (D0)"
+        "$EVOTING_TESTDATA_HOME/election-events/$DATASET/D1/data-integration-service|Data Integration Service to Secure Data Manager handover (D1/data-integration-service)"
+        "$DIS_TESTDATA_HOME/direct-trust/canton/local_direct_trust_keystore_canton.p12|Canton direct-trust keystore"
+        "$DIS_TESTDATA_HOME/direct-trust/canton/local_direct_trust_pw_canton.txt|Canton direct-trust password"
+        "$EVOTING_TESTDATA_HOME/voter-portal-configuration|Voter portal configuration"
+        "$EVOTING_TESTDATA_HOME/direct-trust/secure-data-manager-setup/local_direct_trust_keystore_sdm_config.p12|Secure Data Manager setup direct-trust keystore"
+        "$EVOTING_TESTDATA_HOME/direct-trust/secure-data-manager-setup/local_direct_trust_pw_sdm_config.txt|Secure Data Manager setup direct-trust password"
+        "$EVOTING_TESTDATA_HOME/direct-trust/secure-data-manager-tally/local_direct_trust_keystore_sdm_tally.p12|Secure Data Manager tally direct-trust keystore"
+        "$EVOTING_TESTDATA_HOME/direct-trust/secure-data-manager-tally/local_direct_trust_pw_sdm_tally.txt|Secure Data Manager tally direct-trust password"
+        "$EVOTING_TESTDATA_HOME/direct-trust/verifier/local_direct_trust_keystore_verifier.p12|Verifier direct-trust keystore"
+        "$EVOTING_TESTDATA_HOME/direct-trust/verifier/local_direct_trust_pw_verifier.txt|Verifier direct-trust password"
+    )
+
+    local missing=0
+    local entry required_path label
+    for entry in "${required[@]}"; do
+        required_path="${entry%%|*}"
+        label="${entry##*|}"
+        if [ ! -e "$required_path" ]; then
+            error "Missing $label at: $required_path"
+            missing=1
+        fi
+    done
+
+    if [ "$missing" -ne 0 ]; then
+        error "Required testdata is missing for dataset '$DATASET'. Aborting."
+        exit 1
+    fi
 }
 
 display_packages_found() {
@@ -119,7 +192,6 @@ while [[ $# -gt 0 ]]; do
       echo -e "- The DATA_INTEGRATION_SERVICE_HOME environment variable must be set."
       echo -e "- The VERIFIER_HOME environment variable must be set."
       echo -e "- The EVOTING_INFRASTRUCTURE_HOME environment variable must be set."
-      echo -e "- The EVOTING_TESTDATA_HOME environment variable must be set."
       echo -e "- The EVOTING_COMPUTERS_HOME environment variable can optionally be set and is required in case the --path option is not provided."
       echo
       echo "Options:"
@@ -150,6 +222,7 @@ else
 fi
 
 prompt_for_dataset
+check_testdata_paths_exist
 display_packages_found
 
 # get the k8s ha-proxy port if any
@@ -178,9 +251,9 @@ $EVOTING_INFRASTRUCTURE_HOME/end-to-end/shared/computers/prepare-pc-setup.sh \
 --settings "$EVOTING_INFRASTRUCTURE_HOME/electron/secure-data-manager-setup/settings.json" \
 --secure-data-manager-direct-trust-keystore "$EVOTING_TESTDATA_HOME/direct-trust/secure-data-manager-setup/local_direct_trust_keystore_sdm_config.p12" \
 --secure-data-manager-direct-trust-password "$EVOTING_TESTDATA_HOME/direct-trust/secure-data-manager-setup/local_direct_trust_pw_sdm_config.txt" \
---data-integration-service-direct-trust-keystore "$EVOTING_TESTDATA_HOME/direct-trust/canton/local_direct_trust_keystore_canton.p12" \
---data-integration-service-direct-trust-password "$EVOTING_TESTDATA_HOME/direct-trust/canton/local_direct_trust_pw_canton.txt" \
---data-integration-service-election-event-input "$EVOTING_TESTDATA_HOME/election-events/$DATASET/D0" \
+--data-integration-service-direct-trust-keystore "$DIS_TESTDATA_HOME/direct-trust/canton/local_direct_trust_keystore_canton.p12" \
+--data-integration-service-direct-trust-password "$DIS_TESTDATA_HOME/direct-trust/canton/local_direct_trust_pw_canton.txt" \
+--data-integration-service-election-event-input "$DIS_TESTDATA_HOME/election-events/$DATASET/D0" \
 --data-integration-service-election-event-output "$EVOTING_TESTDATA_HOME/election-events/$DATASET/D1/data-integration-service" \
 --stop-container \
 --create-shortcuts \

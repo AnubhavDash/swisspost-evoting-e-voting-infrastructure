@@ -7,10 +7,6 @@
 			"value": "info"
 		},
 		{
-			"key": "sdm.process.precompute.genVerDat-chunk-size",
-			"value": "3"
-		},
-		{
 			"key": "tenant.id",
 			"value": "it"
 		},

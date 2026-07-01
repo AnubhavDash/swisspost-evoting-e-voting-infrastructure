@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# (c) Copyright 2025 Swiss Post Ltd.
+# (c) Copyright 2026 Swiss Post Ltd.
 #
 
 # Script to setup the docker external environment for an end to end.
@@ -36,7 +36,7 @@ kubectl apply -f $K8S_MANIFESTS_DIR/database/base/statefulset.yaml
 
 info "📨 Applying message-broker..."
 kubectl apply -f $K8S_MANIFESTS_DIR/message-broker/base/message-broker-pvc.yaml
-kubectl apply -f $K8S_MANIFESTS_DIR/message-broker/base/message-broker-monitoring-configmap.yaml
+kubectl apply -f $K8S_MANIFESTS_DIR/message-broker/monitoring/message-broker-monitoring-configmap.yaml
 kubectl apply -f $K8S_MANIFESTS_DIR/message-broker/base/message-broker-primary-configmap.yaml
 kubectl apply -f $K8S_MANIFESTS_DIR/message-broker/base/message-broker-backup-configmap.yaml
 kubectl apply -f $K8S_MANIFESTS_DIR/message-broker/base/message-broker-primary-service.yaml

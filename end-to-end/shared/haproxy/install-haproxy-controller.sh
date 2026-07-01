@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# (c) Copyright 2025 Swiss Post Ltd.
+# (c) Copyright 2026 Swiss Post Ltd.
 #
 echo "Installing haproxy controller"
 kubectl apply -f $EVOTING_INFRASTRUCTURE_HOME/end-to-end/shared/haproxy/haproxy-ingress.yaml
