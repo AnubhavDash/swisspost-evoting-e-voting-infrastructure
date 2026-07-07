@@ -131,7 +131,8 @@ Upon the following sentences execute the given action:
 4. Click on **Generate**, wait for the process to finish successfully and click on **Next**.
 5. Click on **Generate**, wait for the process to finish successfully and click on **Next**.
 6. Click on **Export** and wait for the process to finish successfully.
-7. Close the Setup SDM.
+7. Click on **Verify**, wait for the process to finish successfully and click on **Next**.
+8. Close the Setup SDM.
 
 ### Online SDM - Uploading at end of Day 1
 
@@ -242,22 +243,23 @@ The codes can be found inside the tag:
 
 **Workflow:**
 
-1. Paste the previously copied URL in your browser (recommended: use a private/incognito browser window).
-   (e.g. `http://localhost:31685/vote/#/init/14EBB899C96E8B482D9E6022E6181B97`).
-2. Acknowledge the two **Legal Terms** and click on **Next**.
-3. In order to authenticate yourself as a voter, enter:
+1. Paste the previously copied URL in your browser (recommended: use a private/incognito browser window). (e.g.
+   `http://localhost:31685/vote/#/init/14EBB899C96E8B482D9E6022E6181B97`).
+2. Open and read the explanations related to the voting items.
+3. Acknowledge the **Legal Terms** and click on **Next**.
+4. In order to authenticate yourself as a voter, enter:
     + the `initialization code`.
     + the date of birth (`01.06.1944`).
-4. Click on **Start**.
-5. Make your selection and click on **Control the choice**.
-6. Review your selection, click on **Seal and transmit the ballot**, click on **Yes, seal and transmit the vote** and wait for the process to finish
+5. Click on **Start**.
+6. Make your selection and click on **Control the choice**.
+7. Review your selection, click on **Seal and transmit the ballot**, click on **Yes, seal and transmit the vote** and wait for the process to finish
    successfully.
-7. Verify that the displayed `return code` for each selection matches yours.
-8. Click on **All codes match**.
-9. Enter your `confirmation code`, click on **Confirm the vote** and wait for the process to finish successfully.
-10. Verify that the displayed `finalization code` matches yours.
-11. Click on **The code match**.
-12. Repeat the process for another voting card or close the browser when you want to proceed.
+8. Verify that the displayed `return code` for each selection matches yours.
+9. Click on **All codes match**.
+10. Enter your `confirmation code`, click on **Confirm the vote** and wait for the process to finish successfully.
+11. Verify that the displayed `finalization code` matches yours.
+12. Click on **The code match**.
+13. Repeat the process for another voting card or close the browser when you want to proceed.
 
 ---
 

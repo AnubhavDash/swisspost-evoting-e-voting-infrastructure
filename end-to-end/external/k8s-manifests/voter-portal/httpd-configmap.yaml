@@ -68,6 +68,7 @@ data:
 
     # Strict HTTP header validation to prevent request smuggling
     HttpProtocolOptions Strict
+    
 
     #-------------------------------------------------------------------------------
     # Listeners (generic snippet: 110_listeners.txt)
