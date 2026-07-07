@@ -243,9 +243,9 @@ The codes can be found inside the tag:
 
 **Workflow:**
 
-1. Paste the previously copied URL in your browser (recommended: use a private/incognito browser window).
+1. Paste the previously copied URL in your browser (recommended: use a private/incognito browser window). (e.g.
+   `http://localhost:31685/vote/#/init/14EBB899C96E8B482D9E6022E6181B97`).
 2. Open and read the explanations related to the voting items.
-   (e.g. `http://localhost:31685/vote/#/init/14EBB899C96E8B482D9E6022E6181B97`).
 3. Acknowledge the **Legal Terms** and click on **Next**.
 4. In order to authenticate yourself as a voter, enter:
     + the `initialization code`.
