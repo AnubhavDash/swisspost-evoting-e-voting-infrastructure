@@ -36,7 +36,6 @@ kubectl apply -f $K8S_MANIFESTS_DIR/database/base/statefulset.yaml
 
 info "📨 Applying message-broker..."
 kubectl apply -f $K8S_MANIFESTS_DIR/message-broker/base/message-broker-pvc.yaml
-kubectl apply -f $K8S_MANIFESTS_DIR/message-broker/monitoring/message-broker-monitoring-configmap.yaml
 kubectl apply -f $K8S_MANIFESTS_DIR/message-broker/base/message-broker-primary-configmap.yaml
 kubectl apply -f $K8S_MANIFESTS_DIR/message-broker/base/message-broker-backup-configmap.yaml
 kubectl apply -f $K8S_MANIFESTS_DIR/message-broker/base/message-broker-primary-service.yaml

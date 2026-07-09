@@ -130,7 +130,7 @@ Upon the following sentences execute the given action:
 3. Wait for the process to finish successfully and click on **Next**.
 4. Click on **Generate**, wait for the process to finish successfully and click on **Next**.
 5. Click on **Generate**, wait for the process to finish successfully and click on **Next**.
-6. Click on **Export** and wait for the process to finish successfully.
+6. Click on **Export** and wait for the process to finish successfully and click on **Next**.
 7. Click on **Verify**, wait for the process to finish successfully and click on **Next**.
 8. Close the Setup SDM.
 
@@ -175,7 +175,7 @@ Upon the following sentences execute the given action:
 5. Click on **Verify**, wait for the process to finish successfully and click on **Next**.
 6. Manually check that all information displayed is correct.
 7. Click on **Export** and select where to save the Verifier report document.
-8. Wait for the process to finish successfully.
+8. Wait for the process to finish successfully and click on **Finish**.
 9. Close the Verifier.
 
 ### Online SDM - Uploading at end of Day 2
