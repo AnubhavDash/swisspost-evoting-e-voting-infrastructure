@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# (c) Copyright 2025 Swiss Post Ltd.
+# (c) Copyright 2026 Swiss Post Ltd.
 #
 
 set -o errexit
@@ -15,9 +15,24 @@ EVOTING_INFRASTRUCTURE_HOME=$(buildOsPathToScriptPath "$EVOTING_INFRASTRUCTURE_H
 DEPLOY_GATLING=false
 DEPLOY_LANDING_PAGE=false
 DEPLOY_VCM=false
+EVOTING_BASE_JAVA_DOCKERFILE=""
+EVOTING_BASE_APACHE_DOCKERFILE=""
+VCM_BASE_JAVA_DOCKERFILE=""
 
 while [[ $# -gt 0 ]]; do
   case $1 in
+    -jd|--java-dockerfile)
+      EVOTING_BASE_JAVA_DOCKERFILE="$2"
+      shift 2
+      ;;
+    -ad|--apache-dockerfile)
+      EVOTING_BASE_APACHE_DOCKERFILE="$2"
+      shift 2
+      ;;
+    -vcm-jd|--vcm-java-dockerfile)
+      VCM_BASE_JAVA_DOCKERFILE="$2"
+      shift 2
+      ;;
     -g|--with-gatling)
       DEPLOY_GATLING=true
       shift
@@ -35,9 +50,12 @@ while [[ $# -gt 0 ]]; do
       echo "Builds and push the Docker images to the local registry."
       echo
       echo "Options:"
-      echo -e '-g, --with-gatling \t\t Optional: build and push the Gatling as well.'
-      echo -e '-lp, --with-landing-page \t\t Optional: build and push the landing page as well.'
-      echo -e '-v, --with-vcm \t\t Optional: build and push the VCM as well.'
+      echo -e '-jd, --java-dockerfile <path> \t\tOptional: Override the e-voting base-java Dockerfile path.'
+      echo -e '-ad, --apache-dockerfile <path> \tOptional: Override the e-voting base-apache Dockerfile path.'
+      echo -e '-vcm-jd, --vcm-java-dockerfile <path> \tOptional: Override the VCM base-java Dockerfile path.'
+      echo -e '-g, --with-gatling \t\t\tOptional: build and push the Gatling as well.'
+      echo -e '-lp, --with-landing-page \t\tOptional: build and push the landing page as well.'
+      echo -e '-v, --with-vcm \t\t\t\tOptional: build and push the VCM as well.'
       echo
       exit 0
       ;;
@@ -58,10 +76,17 @@ info "Building docker images and pushing to local repository"
 PROJECT_VERSION=$(grep -m 1 '<version>' ${EVOTING_HOME}/pom.xml | sed 's/.*<version>\(.*\)<\/version>.*/\1/')
 export PROJECT_VERSION
 
-docker pull ${DOCKER_REGISTRY}e-voting/base-java:"$PROJECT_VERSION" &
-docker pull ${DOCKER_REGISTRY}e-voting/base-apache:"$PROJECT_VERSION" &
+# Build e-voting base images
+JAVA_DOCKERFILE=${EVOTING_BASE_JAVA_DOCKERFILE:-$EVOTING_HOME/base-images/external/java.dockerfile}
+docker build \
+  --build-arg DOCKER_REGISTRY=${DOCKER_REGISTRY} \
+  -t ${DOCKER_REGISTRY}e-voting/e-voting-base-java:${PROJECT_VERSION} \
+  -f $JAVA_DOCKERFILE $EVOTING_HOME/security/linux/
 
-wait
+APACHE_DOCKERFILE=${EVOTING_BASE_APACHE_DOCKERFILE:-$EVOTING_HOME/base-images/shared/apache.dockerfile}
+docker build \
+  -t ${DOCKER_REGISTRY}e-voting/e-voting-base-apache:${PROJECT_VERSION} \
+  -f $APACHE_DOCKERFILE $EVOTING_HOME/base-images/
 
 # VOTING SERVER
 docker build \
@@ -132,10 +157,12 @@ docker push ${DOCKER_REGISTRY_LOCAL}e-voting/message-broker:${PROJECT_VERSION} &
 if [ "$DEPLOY_VCM" = true ]; then
   export VCM_VERSION=$(mvn help:evaluate -s $VCM_HOME/.mvn/settings.xml -Dexpression=project.version -q -DforceStdout -f $VCM_HOME/pom.xml)
 
+  # Build Voting Card Manager base-java image
+  VCM_JAVA_DOCKERFILE=${VCM_BASE_JAVA_DOCKERFILE:-$VCM_HOME/base-images/internal/java.dockerfile}
   docker build \
     --build-arg DOCKER_REGISTRY=${DOCKER_REGISTRY} \
     -t ${DOCKER_REGISTRY}e-voting/voting-card-manager-base-java:${VCM_VERSION} \
-    -f $VCM_HOME/base-images/internal/java.dockerfile $VCM_HOME/security/linux/
+    -f $VCM_JAVA_DOCKERFILE $VCM_HOME/security/linux/
 
   docker build \
     --build-arg DOCKER_REGISTRY=${DOCKER_REGISTRY} \

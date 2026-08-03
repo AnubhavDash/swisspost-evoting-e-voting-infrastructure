@@ -97,6 +97,7 @@ fabric.properties
 # macOS
 **/.DS_Store
 
-# Datasources.
-.idea/dataSources.xml
+/.idea/dataSources.xml
 
+# Mise-en-place.
+.idea/mise.xml

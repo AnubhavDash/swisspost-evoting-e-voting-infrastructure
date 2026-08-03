@@ -37,6 +37,12 @@ spec:
             - name: SPRING_OUTPUT_ANSI_ENABLED
               value: always
 
+            - name: CONTROL_COMPONENT_FIXED_BASED_OPTIMISATION_BLOCK_WIDTH
+              value: STANDARD
+            - name: CONTROL_COMPONENT_PROCESS_SEND_VOTE_FIXED_BASED_OPTIMISATION_BLOCK_WIDTH
+              value: STANDARD
+            - name: CONTROL_COMPONENT_PROCESS_MIX_DECRYPT_FIXED_BASED_OPTIMISATION_BLOCK_WIDTH
+              value: STANDARD
             - name: SPRING_FLYWAY_ENABLED
               value: "true"
             - name: SPRING_PROFILES_ACTIVE
@@ -68,13 +74,14 @@ spec:
               port: 8025
             failureThreshold: 5
             initialDelaySeconds: 30
-          image: localhost:5222/e-voting/control-component:1.5.4.2
+          image: localhost:5222/e-voting/control-component:1.6.0.1
           imagePullPolicy: Always
           command: [ 'sh', '-c', "mkdir -p /home/evote/keystore && cp /keystore-ro/* /home/evote/keystore && chown -R evote:evote /home/evote/keystore && java -Dloader.path=\"libs\" -jar control-component.jar" ]
           name: control-component-3
           resources:
             limits:
-              memory: 10000Mi
+              cpu: 800m
+              memory: 6Gi
             requests:
               cpu: 300m
               memory: 1Gi

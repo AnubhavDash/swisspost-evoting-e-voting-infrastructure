@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# (c) Copyright 2025 Swiss Post Ltd.
+# (c) Copyright 2026 Swiss Post Ltd.
 #
 
 # Exit if any line failed
@@ -252,15 +252,11 @@ prepare_data_integration_service() {
     echo "bypass.checkConsistency.dates=true"
   } >> "$PC_SETUP_DATA_INTEGRATION_SERVICE"/application.properties
 
-  RUN_DATA_INTEGRATION_SERVICE_BAT="run-data-integration-service.bat"
+  RUN_DATA_INTEGRATION_SERVICE_BAT="run.bat"
 
-  {
-    JRE_PATH="$(scriptPathToExecutionOsPath $PC_SETUP_DATA_INTEGRATION_SERVICE/embedded-jre/bin/java.exe)"
-    JAR_PATH="$(scriptPathToExecutionOsPath $(ls $PC_SETUP_DATA_INTEGRATION_SERVICE/data-integration-service-*.jar))"
-    APPLICATION_PROPERTIES_PATH="$(scriptPathToExecutionOsPath $PC_SETUP_DATA_INTEGRATION_SERVICE/application.properties)"
-
-    echo "$JRE_PATH -jar $JAR_PATH --spring.config.additional-location=$APPLICATION_PROPERTIES_PATH"
-  } >> "$PC_SETUP_DATA_INTEGRATION_SERVICE/$RUN_DATA_INTEGRATION_SERVICE_BAT"
+  if [ ! -f "$PC_SETUP_DATA_INTEGRATION_SERVICE/$RUN_DATA_INTEGRATION_SERVICE_BAT" ]; then
+    error "Could not find $RUN_DATA_INTEGRATION_SERVICE_BAT in the Data Integration Service package."
+  fi
 
   info "Removing originally extracted Data Integration Service assembly..."
   rm -rf "$DIR_DIS"
