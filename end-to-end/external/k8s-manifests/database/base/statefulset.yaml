@@ -54,7 +54,7 @@ spec:
             cpu: 100m
             memory: 100Mi
       - name: "database-0"
-        image: "localhost:5222/e-voting/database:1.6.0.1"
+        image: "localhost:5222/e-voting/database:1.6.1.0-RC2"
         env:
           - name: PGDATA
             value: '/var/lib/postgresql/data/pgdata'

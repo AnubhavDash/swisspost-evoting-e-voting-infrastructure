@@ -74,7 +74,7 @@ spec:
               port: 8025
             failureThreshold: 5
             initialDelaySeconds: 30
-          image: localhost:5222/e-voting/control-component:1.6.0.1
+          image: localhost:5222/e-voting/control-component:1.6.1.0-RC2
           imagePullPolicy: Always
           command: [ 'sh', '-c', "mkdir -p /home/evote/keystore && cp /keystore-ro/* /home/evote/keystore && chown -R evote:evote /home/evote/keystore && java -Dloader.path=\"libs\" -jar control-component.jar" ]
           name: control-component-2
