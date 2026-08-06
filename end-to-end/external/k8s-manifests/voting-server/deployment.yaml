@@ -85,7 +85,7 @@ spec:
             port: 8016
           failureThreshold: 5
           initialDelaySeconds: 30
-        image: localhost:5222/e-voting/voting-server:1.6.1.0-RC2
+        image: localhost:5222/e-voting/voting-server:1.6.1.0
         imagePullPolicy: Always
         name: voting-server
         ports:
