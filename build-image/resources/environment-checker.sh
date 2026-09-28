@@ -35,7 +35,7 @@ info() {
 
 info "Checking tools and versions. Please wait..."
 
-check_version "$(java -version 2>&1)" 'version "25.0.4.1' 2 'java version'
+check_version "$(java -version 2>&1)" 'version "25.0.4' 2 'java version'
 check_version "$(mvn -v)" 'Apache Maven 3.9.11' 3 'maven version'
 check_version "$(node -v)" 'v24.21.0' 3 'node version'
 
