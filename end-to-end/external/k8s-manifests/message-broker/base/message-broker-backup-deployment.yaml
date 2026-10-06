@@ -5,6 +5,7 @@ metadata:
   name: message-broker-backup
   annotations:
     collectord.io/message-broker--logs-type: ev_mb_logs
+    collectord.io/monitoring--logs-type: ev_telegraf_logs
 spec:
   replicas: 1
   selector:
@@ -21,7 +22,7 @@ spec:
       hostname: message-broker-2
       containers:
         - name: message-broker
-          image: localhost:5222/e-voting/message-broker:1.6.1.0
+          image: localhost:5222/e-voting/message-broker:1.5.4.2
           env:
             - name: TZ
               value: Europe/Zurich
@@ -33,8 +34,7 @@ spec:
               protocol: TCP
           resources:
             limits:
-              cpu: 800m
-              memory: 4Gi
+              memory: 10000Mi
             requests:
               cpu: 300m
               memory: 1Gi
@@ -43,6 +43,25 @@ spec:
               mountPath: "/var/lib/artemis-instance/shared-store"
             - name: broker-configuration
               mountPath: "/var/lib/artemis-instance/etc-override"
+        - name: monitoring
+          image: telegraf:alpine
+          env:
+            - name: TELEGRAF_INSTANCE
+              value: message-broker-2
+          ports:
+            - containerPort: 9273
+              protocol: TCP
+          resources:
+            limits:
+              memory: 600Mi
+            requests:
+              cpu: 2m
+              memory: 100Mi
+          volumeMounts:
+            - name: telegraf-configuration
+              mountPath: /etc/telegraf/telegraf.conf
+              subPath: telegraf.conf
+              readOnly: true
       volumes:
         - name: shared-store
           persistentVolumeClaim:
@@ -51,6 +70,13 @@ spec:
           configMap:
             name: message-broker-backup-configmap
             defaultMode: 420
+        - name: telegraf-configuration
+          configMap:
+            name: message-broker-monitoring-configmap
+            items:
+              - key: telegraf.conf
+                path: telegraf.conf
+            defaultMode: 422
       securityContext:
         runAsUser: 1001
         fsGroup: 1001

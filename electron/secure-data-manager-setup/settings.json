@@ -53,6 +53,10 @@
         "value": "LongPassword_Encryption1"
       },
       {
+        "key": "sdm.process.precompute.genVerDat-chunk-size",
+        "value": "20"
+      },
+      {
         "key": "direct-trust.keystore.location",
         "value": "DIRECT_TRUST_SETUP_PATH_TO_REPLACE"
       },
