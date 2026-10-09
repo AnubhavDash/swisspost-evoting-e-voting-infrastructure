@@ -23,6 +23,8 @@ The following table indicates the versions of the e-voting system that can be us
 | [1.5.3.2](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.5.3.2) |
 | [1.5.4.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.5.4.0) |
 | [1.5.4.2](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.5.4.2) |
+| [1.6.0.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.6.0.1) |
+| [1.6.1.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.6.1.0) |
 
 ## Prerequisites
 
@@ -95,7 +97,7 @@ different services.
 ```
 
 The script will ask questions during the execution:
-1. "Which dataset do you want to use? [1/2/3/4] (empty answer falls back on choice 1): "
+1. "Which dataset do you want to use?"
    Please, type "1" with your keyboard and press enter. This will use the default dataset.
 2. "Please confirm by pressing any key..."
    Please, press enter to continue.

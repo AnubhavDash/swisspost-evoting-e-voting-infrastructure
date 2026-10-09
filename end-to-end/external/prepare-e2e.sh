@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# (c) Copyright 2025 Swiss Post Ltd.
+# (c) Copyright 2026 Swiss Post Ltd.
 #
 
 set -o errexit
@@ -11,7 +11,6 @@ verifier="verifier"
 data_integration_service="data-integration-service"
 evoting_e2e_dev="evoting-e2e-dev"
 computers="computers"
-testdata="testdata"
 
 # Define color codes
 RED='\033[0;31m'
@@ -76,13 +75,12 @@ fi
 
 current_dir=$(pwd)
 export EVOTING_INFRASTRUCTURE_HOME=$current_dir/${evoting_e2e_dev}
-export DOCKER_REGISTRY=registry.gitlab.com/swisspost-evoting/e-voting/${evoting_e2e_dev}/
+export DOCKER_REGISTRY=
 export DOCKER_REGISTRY_LOCAL=localhost:5222/
 export DATA_INTEGRATION_SERVICE_HOME=$current_dir/${data_integration_service}
 export EVOTING_HOME=$current_dir/${e_voting}
 export VERIFIER_HOME=$current_dir/${verifier}
 export EVOTING_COMPUTERS_HOME=$current_dir/${computers}
-export EVOTING_TESTDATA_HOME=$current_dir/${testdata}
 
 "$EVOTING_INFRASTRUCTURE_HOME"/end-to-end/shared/prepare-images.sh
 

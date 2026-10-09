@@ -15,8 +15,16 @@ spec:
     metadata:
       labels:
         app: "database-0"
+        part-of: database
         role: "standalone"
     spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              part-of: database
       initContainers:
       - name: init-permissions
         image: busybox
@@ -38,8 +46,15 @@ spec:
             value: "postgres"
         ports:
           - containerPort: 9187
+        resources:
+          limits:
+            cpu: 1
+            memory: 2000Mi
+          requests:
+            cpu: 100m
+            memory: 100Mi
       - name: "database-0"
-        image: "localhost:5222/e-voting/database:1.5.4.2"
+        image: "localhost:5222/e-voting/database:1.6.1.0"
         env:
           - name: PGDATA
             value: '/var/lib/postgresql/data/pgdata'
@@ -76,12 +91,20 @@ spec:
             value: "5432"
           - name: MODE
             value: "standalone"
+          - name: TLS_ENABLED
+            value: "False"
         args:
         - -c
         - max_connections=1000
         ports:
           - containerPort: 5432
-        resources: {}
+        resources:
+          limits:
+            cpu: 2
+            memory: 8Gi
+          requests:
+            cpu: 500m
+            memory: 2Gi
         volumeMounts:
           - name: postgres-pg-data
             mountPath: /var/lib/postgresql/data

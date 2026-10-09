@@ -25,13 +25,14 @@ spec:
       - env:
         - name: TZ
           value: Europe/Zurich
-        image: localhost:5222/e-voting/voter-portal:1.5.4.2
+        image: localhost:5222/e-voting/voter-portal:1.6.1.0
         imagePullPolicy: Always
         name: voter-portal
         ports:
         - containerPort: 7000
         resources:
           limits:
+            cpu: 500m
             memory: 300Mi
           requests:
             cpu: 2m
