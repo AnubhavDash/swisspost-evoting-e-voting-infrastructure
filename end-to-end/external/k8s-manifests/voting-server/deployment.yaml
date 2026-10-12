@@ -73,20 +73,33 @@ spec:
         - name: MULTITENANCY_TENANTS_IT_DIRECT_TRUST_PASSWORD_LOCATION
           value: /keystore-ro/it_direct_trust_pw_voting_server.txt
 
+        startupProbe:
+          httpGet:
+            path: "/vs-ws-rest/actuator/health/liveness"
+            port: 8016
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 30
         livenessProbe:
           httpGet:
             path: "/vs-ws-rest/actuator/health/liveness"
             port: 8016
-          failureThreshold: 5
-          initialDelaySeconds: 30
+          periodSeconds: 20
+          timeoutSeconds: 5
+          failureThreshold: 6
         readinessProbe:
           httpGet:
             path: "/vs-ws-rest/actuator/health/readiness"
             port: 8016
-          failureThreshold: 5
-          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
         image: localhost:5222/e-voting/voting-server:1.6.1.0
         imagePullPolicy: Always
+        lifecycle:
+          preStop:
+            exec:
+              command: [ "sleep", "10" ]
         name: voting-server
         ports:
           - containerPort: 8016
@@ -102,6 +115,7 @@ spec:
           - name: voting-server-td-volume
             mountPath: "/keystore-ro"
             readOnly: true
+      terminationGracePeriodSeconds: 60
       serviceAccountName: ""
       volumes:
         - name: voting-server-td-volume
