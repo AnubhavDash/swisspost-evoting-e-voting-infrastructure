@@ -90,7 +90,7 @@ Upon the following sentences execute the given action:
 1. Run the Data Integration Service by executing the shortcut file `PC-SETUP - Data Integration Service` located
    at: `C:/tmp/computers/`.
     - In case you did not run the script `prepare-e2e.sh` as an administrator, the shortcut does not exist.
-      Therefore, click on the file `run-data-integration-service.bat` located at: `C:/tmp/computers/PC-SETUP/data-integration-service`.
+      Therefore, click on the file `run.bat` located at: `C:/tmp/computers/PC-SETUP/data-integration-service`.
 2. Once executed, two files will be created in `C:/tmp/computers/PC-SETUP/<SEED>/DIS-Output`:
     - `configuration.xml`: This file is *not* used in the next steps.
     - `configuration-anonymized.xml`: This file is used in the next steps.
