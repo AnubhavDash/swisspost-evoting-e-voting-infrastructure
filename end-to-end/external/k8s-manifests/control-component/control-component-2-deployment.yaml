@@ -37,12 +37,12 @@ spec:
             - name: SPRING_OUTPUT_ANSI_ENABLED
               value: always
 
-            - name: CONTROL_COMPONENT_FIXED_BASED_OPTIMISATION_BLOCK_WIDTH
-              value: STANDARD
-            - name: CONTROL_COMPONENT_PROCESS_SEND_VOTE_FIXED_BASED_OPTIMISATION_BLOCK_WIDTH
-              value: STANDARD
-            - name: CONTROL_COMPONENT_PROCESS_MIX_DECRYPT_FIXED_BASED_OPTIMISATION_BLOCK_WIDTH
-              value: STANDARD
+            - name: CONTROL_COMPONENT_BIG_INTEGER_EXPONENTIATION_OPTIMIZER_BLOCK_WIDTH_INDEFINITE_GQGROUP
+              value: SMALL
+            - name: CONTROL_COMPONENT_BIG_INTEGER_EXPONENTIATION_OPTIMIZER_BLOCK_WIDTH_INDEFINITE_ELECTION_PUBLIC_KEY_ZERO
+              value: SMALL
+            - name: CONTROL_COMPONENT_BIG_INTEGER_EXPONENTIATION_OPTIMIZER_BLOCK_WIDTH_INDEFINITE_CCR_PUBLIC_KEY_TILDE
+              value: SMALL
             - name: SPRING_FLYWAY_ENABLED
               value: "true"
             - name: SPRING_PROFILES_ACTIVE
@@ -83,7 +83,7 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
-          image: localhost:5222/e-voting/control-component:1.6.1.0
+          image: localhost:5222/e-voting/control-component:1.6.2.0
           imagePullPolicy: Always
           lifecycle:
             preStop:

@@ -57,8 +57,8 @@ spec:
           value: always
         - name: SPRING_FLYWAY_ENABLED
           value: "True"
-        - name: VOTING_SERVER_FIXED_BASED_OPTIMISATION_BLOCK_WIDTH
-          value: STANDARD
+        - name: VOTING_SERVER_VOTER_PORTAL_MODIFICATION_ALLOWED
+          value: "True"
         - name: MULTITENANCY_TENANTS_IT_DATASOURCE_URL
           value: jdbc:postgresql://database-0:5432/it?currentSchema=voting_server
         - name: MULTITENANCY_TENANTS_IT_DATASOURCE_USERNAME
@@ -94,7 +94,7 @@ spec:
           periodSeconds: 10
           timeoutSeconds: 5
           failureThreshold: 3
-        image: localhost:5222/e-voting/voting-server:1.6.1.0
+        image: localhost:5222/e-voting/voting-server:1.6.2.0
         imagePullPolicy: Always
         lifecycle:
           preStop:
