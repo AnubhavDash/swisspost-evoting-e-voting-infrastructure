@@ -318,13 +318,12 @@ The codes can be found inside the tag:
 
 ---
 
-## Deleting election event data
+## Re-run an election event
 
 To re-run an Election Event a cleanup of the previous Election Event is needed.
 
 **Workflow:**
 
-1. Execute the command `C:/tmp/evoting-e2e-dev/end-to-end/shared/computers/prepare-computers-e2e.sh --path C:/tmp/computers` in an
-   administrator command prompt otherwise the script will not be able to create the shortcuts.
+1. Re-execute the script `C:/tmp/prepare-e2e.sh` in an administrator command prompt as described in the [README](README.md) file to build and deploy all services of the e-voting system.
 2. When prompted for the deletion of `C:/tmp/computers`, answer `y` to confirm the deletion.
 3. Go to Day 1 and start the process again.
