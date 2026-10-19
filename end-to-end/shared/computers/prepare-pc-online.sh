@@ -67,21 +67,14 @@ create_secure_data_manager_shortcut() {
   if [ "$CREATE_SHORTCUTS" = true ] ; then
     # Check if running on Windows
     if [[ "$(uname -s)" == "MINGW"* ]]; then
-      # Check if running with administrative privileges
-      if net session > /dev/null 2>&1; then
-        info "Creating Secure Data Manager shortcut..."
+      info "Creating Secure Data Manager shortcut..."
+      SHORTCUT="$DIR/$PC_NAME - Secure Data Manager.lnk"
 
-        # Create the symbolic link
-        SYMBOLIC_LINK="$DIR/$PC_NAME - Secure Data Manager"
+      # Create a Windows shortcut (.lnk)
+      powershell -Command "\$WshShell = New-Object -ComObject WScript.Shell; \$Shortcut = \$WshShell.CreateShortcut(\"$SHORTCUT\"); \$Shortcut.TargetPath = \"$PC_ONLINE_SDM/SecureDataManager.exe\"; \$Shortcut.WorkingDirectory = \"$PC_ONLINE_SDM\"; \$Shortcut.Save()" > /dev/null 2>&1;
 
-        # Create the symbolic link using PowerShell
-        powershell -Command "New-Item -ItemType SymbolicLink -Path \"$SYMBOLIC_LINK\" -Target \"$PC_ONLINE_SDM/SecureDataManager.exe\"" > /dev/null 2>&1;
-
-        info "You can now run $SYMBOLIC_LINK."
-        return
-      else
-        warn "This script does not seem to be running with administrative privileges. Shortcut will NOT be created."
-      fi
+      info "You can now run $SHORTCUT."
+      return
     else
       warn "This script does not seem to be running on Windows. Shortcut will NOT be created."
     fi
