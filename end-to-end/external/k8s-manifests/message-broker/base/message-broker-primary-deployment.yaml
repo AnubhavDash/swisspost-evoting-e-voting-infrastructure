@@ -17,11 +17,19 @@ spec:
         collectord.io/logs-escapeterminalsequences: "true"
       labels:
         app: message-broker-primary
+        part-of: message-broker
     spec:
+      topologySpreadConstraints:
+        - topologyKey: kubernetes.io/hostname
+          maxSkew: 1
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              part-of: message-broker
       hostname: message-broker-1
       containers:
         - name: message-broker
-          image: localhost:5222/e-voting/message-broker:1.6.1.0
+          image: localhost:5222/e-voting/message-broker:1.6.2.0
           env:
             - name: TZ
               value: Europe/Zurich

@@ -11,6 +11,7 @@ healthy**
 **Placeholders:**
 
 - SEED: Seed folder name (e.g. `_EE_20231124_TT05`)
+- VERSION: The e-voting version you built (for example `1.6.2.0`). It is the name of your working directory under `C:/swisspost-evoting` (see the [building guide](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/blob/master/BUILDING.md))
 
 ## Pre-requisites
 
@@ -21,10 +22,10 @@ Read the main [README](README.md) file to understand the prerequisites and the f
 Running an Election Event requires at least four separate computers.
 To facilitate testing, this guide describes how to run a test when all four computers are simulated on a single machine:
 
-- ```C:/tmp/computers/PC-ONLINE```
-- ```C:/tmp/computers/PC-SETUP```
-- ```C:/tmp/computers/PC-TALLY```
-- ```C:/tmp/computers/PC-VERIFIER```
+- ```C:/swisspost-evoting/<VERSION>/work/computers/PC-ONLINE```
+- ```C:/swisspost-evoting/<VERSION>/work/computers/PC-SETUP```
+- ```C:/swisspost-evoting/<VERSION>/work/computers/PC-TALLY```
+- ```C:/swisspost-evoting/<VERSION>/work/computers/PC-VERIFIER```
 
 ### Data Integration Service
 
@@ -52,32 +53,25 @@ The Verifier verifies the Election Event data. It is installed inside the `PC-VE
 Upon the following sentences execute the given action:
 
 - Launch the Setup SDM:
-    - Click on the shortcut file `PC-SETUP - Secure Data Manager` located at: `C:/tmp/computers/`.
-        - In case you did not run the `e2e.sh` script as an administrator, the shortcut does not exist.
-          Therefore, click on the file `SecureDataManager.exe` located at: `C:/tmp/computers/PC-SETUP/secure-data-manager`.
+    - Click on the shortcut file `PC-SETUP - Secure Data Manager` located at: `C:/swisspost-evoting/<VERSION>/work/computers/`.
     - Select the only existing election event (e.g. `NE_20231124_TT05 [SETUP]`) and click on `Select`.
     - Click on `Start SDM` (checking the configuration is not needed as it has been set for you).
     - Wait until the UI is completely loaded. The Setup SDM has a *red* header.
 - Launch the Online SDM:
-    - Click on the shortcut file `PC-ONLINE - Secure Data Manager` located at: `C:/tmp/computers/`.
-        - In case you did not run the script `prepare-e2e.sh` as an administrator, the shortcut does not exist.
-          Therefore, click on the file `SecureDataManager.exe` located at: `C:/tmp/computers/PC-ONLINE/secure-data-manager`.
+    - Click on the shortcut file `PC-ONLINE - Secure Data Manager` located at: `C:/swisspost-evoting/<VERSION>/work/computers/`.
     - Select the only existing election event (e.g. `NE_20231124_TT05 [ONLINE]`) and click on `Select`.
     - Click on `Start SDM` (checking the configuration is not needed as it has been set for you).
     - Wait until the UI is completely loaded. The Online SDM has a *blue* header.
     - Check that there is a stable connection to the Voting Server (green mark on top right of the UI).
 - Launch the Tally SDM:
-    - Click on the shortcut file `PC-TALLY - Secure Data Manager` located at: `C:/tmp/computers/`.
-        - In case you did not run the script `prepare-e2e.sh` as an administrator, the shortcut does not exist.
-          Therefore, click on the file `SecureDataManager.exe` located at: `C:/tmp/computers/PC-TALLY/secure-data-manager`.
+    - Click on the shortcut file `PC-TALLY - Secure Data Manager` located at: `C:/swisspost-evoting/<VERSION>/work/computers/`.
     - Select the only existing election event (e.g. `NE_20231124_TT05 [TALLY]`) and click on `Select`.
     - Click on `Start SDM` (checking the configuration is not needed as it has been set for you).
     - Wait until the UI is completely loaded. The Tally SDM has a *green* header.
 - Launch the Verifier:
-    - Click on the shortcut file `PC-VERIFIER - Verifier` located at: `C:/tmp/computers/`.
-        - In case you did not run the script `prepare-e2e.sh` as an administrator, the shortcut does not exist.
-          Therefore, click on the file `Verifier.exe` located at: `C:/tmp/computers/PC-VERIFIER/verifier`.
+    - Click on the shortcut file `PC-VERIFIER - Verifier` located at: `C:/swisspost-evoting/<VERSION>/work/computers/`.
     - Wait until the UI is completely loaded.
+    - Change the language to English by selecting EN in the language dropdown on the top right of the UI.
 
 ---
 
@@ -88,10 +82,8 @@ Upon the following sentences execute the given action:
 **Workflow**
 
 1. Run the Data Integration Service by executing the shortcut file `PC-SETUP - Data Integration Service` located
-   at: `C:/tmp/computers/`.
-    - In case you did not run the script `prepare-e2e.sh` as an administrator, the shortcut does not exist.
-      Therefore, click on the file `run.bat` located at: `C:/tmp/computers/PC-SETUP/data-integration-service`.
-2. Once executed, two files will be created in `C:/tmp/computers/PC-SETUP/<SEED>/DIS-Output`:
+   at: `C:/swisspost-evoting/<VERSION>/work/computers/`.
+2. Once executed, two files will be created in `C:/swisspost-evoting/<VERSION>/work/computers/PC-SETUP/<SEED>/DIS-Output`:
     - `configuration.xml`: This file is *not* used in the next steps.
     - `configuration-anonymized.xml`: This file is used in the next steps.
 
@@ -112,7 +104,7 @@ Upon the following sentences execute the given action:
 
 1. Launch the Online SDM.
 2. Click on **Import** and select the previously exported file (`export-[1]-*.sdm`)
-   in `C:/tmp/computers/DC-STICKS/<SEED>/SDM-Output`.
+   in `C:/swisspost-evoting/<VERSION>/work/computers/DC-STICKS/<SEED>/SDM-Output`.
 3. Wait for the process to finish successfully and click on **Next**.
 4. Click on **Request**, wait for the process to finish successfully and click on **Next**.
 5. Click on **Compute**, wait for the process to finish successfully and click on **Next**.
@@ -126,7 +118,7 @@ Upon the following sentences execute the given action:
 
 1. Launch the Setup SDM.
 2. Click on **Import** and select the previously exported file (`export-[2]-*.sdm`)
-   in `C:/tmp/computers/DC-STICKS/<SEED>/SDM-Output`.
+   in `C:/swisspost-evoting/<VERSION>/work/computers/DC-STICKS/<SEED>/SDM-Output`.
 3. Wait for the process to finish successfully and click on **Next**.
 4. Click on **Generate**, wait for the process to finish successfully and click on **Next**.
 5. Click on **Generate**, wait for the process to finish successfully and click on **Next**.
@@ -138,7 +130,7 @@ Upon the following sentences execute the given action:
 
 1. Launch the Online SDM.
 2. Click on **Import** and select the previously exported file (`export-[3]-*.sdm`)
-   in `C:/tmp/computers/DC-STICKS/<SEED>/SDM-Output`.
+   in `C:/swisspost-evoting/<VERSION>/work/computers/DC-STICKS/<SEED>/SDM-Output`.
 3. Wait for the process to finish successfully and click on **Next**.
 4. Click on **Upload** and wait for the process to finish successfully.
 5. Close the Online SDM.
@@ -155,9 +147,11 @@ Upon the following sentences execute the given action:
 2. Choose and confirm the password for the first Electoral Board member:
     + We suggest the password `Password_EB1_Password_EB1`, for the purpose of this test.
     + Click on **Set Password**.
+    + A warning message will be displayed. Acknowledge the message and click on **Confirm**.
 3. Choose and confirm the password for the second Electoral Board member:
     + We suggest the password `Password_EB2_Password_EB2`, for the purpose of this test.
     + Click on **Set Password**.
+    + A warning message will be displayed. Acknowledge the message and click on **Confirm**.
 4. Click on **Constitute**, wait for the process to finish successfully and click on **Next**.
 5. Click on **Collect**, wait for the process to finish successfully and click on **Next**.
 6. Click on **Export**, wait for the process to finish successfully and click on **Finish**.
@@ -170,7 +164,7 @@ Upon the following sentences execute the given action:
 1. Launch the Verifier.
 2. Select the `Setup Mode`.
 3. Click on **Load context dataset** and select the file `Dataset-context-*.zip`
-   in `C:/tmp/computers/DC-STICKS/<SEED>/VERIFIER-Output`.
+   in `C:/swisspost-evoting/<VERSION>/work/computers/DC-STICKS/<SEED>/VERIFIER-Output`.
 4. Wait for the process to finish successfully and click on **Next**.
 5. Click on **Verify**, wait for the process to finish successfully and click on **Next**.
 6. Manually check that all information displayed is correct.
@@ -184,7 +178,7 @@ Upon the following sentences execute the given action:
 
 1. Launch the Online SDM.
 2. Click on **Import** and select the previously exported file (`export-[4]-*.sdm`)
-   in `C:/tmp/computers/DC-STICKS/<SEED>/SDM-Output`.
+   in `C:/swisspost-evoting/<VERSION>/work/computers/DC-STICKS/<SEED>/SDM-Output`.
 3. Wait for the process to finish successfully and click on **Next**.
 4. Click on **Upload**, wait for the process to finish successfully and click on **Next**.
 5. Click on **Upload** and wait for the process to finish successfully.
@@ -206,7 +200,7 @@ To submit a vote, you need to enter the following voting card information:
 + Ballot Casting Key: `confirmation code` (e.g. 558570817)
 + Vote Cast Return Code: `finalization code` (e.g. 50383416)
 
-All voting cards are stored in ```C:/tmp/computers/DC-STICKS/<SEED>/PRINT-Output/evoting-print_*.xml```. 
+All voting cards are stored in ```C:/swisspost-evoting/<VERSION>/work/computers/DC-STICKS/<SEED>/PRINT-Output/evoting-print_*.xml```. 
 Each voting card is stored in a tag `<print:votingCard>...</print:votingCard>`. 
 For each voting card, the last 3 pieces of information required to submit a vote can be found inside the tag:
 
@@ -285,7 +279,7 @@ The codes can be found inside the tag:
 
 1. Launch the Tally SDM.
 2. Click on **Import** and select the previously exported file (`export-[5]-*.sdm`)
-   in `C:/tmp/computers/DC-STICKS/<SEED>/SDM-Output`.
+   in `C:/swisspost-evoting/<VERSION>/work/computers/DC-STICKS/<SEED>/SDM-Output`.
 3. Wait for the process to finish successfully and click on **Next**.
 4. Select all the ballot boxes using the table checkbox.
 5. Click on **Decrypt Ballot Boxes**.
@@ -304,27 +298,26 @@ The codes can be found inside the tag:
 1. Launch the Verifier.
 2. Select the `Tally Mode`
 3. Click on **Load context dataset** and select the file `Dataset-context-*.zip`
-   in `C:/tmp/computers/DC-STICKS/<SEED>/VERIFIER-Output`.
+   in `C:/swisspost-evoting/<VERSION>/work/computers/DC-STICKS/<SEED>/VERIFIER-Output`.
 4. Wait for the process to finish successfully.
 5. Click on **Load tally dataset** and select the file `Dataset-tally-*.zip`
-   in `C:/tmp/computers/DC-STICKS/<SEED>/VERIFIER-Output`.
+   in `C:/swisspost-evoting/<VERSION>/work/computers/DC-STICKS/<SEED>/VERIFIER-Output`.
 6. Wait for the process to finish successfully and click on **Next**.
 7. Click on **Verify**, wait for the process to finish successfully and click on **Next**.
 8. Manually check that all information displayed is correct.
 9. Click on **Export** and select where to save the Verifier report document.
 10. Wait for the process to finish successfully and click on **Next**.
-11. Click on **Export** and select where to save the election result document.
+11. Click on **Export**, select where to save the election result document and click on **Finish**.
 12. Close the Verifier.
 
 ---
 
-## Deleting election event data
+## Re-run an election event
 
 To re-run an Election Event a cleanup of the previous Election Event is needed.
 
 **Workflow:**
 
-1. Execute the command `C:/tmp/evoting-e2e-dev/end-to-end/shared/computers/prepare-computers-e2e.sh --path C:/tmp/computers` in an
-   administrator command prompt otherwise the script will not be able to create the shortcuts.
-2. When prompted for the deletion of `C:/tmp/computers`, answer `y` to confirm the deletion.
+1. Re-execute the script `C:/swisspost-evoting/<VERSION>/work/prepare-e2e.sh` as described in the [README](README.md) file to build and deploy all services of the e-voting system.
+2. When prompted for the deletion of `C:/swisspost-evoting/<VERSION>/work/computers`, answer `y` to confirm the deletion.
 3. Go to Day 1 and start the process again.

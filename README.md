@@ -25,6 +25,7 @@ The following table indicates the versions of the e-voting system that can be us
 | [1.5.4.2](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.5.4.2) |
 | [1.6.0.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.6.0.1) |
 | [1.6.1.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.6.1.0) |
+| [1.6.2.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.6.2.0) |
 
 ## Prerequisites
 
@@ -44,7 +45,7 @@ The following table indicates the versions of the e-voting system that can be us
 
       Once you followed
       the [building guide](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/blob/master/BUILDING.md) of e-voting,
-      you should have a folder with the following structure:
+      you should have your `work` directory (for example `C:/swisspost-evoting/1.6.2.0/work`, referred to as `<DIRECTORY>` below) with the following structure:
 
       ```
       <DIRECTORY>
@@ -73,6 +74,12 @@ The following table indicates the versions of the e-voting system that can be us
   Follow the instructions here: [Install Docker Desktop on Windows](https://docs.docker.com/desktop/install/windows-install/)
   <br>
 
+- **Enable Kubernetes in Docker Desktop**
+
+  The end-to-end deploys the e-voting services to a local Kubernetes cluster. In Docker Desktop, open Settings > Kubernetes,
+  enable it, and wait until the status is *running*.
+  <br>
+
 - **Have a Unix shell**
 
   To easily configure the e-voting end-to-end environment, various Linux commands are useful. Therefore, you need to have a Unix shell available on the
@@ -88,11 +95,10 @@ The following table indicates the versions of the e-voting system that can be us
 
 ## Build, configure and start all services
 
-Once you fulfill all prerequisites, you can run the `prepare-e2e.sh` script in an **administrative** Unix shell under your Windows machine. If you don't want to run the script in an
-administrative shell, you can also run the script as a normal user. In this case, the script will not create shortcuts for easy access to the
-different services.
+Once you fulfill all prerequisites, open a Unix shell, change into the `work` directory, and run the script:
 
 ```sh
+cd /c/swisspost-evoting/1.6.2.0/work
 ./prepare-e2e.sh
 ```
 

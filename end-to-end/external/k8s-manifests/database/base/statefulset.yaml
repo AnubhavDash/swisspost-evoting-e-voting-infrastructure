@@ -51,10 +51,10 @@ spec:
             cpu: 1
             memory: 2000Mi
           requests:
-            cpu: 100m
+            cpu: 50m
             memory: 100Mi
       - name: "database-0"
-        image: "localhost:5222/e-voting/database:1.6.1.0"
+        image: "localhost:5222/e-voting/database:1.6.2.0"
         env:
           - name: PGDATA
             value: '/var/lib/postgresql/data/pgdata'
@@ -96,6 +96,14 @@ spec:
         args:
         - -c
         - max_connections=1000
+        - -c
+        - log_min_duration_statement=500
+        - -c
+        - log_parameter_max_length=0
+        - -c
+        - log_lock_waits=on
+        - -c
+        - "log_line_prefix=%m [%p] %u@%d "
         ports:
           - containerPort: 5432
         resources:

@@ -52,21 +52,14 @@ create_verifier_shortcut() {
   if [ "$CREATE_SHORTCUTS" = true ] ; then
     # Check if running on Windows
     if [[ "$(uname -s)" == "MINGW"* ]]; then
-      # Check if running with administrative privileges
-      if net session > /dev/null 2>&1; then
-        info "Creating Verifier shortcut..."
+      info "Creating Verifier shortcut..."
+      SHORTCUT="$DIR/$PC_NAME - Verifier.lnk"
 
-        # Create the symbolic link
-        SYMBOLIC_LINK="$DIR/$PC_NAME - Verifier"
+      # Create a Windows shortcut (.lnk)
+      powershell -Command "\$WshShell = New-Object -ComObject WScript.Shell; \$Shortcut = \$WshShell.CreateShortcut(\"$SHORTCUT\"); \$Shortcut.TargetPath = \"$PC_VERIFIER_VERIFIER/Verifier.exe\"; \$Shortcut.WorkingDirectory = \"$PC_VERIFIER_VERIFIER\"; \$Shortcut.Save()" > /dev/null 2>&1;
 
-        # Create the symbolic link using PowerShell
-        powershell -Command "New-Item -ItemType SymbolicLink -Path \"$SYMBOLIC_LINK\" -Target \"$PC_VERIFIER_VERIFIER/Verifier.exe\"" > /dev/null 2>&1;
-
-        info "You can now run $SYMBOLIC_LINK."
-        return
-      else
-        warn "This script does not seem to be running with administrative privileges. Shortcut will NOT be created."
-      fi
+      info "You can now run $SHORTCUT."
+      return
     else
       warn "This script does not seem to be running on Windows. Shortcut will NOT be created."
     fi

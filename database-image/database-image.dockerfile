@@ -1,6 +1,6 @@
 ARG DOCKER_REGISTRY
 
-FROM ${DOCKER_REGISTRY}postgres:17.9
+FROM ${DOCKER_REGISTRY}postgres:17.11
 
 COPY ./resources/database-image/* /var/lib/postgresql
 
