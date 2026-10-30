@@ -57,8 +57,8 @@ The following table indicates the versions of the e-voting system that can be us
 
       ```
       <DIRECTORY>
-      │   prepare-e2e.sh (initially located in evoting-e2e-dev/end-to-end/external/)
-      │   evoting-e2e-dev/
+      │   prepare-e2e.sh (initially located in e-voting-infrastructure/end-to-end/external/)
+      │   e-voting-infrastructure/
       │   data-integration-service/ (built)    
       │   e-voting/ (built)
       │   testdata/

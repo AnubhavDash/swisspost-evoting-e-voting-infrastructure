@@ -9,7 +9,7 @@ archive_name="build.tar.gz"
 e_voting="e-voting"
 verifier="verifier"
 data_integration_service="data-integration-service"
-evoting_e2e_dev="evoting-e2e-dev"
+evoting_e2e_dev="e-voting-infrastructure"
 computers="computers"
 
 # Define color codes

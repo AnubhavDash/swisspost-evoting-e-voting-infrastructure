@@ -7,10 +7,10 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>ch.post.it.evoting.infrastructure</groupId>
-	<artifactId>infrastructure</artifactId>
+	<artifactId>e-voting-infrastructure</artifactId>
 	<version>1.6.2.1-SNAPSHOT</version>
 	<packaging>pom</packaging>
-	<name>Infrastructure</name>
+	<name>E-Voting Infrastructure</name>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
