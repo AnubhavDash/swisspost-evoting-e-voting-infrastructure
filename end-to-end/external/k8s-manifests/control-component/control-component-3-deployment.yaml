@@ -31,7 +31,7 @@ spec:
             - name: NODEID
               value: "3"
             - name: SPRING_ARTEMIS_BROKER_URL
-              value: (tcp://message-broker-1:61616,tcp://message-broker-2:61616)?ha=true
+              value: (tcp://message-broker-1:61616,tcp://message-broker-2:61616)?ha=true&deserializationDenyList=*
             - name: SPRING_ARTEMIS_USER
               value: control-component-3
             - name: SPRING_OUTPUT_ANSI_ENABLED
@@ -83,7 +83,7 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
-          image: localhost:5222/e-voting/control-component:1.6.2.0
+          image: localhost:5222/e-voting/control-component:1.6.2.1
           imagePullPolicy: Always
           lifecycle:
             preStop:
