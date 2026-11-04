@@ -295,8 +295,8 @@ clone_top_level_project "verifier"                  "$verifier_version"         
 clone_top_level_project "data-integration-service"  "$data_integration_service_version" "${repository_base_url}e-voting/data-integration-service.git"
 
 # Probe for a matching end-to-end version (used at archive time).
-evoting_e2e_dev_version=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout -f e-voting/pom.xml)
-e-voting_infrastructure_tag="$(git ls-remote --tags ${repository_base_url}e-voting/e-voting-infrastructure.git | sed -n "s|.*refs/tags/\(\(e-voting-\)\?infrastructure-${evoting_e2e_dev_version}\)$|\1|p" | head -n 1)" || true
+e_voting_infrastructure_version=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout -f e-voting/pom.xml)
+e_voting_infrastructure_tag="$(git ls-remote --tags ${repository_base_url}e-voting/e-voting-infrastructure.git | sed -n "s|.*refs/tags/\(\(e-voting-\)\?infrastructure-${e_voting_infrastructure_version}\)$|\1|p" | head -n 1)" || true
 
 # Extract pinned internal-dep versions from each top-level project.
 # E-voting's pinned versions are treated as canonical: they drive the canonical clone directories (crypto-primitives/, crypto-primitives-ts/,
@@ -360,9 +360,9 @@ build_module "data-integration-service"
 # Optionally pick up a matching end-to-end project.
 export_default_folders="e-voting/ verifier/ data-integration-service/ testdata/"
 
-if [ -n "$e-voting_infrastructure_tag" ]; then
+if [ -n "$e_voting_infrastructure_tag" ]; then
     info "A compatible version of the end-to-end is available. Cloning, please wait..."
-    git clone --depth 1 -b "$e-voting_infrastructure_tag" ${repository_base_url}e-voting/e-voting-infrastructure.git
+    git clone --depth 1 -b "$e_voting_infrastructure_tag" ${repository_base_url}e-voting/e-voting-infrastructure.git
     export_default_folders="${export_default_folders} e-voting-infrastructure/"
     mv e-voting-infrastructure/end-to-end/external/prepare-e2e.sh ${export_dir}
 else
