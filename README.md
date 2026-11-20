@@ -26,6 +26,7 @@ The following table indicates the versions of the e-voting system that can be us
 | [1.6.0.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.6.0.1) |
 | [1.6.1.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.6.1.0) |
 | [1.6.2.0](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.6.2.0) |
+| [1.6.2.1](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/tree/e-voting-1.6.2.1) |
 
 ## Prerequisites
 
@@ -45,7 +46,7 @@ The following table indicates the versions of the e-voting system that can be us
 
       Once you followed
       the [building guide](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/blob/master/BUILDING.md) of e-voting,
-      you should have your `work` directory (for example `C:/swisspost-evoting/1.6.2.0/work`, referred to as `<DIRECTORY>` below) with the following structure:
+      you should have your `work` directory (for example `C:/swisspost-evoting/1.6.2.1/work`, referred to as `<DIRECTORY>` below) with the following structure:
 
       ```
       <DIRECTORY>
@@ -57,8 +58,8 @@ The following table indicates the versions of the e-voting system that can be us
 
       ```
       <DIRECTORY>
-      │   prepare-e2e.sh (initially located in evoting-e2e-dev/end-to-end/external/)
-      │   evoting-e2e-dev/
+      │   prepare-e2e.sh (initially located in e-voting-infrastructure/end-to-end/external/)
+      │   e-voting-infrastructure/
       │   data-integration-service/ (built)    
       │   e-voting/ (built)
       │   testdata/

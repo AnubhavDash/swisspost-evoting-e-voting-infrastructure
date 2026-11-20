@@ -59,7 +59,7 @@ clean() {
     rm -rf e-voting-libraries*
     rm -rf verifier
     rm -rf data-integration-service
-    rm -rf evoting-e2e-dev
+    rm -rf e-voting-infrastructure
 }
 
 # Strip the "resolved" URLs from every package-lock.json so subsequent npm installs do not contact the original registry (offline / mirrored builds).
@@ -239,7 +239,7 @@ print_help() {
     echo -e '-ev, --evoting-version [VERSION] \t Provide a specific e-voting version to be cloned. Default is master branch as available on '${repository_base_url}e-voting/e-voting.
     echo -e '-vv, --verifier-version [VERSION] \t Provide a specific verifier version to be cloned. Default is master branch as available on '${repository_base_url}verifier/verifier.
     echo -e '-dv, --data-integration-service-version [VERSION] \t Provide a specific data-integration-service version to be cloned. Default is master branch as available on '${repository_base_url}e-voting/data-integration-service.
-    echo -e '-fe, --full-export \t\t Activate full export in the final archive. Default content is e-voting, evoting-e2e-dev, verifier and hashes_256.txt.'
+    echo -e '-fe, --full-export \t\t Activate full export in the final archive. Default content is e-voting, e-voting-infrastructure, verifier and hashes_256.txt.'
     echo -e '-ms, --maven-settings [PATH] \t Provide a custom maven settings file for the build process. Default is empty.'
     echo
     echo "WARN: This script is meant to be used in a Docker container running the evoting-build Docker image."
@@ -295,8 +295,8 @@ clone_top_level_project "verifier"                  "$verifier_version"         
 clone_top_level_project "data-integration-service"  "$data_integration_service_version" "${repository_base_url}e-voting/data-integration-service.git"
 
 # Probe for a matching end-to-end version (used at archive time).
-evoting_e2e_dev_version=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout -f e-voting/pom.xml)
-evoting_e2e_dev_tagInfo="$(git ls-remote --tags ${repository_base_url}e-voting/evoting-e2e-dev.git | grep infrastructure-$evoting_e2e_dev_version)" || true
+e_voting_infrastructure_version=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout -f e-voting/pom.xml)
+e_voting_infrastructure_tagInfo="$(git ls-remote --tags ${repository_base_url}e-voting/e-voting-infrastructure.git | grep infrastructure-$e_voting_infrastructure_version)" || true
 
 # Extract pinned internal-dep versions from each top-level project.
 # E-voting's pinned versions are treated as canonical: they drive the canonical clone directories (crypto-primitives/, crypto-primitives-ts/,
@@ -360,11 +360,11 @@ build_module "data-integration-service"
 # Optionally pick up a matching end-to-end project.
 export_default_folders="e-voting/ verifier/ data-integration-service/ testdata/"
 
-if [ -n "$evoting_e2e_dev_tagInfo" ]; then
+if [ -n "$e_voting_infrastructure_tagInfo" ]; then
     info "A compatible version of the end-to-end is available. Cloning, please wait..."
-    git clone --depth 1 -b infrastructure-$evoting_e2e_dev_version ${repository_base_url}e-voting/evoting-e2e-dev.git
-    export_default_folders="${export_default_folders} evoting-e2e-dev/"
-    mv evoting-e2e-dev/end-to-end/external/prepare-e2e.sh ${export_dir}
+    git clone --depth 1 -b infrastructure-$e_voting_infrastructure_version ${repository_base_url}e-voting/e-voting-infrastructure.git
+    export_default_folders="${export_default_folders} e-voting-infrastructure/"
+    mv e-voting-infrastructure/end-to-end/external/prepare-e2e.sh ${export_dir}
 else
     warn "A compatible version of end-to-end is not available. Skipping the clone of the end-to-end."
 fi
