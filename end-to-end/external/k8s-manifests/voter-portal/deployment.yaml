@@ -25,7 +25,7 @@ spec:
       - env:
         - name: TZ
           value: Europe/Zurich
-        image: localhost:5222/e-voting/voter-portal:1.6.2.1
+        image: localhost:5222/e-voting/voter-portal:1.6.2.2
         imagePullPolicy: Always
         name: voter-portal
         ports:

@@ -11,7 +11,7 @@ healthy**
 **Placeholders:**
 
 - SEED: Seed folder name (e.g. `_EE_20231124_TT05`)
-- VERSION: The e-voting version you built (for example `1.6.2.0`). It is the name of your working directory under `C:/swisspost-evoting` (see the [building guide](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/blob/master/BUILDING.md))
+- VERSION: The e-voting version you built (for example `1.6.2.2`). It is the name of your working directory under `C:/swisspost-evoting` (see the [building guide](https://gitlab.com/swisspost-evoting/e-voting/e-voting/-/blob/master/BUILDING.md))
 
 ## Pre-requisites
 

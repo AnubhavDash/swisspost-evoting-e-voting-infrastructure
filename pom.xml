@@ -7,17 +7,17 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>ch.post.it.evoting.infrastructure</groupId>
-	<artifactId>infrastructure</artifactId>
-	<version>1.6.2.1</version>
+	<artifactId>e-voting-infrastructure</artifactId>
+	<version>1.6.2.2</version>
 	<packaging>pom</packaging>
-	<name>Infrastructure</name>
+	<name>E-Voting Infrastructure</name>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<exec-maven-plugin.version>3.5.0</exec-maven-plugin.version>
 		<maven-clean-plugin.version>3.4.0</maven-clean-plugin.version>
 		<reproducible-build-maven-plugin.version>0.17.0</reproducible-build-maven-plugin.version>
-		<maven-enforcer-plugin.requiredJavaVersion>[25.0.4.1]</maven-enforcer-plugin.requiredJavaVersion>
+		<maven-enforcer-plugin.requiredJavaVersion>[25.0.5.1]</maven-enforcer-plugin.requiredJavaVersion>
 		<maven-enforcer-plugin.requiredMavenVersion>[3.9.11]</maven-enforcer-plugin.requiredMavenVersion>
 
 		<!-- Plugins versions -->

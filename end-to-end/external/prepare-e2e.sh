@@ -9,7 +9,7 @@ archive_name="build.tar.gz"
 e_voting="e-voting"
 verifier="verifier"
 data_integration_service="data-integration-service"
-e_voting_infrastructure="e-voting-infrastructure"
+evoting_e2e_dev="e-voting-infrastructure"
 computers="computers"
 
 # Define color codes
@@ -47,7 +47,7 @@ while [[ $# -gt 0 ]]; do
       echo "   |- $e_voting/ (built)"
       echo "   |- $verifier/ (built)"
       echo "   |- $data_integration_service/ (built)"
-      echo "   |- $e_voting_infrastructure/"
+      echo "   |- $evoting_e2e_dev/"
       echo "   |- prepare-e2e.sh"
       echo
       echo "WARNING: This script only works if docker and kubernetes is installed on the machine running it."
@@ -60,7 +60,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-if [[ ! -d "$e_voting" ]] || [[ ! -d "$e_voting_infrastructure" ]]; then
+if [[ ! -d "$e_voting" ]] || [[ ! -d "$evoting_e2e_dev" ]]; then
   if [ ! -f "$archive_name" ]; then
     error "Missing $archive_name!"
     exit 1
@@ -69,12 +69,12 @@ if [[ ! -d "$e_voting" ]] || [[ ! -d "$e_voting_infrastructure" ]]; then
   tar -xf $archive_name
   info "Archive successfully opened."
 else
-  info "Folders $e_voting and $e_voting_infrastructure are already present."
+  info "Folders $e_voting and $evoting_e2e_dev are already present."
 fi
 
 
 current_dir=$(pwd)
-export EVOTING_INFRASTRUCTURE_HOME=$current_dir/${e_voting_infrastructure}
+export EVOTING_INFRASTRUCTURE_HOME=$current_dir/${evoting_e2e_dev}
 export DOCKER_REGISTRY=
 export DOCKER_REGISTRY_LOCAL=localhost:5222/
 export DATA_INTEGRATION_SERVICE_HOME=$current_dir/${data_integration_service}

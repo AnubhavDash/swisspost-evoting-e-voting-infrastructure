@@ -83,7 +83,7 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
-          image: localhost:5222/e-voting/control-component:1.6.2.1
+          image: localhost:5222/e-voting/control-component:1.6.2.2
           imagePullPolicy: Always
           lifecycle:
             preStop:
